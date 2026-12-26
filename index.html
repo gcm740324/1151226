@@ -10,7 +10,7 @@
 :root{--ink:#f8f5ff;--muted:#d3d2ed;--gold:#ffe3a0;--line:rgba(255,255,255,.18);--panel:rgba(28,29,82,.72);--blue:#22266b;--violet:#563d91}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:86px}
-body{margin:0;color:var(--ink);font-family:"PMingLiU","新細明體",serif;font-size:19px;line-height:1.8;background:radial-gradient(ellipse at 12% 18%,rgba(93,86,180,.42),transparent 38%),radial-gradient(ellipse at 90% 60%,rgba(119,72,166,.28),transparent 42%),linear-gradient(145deg,#111a4b 0%,#28276f 46%,#563d83 100%);overflow-x:hidden}
+body{margin:0;color:var(--ink);font-family:"Times New Roman","PMingLiU","新細明體",serif;font-size:19px;line-height:1.8;background:radial-gradient(ellipse at 12% 18%,rgba(93,86,180,.42),transparent 38%),radial-gradient(ellipse at 90% 60%,rgba(119,72,166,.28),transparent 42%),linear-gradient(145deg,#111a4b 0%,#28276f 46%,#563d83 100%);overflow-x:hidden}
 a{color:#ffe7ae}
 button,select,input{font:inherit}
 button,select{color:var(--ink);background:#292d70;border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:11px 14px}
@@ -183,7 +183,7 @@ const taipeiFormat=new Intl.DateTimeFormat("zh-TW",{timeZone:"Asia/Taipei",year:
 function updateClock(){
   const now=new Date();
   $("liveClock").textContent=taipeiFormat.format(now);
-  const target=Date.UTC(2027,0,1,0,0,0)-now.getTime();
+  const target=new Date("2027-01-01T00:00:00+08:00").getTime()-now.getTime();
   let d=Math.max(0,target),days=Math.floor(d/86400000);d%=86400000;
   const h=Math.floor(d/3600000);d%=3600000;const m=Math.floor(d/60000);const s=Math.floor(d%60000/1000);
   $("days").textContent=days;$("hours").textContent=String(h).padStart(2,"0");$("minutes").textContent=String(m).padStart(2,"0");$("seconds").textContent=String(s).padStart(2,"0");
@@ -248,7 +248,9 @@ $("locateBtn").addEventListener("click",()=>{
  $("weatherStatus").textContent="請允許瀏覽器使用目前位置……";
  navigator.geolocation.getCurrentPosition(async pos=>{
   const {latitude,longitude}=pos.coords;let place="目前定位地點";
-  try{const r=await fetch("https://geocoding-api.open-meteo.com/v1/reverse?latitude="+latitude+"&longitude="+longitude+"&language=zh&format=json");const j=await r.json();if(j.results&&j.results[0])place=j.results[0].name||j.results[0].admin1||place}catch(e){}
+  let nearest=cities[0],nearestDistance=Infinity;
+  for(const city of cities){const d=(city[1]-latitude)**2+(city[2]-longitude)**2;if(d<nearestDistance){nearestDistance=d;nearest=city}}
+  place="目前定位地點（鄰近"+nearest[0]+"）";
   loadWeather(place,latitude,longitude);
  },err=>{$("weatherStatus").textContent=err.code===1?"您未允許定位，仍可使用縣市選單查看天氣。":"定位失敗，請確認裝置定位服務已開啟。"},{enableHighAccuracy:false,timeout:12000,maximumAge:300000});
 });
