@@ -1,1 +1,361 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101b2d">
+  <meta name="description" content="感謝2026年的每一份相遇與努力，帶著希望迎接嶄新的2027。">
+  <title>感恩 2026・希望 2027</title>
+  <style>
+    :root {
+      --navy: #101b2d;
+      --navy-soft: #1b2b43;
+      --gold: #e6c78a;
+      --gold-light: #f6e8c8;
+      --cream: #fbf8f1;
+      --ink: #273246;
+      --muted: #697386;
+      --white: #fff;
+      --serif: Georgia, "Noto Serif TC", "Songti TC", serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--cream);
+      font-family: var(--sans);
+      line-height: 1.8;
+    }
+    a { color: inherit; }
+    .hero {
+      min-height: 92vh;
+      display: grid;
+      place-items: center;
+      position: relative;
+      overflow: hidden;
+      padding: 84px 24px 100px;
+      color: var(--white);
+      text-align: center;
+      background:
+        radial-gradient(ellipse at 50% 12%, rgba(230,199,138,.18), transparent 38%),
+        radial-gradient(ellipse at 12% 85%, rgba(84,122,153,.18), transparent 35%),
+        linear-gradient(145deg, #0b1422, var(--navy) 55%, #1c3048);
+    }
+    .hero::before, .hero::after {
+      content: "";
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      border: 1px solid rgba(230,199,138,.2);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .hero::before { top: -250px; right: -120px; }
+    .hero::after { bottom: -300px; left: -100px; width: 520px; height: 520px; }
+    .hero-inner { position: relative; z-index: 1; max-width: 850px; }
+    .eyebrow {
+      color: var(--gold);
+      letter-spacing: .32em;
+      font-size: .78rem;
+      font-weight: 600;
+    }
+    .hero h1 {
+      margin: 25px 0 14px;
+      font-family: var(--serif);
+      font-weight: 400;
+      letter-spacing: .06em;
+      line-height: 1.25;
+      font-size: clamp(2.5rem, 7vw, 5.4rem);
+    }
+    .hero h1 span { display: block; color: var(--gold-light); }
+    .hero p {
+      max-width: 620px;
+      margin: 24px auto 34px;
+      color: #d7deea;
+      font-size: clamp(1rem, 2vw, 1.18rem);
+      letter-spacing: .08em;
+    }
+    .year-line {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      margin: 36px auto 0;
+      color: var(--gold);
+      font-family: var(--serif);
+      letter-spacing: .12em;
+      font-size: 1.05rem;
+    }
+    .year-line::before, .year-line::after {
+      content: "";
+      width: 54px;
+      height: 1px;
+      background: rgba(230,199,138,.65);
+    }
+    .scroll-cue {
+      position: absolute;
+      bottom: 25px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: #b8c2d0;
+      font-size: .72rem;
+      letter-spacing: .2em;
+    }
+    .scroll-cue::after {
+      content: "";
+      display: block;
+      width: 1px;
+      height: 28px;
+      margin: 8px auto 0;
+      background: var(--gold);
+    }
+    .section { padding: 88px 22px; }
+    .container { width: min(1080px, 100%); margin: 0 auto; }
+    .section-heading { text-align: center; margin-bottom: 46px; }
+    .section-heading .kicker {
+      color: #a27d43;
+      font-size: .76rem;
+      font-weight: 700;
+      letter-spacing: .24em;
+    }
+    .section-heading h2 {
+      margin: 8px 0 10px;
+      color: var(--navy);
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: clamp(2rem, 4vw, 3rem);
+      letter-spacing: .08em;
+    }
+    .section-heading p { margin: 0; color: var(--muted); }
+    .gratitude { background: var(--cream); }
+    .gratitude-intro {
+      max-width: 760px;
+      margin: 0 auto 42px;
+      text-align: center;
+      color: #4e596b;
+      font-size: 1.08rem;
+    }
+    .gratitude-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .gratitude-card {
+      min-height: 205px;
+      padding: 28px 25px;
+      background: rgba(255,255,255,.8);
+      border: 1px solid #eee5d5;
+      border-radius: 16px;
+      box-shadow: 0 12px 35px rgba(32,43,60,.045);
+    }
+    .gratitude-card .symbol {
+      color: #b28b50;
+      font-family: var(--serif);
+      font-size: 1.8rem;
+    }
+    .gratitude-card h3 { margin: 8px 0 7px; color: var(--navy); font-size: 1.08rem; }
+    .gratitude-card p { margin: 0; color: var(--muted); font-size: .94rem; }
+    .reflection {
+      color: #e9edf3;
+      background: linear-gradient(135deg, #17263b, #243c56);
+    }
+    .reflection .section-heading h2 { color: var(--white); }
+    .reflection .section-heading p { color: #c4cedb; }
+    .reflection .kicker { color: var(--gold); }
+    .reflection-quote {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 12px 26px;
+      border-left: 2px solid var(--gold);
+      color: #f3ead9;
+      font-family: var(--serif);
+      font-size: clamp(1.35rem, 3vw, 2rem);
+      line-height: 1.8;
+      text-align: center;
+    }
+    .reflection-note {
+      max-width: 690px;
+      margin: 25px auto 0;
+      color: #c5cfdb;
+      text-align: center;
+    }
+    .hope { background: #f3eee4; }
+    .hope-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .hope-card {
+      padding: 27px 20px 30px;
+      text-align: center;
+      border-radius: 16px;
+      background: #fffdfa;
+      border: 1px solid #e9dfce;
+    }
+    .hope-card .number {
+      color: #b18b50;
+      font-family: var(--serif);
+      font-size: 2.2rem;
+      line-height: 1.2;
+    }
+    .hope-card h3 { margin: 13px 0 8px; color: var(--navy); }
+    .hope-card p { margin: 0; color: var(--muted); font-size: .92rem; }
+    .closing {
+      padding: 94px 22px 88px;
+      color: var(--white);
+      text-align: center;
+      background:
+        radial-gradient(ellipse at center top, rgba(230,199,138,.15), transparent 50%),
+        var(--navy);
+    }
+    .closing .small { color: var(--gold); letter-spacing: .3em; font-size: .76rem; }
+    .closing h2 {
+      margin: 15px 0;
+      color: var(--gold-light);
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(2.2rem, 5vw, 4rem);
+      letter-spacing: .08em;
+    }
+    .closing p { max-width: 650px; margin: 0 auto; color: #d0d8e3; }
+    .closing .wish {
+      margin-top: 28px;
+      color: var(--gold);
+      letter-spacing: .12em;
+      font-size: 1.05rem;
+    }
+    footer {
+      padding: 18px 20px;
+      color: #9ba8b9;
+      background: #0b1422;
+      text-align: center;
+      font-size: .78rem;
+      letter-spacing: .08em;
+    }
+    @media (max-width: 760px) {
+      .hero { min-height: 84vh; }
+      .section { padding: 68px 19px; }
+      .gratitude-grid { grid-template-columns: 1fr; }
+      .gratitude-card { min-height: auto; }
+      .hope-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 420px) {
+      .hope-grid { grid-template-columns: 1fr; }
+      .year-line { gap: 10px; font-size: .9rem; }
+      .year-line::before, .year-line::after { width: 28px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="eyebrow">A MOMENT OF GRATITUDE · A NEW BEGINNING</div>
+      <h1>感恩每一段時光<span>期待每一個明天</span></h1>
+      <p>謝謝 2026 年的相遇、陪伴與成長。<br>讓我們帶著感恩的心，迎向充滿可能的 2027。</p>
+      <div class="year-line">GOODBYE 2026 <span>✦</span> HELLO 2027</div>
+    </div>
+    <div class="scroll-cue">SCROLL TO EXPLORE</div>
+  </header>
 
+  <main>
+    <section class="section gratitude" id="gratitude">
+      <div class="container">
+        <div class="section-heading">
+          <div class="kicker">THANK YOU, 2026</div>
+          <h2>把感謝，留給這一年</h2>
+          <p>每一份平凡，都值得被好好珍藏。</p>
+        </div>
+        <p class="gratitude-intro">
+          回望 2026，也許有忙碌、有挑戰，也有意想不到的驚喜。
+          謝謝一路上伸出援手的人，謝謝始終努力的自己，
+          更謝謝那些讓生活變得溫柔而有力量的點滴。
+        </p>
+        <div class="gratitude-grid">
+          <article class="gratitude-card">
+            <div class="symbol">01</div>
+            <h3>感謝每一次相遇</h3>
+            <p>因為有家人、朋友與夥伴的陪伴，平凡日子也有了值得記住的光。</p>
+          </article>
+          <article class="gratitude-card">
+            <div class="symbol">02</div>
+            <h3>感謝每一次成長</h3>
+            <p>順利時學會珍惜，困難時學會堅強。走過的路，都成為前進的力量。</p>
+          </article>
+          <article class="gratitude-card">
+            <div class="symbol">03</div>
+            <h3>感謝沒有放棄的自己</h3>
+            <p>即使步伐不快，也一直努力向前。每一份堅持，都值得給自己一個掌聲。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reflection">
+      <div class="container">
+        <div class="section-heading">
+          <div class="kicker">LOOK BACK WITH LOVE</div>
+          <h2>回顧，是為了更好地出發</h2>
+          <p>不必每一步都完美，只要每一步都真實。</p>
+        </div>
+        <div class="reflection-quote">
+          「把遺憾化為學習，把感動收藏心底，<br>
+          把曾經的努力，變成明天的底氣。」
+        </div>
+        <p class="reflection-note">
+          2026 的故事即將寫下句點，但所有經歷都不會白費。
+          願我們記得曾經獲得的善意，也記得自己擁有重新開始的勇氣。
+        </p>
+      </div>
+    </section>
+
+    <section class="section hope" id="hope">
+      <div class="container">
+        <div class="section-heading">
+          <div class="kicker">WELCOME, 2027</div>
+          <h2>把希望，寫進新的一年</h2>
+          <p>心中有方向，日子就有值得期待的風景。</p>
+        </div>
+        <div class="hope-grid">
+          <article class="hope-card">
+            <div class="number">01</div>
+            <h3>健康平安</h3>
+            <p>照顧好身體與心情，讓健康成為所有夢想的起點。</p>
+          </article>
+          <article class="hope-card">
+            <div class="number">02</div>
+            <h3>家庭幸福</h3>
+            <p>珍惜相聚的時光，讓關心與陪伴成為生活的日常。</p>
+          </article>
+          <article class="hope-card">
+            <div class="number">03</div>
+            <h3>工作順心</h3>
+            <p>持續學習、勇敢嘗試，在每一次挑戰中累積成就。</p>
+          </article>
+          <article class="hope-card">
+            <div class="number">04</div>
+            <h3>夢想前進</h3>
+            <p>為喜歡的事保留熱情，一步一步，走向想去的地方。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="small">A BRAND NEW CHAPTER</div>
+      <h2>願 2027，平安喜樂・心想事成</h2>
+      <p>
+        願新的一年，日常有溫暖，努力有收穫，心中有盼望。
+        願我們帶著感恩繼續前行，也有勇氣迎接每一個嶄新的可能。
+      </p>
+      <div class="wish">新年快樂 · HAPPY NEW YEAR 2027</div>
+    </section>
+  </main>
+
+  <footer>感恩 2026 的每一份美好　｜　祝福 2027 的每一個開始</footer>
+</body>
+</html>
