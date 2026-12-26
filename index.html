@@ -1,595 +1,190 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7eadb">
-<meta name="description" content="感恩2026，迎向2027。心懷感恩，珍惜每一份相遇，帶著希望走向美好未來。">
-<title>感恩 2026・希望 2027｜迎向美好未來</title>
-<style>
-:root{--ink:#55463e;--muted:#88766b;--cream:#fffaf3;--sand:#f3e4d3;--peach:#f4c6a7;--orange:#e99b70;--gold:#d6a66d;--shadow:0 18px 55px rgba(112,78,53,.12);--serif:"Noto Serif TC","Songti TC","PMingLiU",serif;--sans:"Noto Sans TC","Microsoft JhengHei",sans-serif}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:84px}body{margin:0;color:var(--ink);font-family:var(--sans);background:linear-gradient(180deg,#fffaf3 0%,#fbf2e9 52%,#fffaf5 100%);line-height:1.85;letter-spacing:.04em}a{color:inherit;text-decoration:none}button,input{font:inherit}
-.topbar{position:sticky;top:0;z-index:20;backdrop-filter:blur(16px);background:rgba(255,250,243,.82);border-bottom:1px solid rgba(183,145,111,.15)}.nav{width:min(1120px,calc(100% - 40px));height:70px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{font-family:var(--serif);font-size:17px;font-weight:700;letter-spacing:.12em;white-space:nowrap}.brand span{color:#c68e62}.nav-links{display:flex;gap:clamp(14px,3vw,34px);color:#806e62;font-size:13px}.nav-links a:hover{color:#c47f58}.menu-toggle{display:none;border:0;background:transparent;color:var(--ink);font-size:24px;cursor:pointer}
-.hero{min-height:710px;height:min(850px,calc(100svh - 70px));position:relative;overflow:hidden;display:grid;place-items:center;text-align:center;isolation:isolate;background:linear-gradient(180deg,#f8e9dd 0%,#f9d8c0 38%,#f7c7a8 66%,#eab18f 100%)}.hero:before{content:"";position:absolute;z-index:-2;inset:0;background:radial-gradient(ellipse at 50% 58%,rgba(255,247,218,.95) 0 8%,rgba(255,231,190,.62) 17%,transparent 39%),linear-gradient(180deg,transparent 55%,rgba(196,126,94,.14))}.sun{position:absolute;z-index:-1;width:clamp(210px,31vw,390px);aspect-ratio:1;left:50%;top:56%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff9df 0%,#ffe7b9 45%,#f8c998 75%);box-shadow:0 0 90px 35px rgba(255,239,202,.42);animation:sun-rise 2s ease-out both}.horizon{position:absolute;z-index:-1;bottom:-1px;left:0;width:100%;height:34%}.horizon svg{width:100%;height:100%;display:block}.hero-content{width:min(850px,calc(100% - 36px));padding:50px 0 120px;animation:rise-in 1.1s .15s both}.eyebrow{color:#9a715c;font-size:12px;letter-spacing:.32em;font-weight:600}h1{margin:20px 0 12px;font-family:var(--serif);font-weight:500;line-height:1.35;letter-spacing:.08em;font-size:clamp(42px,7vw,76px);color:#654d40}h1 .year{display:block;color:#a66d4d;font-size:.83em}.hero-sub{margin:22px auto 34px;color:#775d4e;font-family:var(--serif);font-size:clamp(16px,2vw,20px);letter-spacing:.18em}.hero-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:12px}.btn{display:inline-flex;justify-content:center;align-items:center;min-height:48px;padding:11px 25px;border-radius:999px;border:1px solid rgba(153,105,75,.38);color:#76533f;background:rgba(255,250,241,.68);cursor:pointer;transition:.25s;font-size:13px;letter-spacing:.1em}.btn.primary{color:#fffaf4;background:#b98260;border-color:#b98260;box-shadow:0 8px 22px rgba(143,91,60,.2)}.btn:hover{transform:translateY(-3px);box-shadow:0 10px 25px rgba(112,78,53,.16)}.scroll-note{position:absolute;bottom:25px;left:50%;transform:translateX(-50%);color:rgba(104,78,62,.72);font-size:10px;letter-spacing:.25em}.scroll-note:after{content:"";display:block;width:1px;height:27px;background:currentColor;margin:7px auto 0}
-section{padding:104px 20px}.section-inner{width:min(1050px,100%);margin:auto}.section-heading{text-align:center;margin-bottom:48px}.section-heading .eyebrow{color:#b08362}h2{font-family:var(--serif);font-size:clamp(29px,4vw,42px);font-weight:500;letter-spacing:.12em;margin:9px 0 12px}.section-heading p{margin:0;color:var(--muted);font-size:14px}.intro{background:#fffaf4}.intro-copy{max-width:760px;margin:auto;text-align:center;font-family:var(--serif);font-size:clamp(17px,2.2vw,21px);line-height:2.2;color:#725d50}.intro-copy strong{color:#b47c59;font-weight:500}
-.memory-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}.memory-card{min-height:220px;padding:28px 22px;border-radius:18px;text-align:center;background:rgba(255,255,255,.72);border:1px solid rgba(196,157,122,.2);box-shadow:0 10px 30px rgba(117,83,57,.05);transition:transform .3s,box-shadow .3s}.memory-card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}.memory-icon{width:54px;height:54px;margin:0 auto 13px;display:grid;place-items:center;border-radius:50%;background:#f8e9dc;color:#b77f5d;font-size:24px}.memory-card h3{margin:4px 0 8px;font-family:var(--serif);font-size:19px;font-weight:500}.memory-card p{margin:0;color:var(--muted);font-size:13px;line-height:1.9}
-.gratitude{background:linear-gradient(145deg,#f4e7dc,#f9eee5 55%,#f5e2d5)}.gratitude-panel{display:grid;grid-template-columns:1fr 1.15fr;overflow:hidden;border-radius:24px;background:rgba(255,250,244,.78);box-shadow:var(--shadow)}.gratitude-art{min-height:390px;position:relative;display:grid;place-items:center;overflow:hidden;background:linear-gradient(160deg,#edc6aa,#f8e4d2 55%,#e9b89b)}.gratitude-art:before{content:"感謝";font-family:var(--serif);font-size:clamp(85px,12vw,150px);color:rgba(255,250,239,.75);letter-spacing:.12em}.gratitude-art:after{content:"THANK YOU";position:absolute;bottom:45px;color:rgba(126,87,64,.65);letter-spacing:.4em;font-size:11px}.gratitude-text{padding:clamp(30px,5vw,60px);align-self:center}.gratitude-text h3{font-family:var(--serif);font-size:25px;font-weight:500;margin:0 0 18px}.gratitude-text p{color:#806d61;font-size:14px;margin:0 0 15px}.gratitude-text .signature{color:#b27c5c;font-family:var(--serif);margin-top:25px}
-.future{background:#fffaf4}.future-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.future-item{text-align:center;padding:25px 14px;border-top:1px solid #e8d4c2;border-bottom:1px solid #e8d4c2}.future-item .symbol{font-size:27px;color:#c18d68}.future-item h3{font-family:var(--serif);font-size:20px;font-weight:500;margin:7px 0}.future-item p{color:var(--muted);font-size:12px;margin:0}
-.wish-section{background:linear-gradient(180deg,#f5e7dc,#fbf1e8)}.wish-box{max-width:680px;margin:auto;padding:clamp(25px,5vw,48px);border-radius:22px;background:rgba(255,251,246,.86);box-shadow:var(--shadow);text-align:center}.wish-box p{color:var(--muted);font-size:14px}.wish-form{display:flex;gap:10px;margin-top:25px}.wish-form input{flex:1;min-width:0;border:1px solid #e5d2c0;border-radius:999px;background:#fffdfa;padding:13px 19px;outline:none;color:var(--ink)}.wish-form input:focus{border-color:#c18d68;box-shadow:0 0 0 3px rgba(193,141,104,.12)}.wish-result{margin-top:18px;color:#a66f4e;font-family:var(--serif);font-size:17px;min-height:32px}.countdown{margin-top:28px;color:#9a7964;font-size:12px;letter-spacing:.12em}.countdown strong{display:block;width:fit-content;max-width:100%;margin:14px auto 0;padding:12px 24px;border:2px solid #fff;border-radius:22px;background:linear-gradient(180deg,#fff8f1,#ffe5ec);color:#a66f4e;font-family:var(--serif);font-size:clamp(25px,4.4vw,42px);font-weight:800;line-height:1.45;letter-spacing:.06em;text-shadow:1px 2px 0 #fff;box-shadow:0 5px 0 #efcbd8,0 10px 22px #986c8b20}.closing{padding:95px 20px;text-align:center;background:#fffaf4}.closing .big-wish{font-family:var(--serif);color:#9f7156;font-size:clamp(24px,4vw,38px);letter-spacing:.14em;line-height:1.8}.closing p{color:var(--muted);font-size:13px}footer{padding:25px 20px;text-align:center;background:#f2e4d8;color:#90796a;font-size:11px;letter-spacing:.12em}
-.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}.reveal.visible{opacity:1;transform:translateY(0)}@keyframes rise-in{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}@keyframes sun-rise{from{opacity:.4;transform:translate(-50%,-42%)}to{opacity:1;transform:translate(-50%,-50%)}}
-@media(max-width:760px){.nav{height:62px}.menu-toggle{display:block}.nav-links{display:none;position:absolute;top:62px;left:0;right:0;padding:18px 25px 22px;background:rgba(255,250,243,.97);border-bottom:1px solid #ead8c8;flex-direction:column;gap:12px}.nav-links.open{display:flex}.hero{min-height:660px;height:calc(100svh - 62px)}.hero-content{padding-bottom:100px}section{padding:76px 19px}.memory-grid,.future-grid{grid-template-columns:repeat(2,1fr)}.gratitude-panel{grid-template-columns:1fr}.gratitude-art{min-height:230px}}
-@media(max-width:430px){.memory-grid{grid-template-columns:1fr 1fr;gap:10px}.memory-card{min-height:205px;padding:21px 13px}.future-grid{gap:8px}.wish-form{flex-direction:column}.wish-form .btn{width:100%}.hero-sub{letter-spacing:.1em}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
-
-/* Q版療癒改版：粉嫩糖果色、圓潤卡片與立體泡泡字 */
-:root{--ink:#624d58;--muted:#907b88;--cream:#fffaf5;--shadow:0 16px 0 rgba(195,145,135,.12),0 22px 45px rgba(126,91,110,.13)}
-body{background:linear-gradient(180deg,#fff9f3,#fff0ec 48%,#f8f0ff);color:var(--ink)}
-.topbar{background:rgba(255,250,247,.9);border-bottom:2px solid #f5d9d5}
-.brand{color:#805e78;text-shadow:1px 2px 0 #fff,2px 3px 0 #f1d0d5}
-.brand span{color:#e28d83}
-.nav-links a{font-weight:700}
-.hero{background:linear-gradient(180deg,#dff3ff 0%,#fbe5ef 46%,#ffd9c5 100%);isolation:isolate}
-.hero:before{background:radial-gradient(ellipse at 50% 55%,rgba(255,255,225,.96) 0 9%,rgba(255,241,194,.72) 18%,transparent 43%),radial-gradient(circle at 12% 20%,#fff8 0 3px,transparent 4px),radial-gradient(circle at 84% 28%,#fff9 0 4px,transparent 5px)}
-.sun{background:radial-gradient(circle at 35% 30%,#fffde4,#ffe5a4 62%,#ffbd9d);box-shadow:0 0 0 14px #fff8,0 0 0 27px #ffe6d7aa,0 0 90px 35px #fff1c9}
-h1{color:#fffdfb;background:linear-gradient(180deg,#fff 5%,#fff3b8 48%,#ffbd9e 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 3px 0 #d28e91) drop-shadow(0 7px 0 #b97888) drop-shadow(0 12px 8px #986c8b88);letter-spacing:.1em}
-h1 .year{background:linear-gradient(180deg,#fff 0%,#ffe5a6 55%,#ffb4a4 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 3px 0 #d18b86) drop-shadow(0 7px 0 #b4778b) drop-shadow(0 12px 8px #986c8b77)}
-.eyebrow{font-weight:900;color:#a67891}
-.hero-sub{display:table;margin:24px auto 32px;padding:8px 22px;border:2px solid #fff;background:#fff9;border-radius:99px;color:#926c83;box-shadow:0 5px 0 #edc6d5;font-weight:700}
-.btn{border:2px solid #fff;background:#fff9;color:#916c83;font-weight:800;box-shadow:0 5px 0 #eacbd6,0 9px 18px #986c8b20}
-.btn.primary{background:linear-gradient(180deg,#ffb8ad,#f28e9c);border-color:#fff;color:white;box-shadow:0 5px 0 #cc7488,0 10px 20px #cc748833}
-.btn:hover{transform:translateY(-4px)}
-section{position:relative}
-.section-heading h2,.closing .big-wish{color:#936c89;text-shadow:1px 2px 0 #fff,2px 4px 0 #f0cbd7,4px 7px 0 #dfadbd,0 10px 15px #a97c9630}
-.section-heading .eyebrow{color:#e38e91}
-.memory-card,.gratitude-panel,.wish-box{border:2px solid #fff;border-radius:28px;box-shadow:0 7px 0 #f1d8df,0 16px 35px #9b718d17}
-.memory-card{background:linear-gradient(150deg,#fff,#fff6f4)}
-.memory-card:nth-child(2){background:linear-gradient(150deg,#fff,#f1faff)}
-.memory-card:nth-child(3){background:linear-gradient(150deg,#fff,#fff8e8)}
-.memory-card:nth-child(4){background:linear-gradient(150deg,#fff,#f8f0ff)}
-.memory-icon{background:#ffe9ef;color:#e58e9a;box-shadow:inset 0 -4px 0 #f6cbd7}
-.gratitude{background:linear-gradient(145deg,#fce8ed,#f5eaff 55%,#e8f5ff)}
-.gratitude-art{background:radial-gradient(circle at 50% 42%,#fff8d8 0 20%,transparent 21%),linear-gradient(150deg,#f6bfd0,#d9c7f5 55%,#b9e5ed);border-radius:24px}
-.gratitude-art:before{color:#fff;text-shadow:3px 4px 0 #d78da9,6px 8px 0 #b97fa3,0 12px 20px #8b6a9b66}
-.future-item{border:2px solid #fff;border-radius:22px;background:#fff9;box-shadow:0 5px 0 #f1d8df}
-.future-item:nth-child(2){background:#f1faff}.future-item:nth-child(3){background:#fff8e8}.future-item:nth-child(4){background:#f8f0ff}
-.future-item h3{color:#a47791;text-shadow:1px 2px 0 #fff}
-.wish-section{background:linear-gradient(180deg,#fbe9f0,#f1eaff)}
-.wish-box{background:#fffdfb}
-.wish-form input{border:2px solid #f4d9e0}
-.closing{background:linear-gradient(180deg,#fffaf5,#fff0ed)}
-footer{background:#f4dfe4;color:#956f82}
-.mascot{position:absolute;z-index:2;width:clamp(105px,15vw,175px);filter:drop-shadow(0 12px 8px #986c8b35);animation:bob 3.4s ease-in-out infinite}
-.mascot.left{left:clamp(12px,7vw,100px);bottom:9%;transform:rotate(-8deg)}
-.mascot.right{right:clamp(12px,7vw,100px);bottom:8%;animation-delay:-1.5s;transform:rotate(8deg)}
-.mascot svg{width:100%;height:auto;overflow:visible}
-.mascot .float-heart{position:absolute;top:-18px;right:4px;color:#f18ca3;font-size:25px;animation:twinkle 1.8s infinite}
-@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -12px}}
-@keyframes twinkle{50%{transform:scale(1.3) rotate(12deg);opacity:.65}}
-@media(max-width:760px){.mascot{width:clamp(72px,19vw,115px);bottom:5%!important}.mascot.left{left:3%}.mascot.right{right:3%}.hero-content{padding-bottom:145px}.hero-sub{font-size:14px}.section-heading h2{line-height:1.5}}
-@media(max-width:430px){.mascot{width:76px}.hero-content{padding-bottom:135px}.hero h1{font-size:clamp(39px,12vw,54px)}}
-
-
-.hero-version{position:absolute;z-index:5;top:20px;right:24px;padding:8px 14px;border:1px solid rgba(255,255,255,.85);border-radius:999px;background:rgba(255,250,243,.78);backdrop-filter:blur(8px);color:#986b55;font-size:11px;font-weight:800;letter-spacing:.08em;box-shadow:0 5px 18px rgba(112,78,53,.12)}
-.hero-flyer{position:absolute;z-index:0;top:17%;right:5%;width:clamp(145px,22vw,255px);pointer-events:none;filter:drop-shadow(0 12px 10px rgba(116,86,105,.18));animation:hero-dog-flight 5.8s ease-in-out infinite}
-.hero-flyer svg{display:block;width:100%;height:auto;overflow:visible}
-@keyframes hero-dog-flight{0%,100%{transform:translate3d(0,0,0) rotate(3deg)}50%{transform:translate3d(-13px,-19px,0) rotate(-3deg)}}
-@media(max-width:760px){.hero-version{top:13px;right:13px;font-size:10px;padding:7px 11px}.hero-flyer{top:16%;right:2%;width:clamp(118px,29vw,175px);opacity:.95}}
-@media(max-width:430px){.hero-flyer{top:18%;right:0;width:116px;opacity:.82}.hero-version{top:10px;right:10px;font-size:9px;padding:6px 9px}}
-@media(prefers-reduced-motion:reduce){.hero-flyer{animation:none}}
-@media(max-width:430px){.countdown strong{font-size:clamp(19px,5.5vw,27px);padding:10px 12px;letter-spacing:.02em}}
-
-.fortune-section{background:linear-gradient(145deg,#f2eaff,#fff0f3 52%,#eaf7ff)}.fortune-tabs{display:flex;justify-content:center;gap:12px;margin:0 auto 25px}.fortune-tab{border:2px solid #fff;border-radius:999px;padding:11px 24px;background:#fff9;color:#9b7891;font-weight:900;box-shadow:0 5px 0 #e8d0df;cursor:pointer}.fortune-tab.active{background:linear-gradient(180deg,#ffb9c8,#e99ab8);color:#fff;box-shadow:0 5px 0 #c77e9d}.fortune-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}.fortune-choice{min-height:105px;padding:13px 7px;border:2px solid #fff;border-radius:20px;background:linear-gradient(150deg,#fff,#fff4f8);color:#896c87;box-shadow:0 5px 0 #edd8e5;cursor:pointer;transition:transform .2s,box-shadow .2s}.fortune-choice:nth-child(3n+2){background:linear-gradient(150deg,#fff,#f0f8ff)}.fortune-choice:nth-child(3n){background:linear-gradient(150deg,#fff,#fff8e8)}.fortune-choice:hover,.fortune-choice.selected{transform:translateY(-4px);box-shadow:0 8px 0 #e5c5d8,0 12px 20px #986c8b20}.fortune-choice.selected{outline:2px solid #e99ab8}.fortune-choice .symbol{display:block;font-size:27px;line-height:1.3;margin-bottom:5px}.fortune-choice strong{display:block;font-size:14px}.fortune-choice small{display:block;color:#a38a9c;font-size:10px;line-height:1.5}.fortune-detail{display:flex;align-items:flex-start;gap:18px;margin:25px auto 0;padding:24px;max-width:850px;border:2px solid #fff;border-radius:25px;background:#fffdfb;box-shadow:0 6px 0 #eed8e4,0 15px 30px #986c8b14}.fortune-detail-icon{flex:0 0 55px;width:55px;height:55px;display:grid;place-items:center;border-radius:18px;background:#fff0f5;font-size:28px}.fortune-detail h3{margin:0 0 7px;color:#936c89;font-family:var(--serif);font-size:22px}.fortune-detail p{margin:4px 0;color:#806f7d;font-size:13px;line-height:1.8}.fortune-note{text-align:center;color:#a18c9b;font-size:11px;margin:20px 0 0}@media(max-width:760px){.fortune-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.fortune-choice{min-height:94px}.fortune-detail{padding:18px}}@media(max-width:430px){.fortune-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.fortune-choice{min-height:88px}.fortune-tabs{gap:8px}.fortune-tab{padding:10px 17px;font-size:13px}.fortune-detail{gap:12px}.fortune-detail-icon{flex-basis:43px;width:43px;height:43px}}
-/* V2.5 首頁主視覺放大與立體層次 */
-.hero{min-height:780px;height:min(920px,calc(100svh - 70px))}
-.hero-content{width:min(1080px,calc(100% - 40px));padding:62px 0 145px}
-.hero .eyebrow{font-size:16px;letter-spacing:.38em;text-shadow:0 2px 0 #fff,0 4px 8px #a77b9a55}
-.hero .version-tag{font-size:14px;padding:9px 24px;border-width:2px;box-shadow:0 4px 0 #e4b9ca,0 9px 18px #986c8b30}
-.hero h1{font-size:clamp(58px,9vw,104px);line-height:1.28;letter-spacing:.12em;margin:26px 0 18px;-webkit-text-stroke:1px rgba(255,255,255,.48);filter:drop-shadow(0 3px 0 #d28e91) drop-shadow(0 7px 0 #b97888) drop-shadow(0 12px 0 #9f6b86) drop-shadow(0 19px 12px #81587588)}
-.hero h1 .year{font-size:.9em;filter:drop-shadow(0 3px 0 #d18b86) drop-shadow(0 7px 0 #b4778b) drop-shadow(0 12px 0 #986985) drop-shadow(0 19px 12px #81587577)}
-.hero .hero-sub{font-size:clamp(20px,2.6vw,27px);padding:12px 32px;margin:30px auto 40px;border-width:3px;box-shadow:0 7px 0 #e7bdcf,0 12px 22px #986c8b30;text-shadow:0 1px 0 #fff}
-.hero .hero-actions{gap:18px}
-.hero .btn{min-height:60px;padding:14px 32px;font-size:16px;border-width:2px;box-shadow:0 7px 0 #eacbd6,0 12px 22px #986c8b30}
-.hero .btn.primary{box-shadow:0 7px 0 #cc7488,0 13px 24px #cc748855}
-.hero .scroll-note{font-size:13px;font-weight:800;letter-spacing:.3em;text-shadow:0 1px 0 #fff}
-@media(max-width:760px){
- .hero{min-height:700px;height:calc(100svh - 62px)}
- .hero-content{width:calc(100% - 28px);padding:48px 0 155px}
- .hero .eyebrow{font-size:12px;letter-spacing:.24em}
- .hero .version-tag{font-size:12px;padding:8px 17px}
- .hero h1{font-size:clamp(49px,10.5vw,76px);letter-spacing:.08em;margin:22px 0 14px}
- .hero .hero-sub{font-size:clamp(17px,4vw,22px);padding:10px 19px;margin:23px auto 30px;letter-spacing:.1em}
- .hero .btn{min-height:54px;padding:12px 21px;font-size:14px}
-}
-@media(max-width:430px){
- .hero{min-height:680px}
- .hero-content{padding-bottom:145px}
- .hero h1{font-size:clamp(43px,11.5vw,58px);letter-spacing:.055em}
- .hero .hero-sub{font-size:17px;padding:9px 14px}
- .hero .hero-actions{gap:12px}
- .hero .btn{min-height:50px;padding:10px 16px;font-size:13px}
-}
-
-
-/* V2.6 世界城市風景與新年煙火主視覺 */
-.hero{background:#342b49 url("https://images.unsplash.com/photo-1736108911362-2779b671e3e4?auto=format&fit=crop&fm=jpg&ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&q=85&w=2400") center 43%/cover no-repeat}
-.hero:before{z-index:-1;background:linear-gradient(180deg,rgba(28,24,48,.28) 0%,rgba(39,25,49,.43) 44%,rgba(40,25,42,.68) 100%),linear-gradient(90deg,rgba(34,25,46,.25),transparent 48%,rgba(34,25,46,.2))}
-.hero:after{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 34%,rgba(255,205,133,.15),transparent 42%),linear-gradient(0deg,rgba(255,210,160,.13),transparent 35%)}
-.hero .sun{opacity:.22;mix-blend-mode:screen}.hero .horizon{opacity:.2}
-.hero h1{background:linear-gradient(180deg,#fff 0%,#fff4c9 43%,#ffd0a8 72%,#ffb6c1 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 3px 0 #a65e78) drop-shadow(0 7px 0 #784766) drop-shadow(0 13px 0 #4b304f) drop-shadow(0 19px 15px rgba(10,8,22,.7))}
-.hero h1 .year{background:linear-gradient(180deg,#fff 0%,#ffe9ae 45%,#ffbd9f 78%,#ff9fb6 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 3px 0 #a65e78) drop-shadow(0 7px 0 #784766) drop-shadow(0 13px 0 #4b304f) drop-shadow(0 19px 15px rgba(10,8,22,.7))}
-.hero .eyebrow{color:#fff4dc;text-shadow:0 2px 8px #24172e}.hero .version-tag{background:rgba(255,248,240,.88);color:#95627d}
-.hero .hero-sub{color:#fff8ee;background:rgba(60,39,61,.62);border-color:rgba(255,255,255,.9);box-shadow:0 7px 0 rgba(99,57,83,.72),0 12px 25px #160e24aa;text-shadow:0 2px 5px #25162d}
-.hero .scroll-note{color:#fff3df;text-shadow:0 2px 8px #21142a}
-.hero-photo-credit{display:none!important}
-@media(max-width:760px){.hero{background-position:54% center}.hero:before{background:linear-gradient(180deg,rgba(28,24,48,.36),rgba(39,25,49,.48) 48%,rgba(40,25,42,.72))}.hero-photo-credit{display:none!important}}
-
-
-/* V2.7 日月潭主視覺・藍紫色大耳狗次視覺 */
-.hero{background:#1e3c56 url("https://images.unsplash.com/photo-1743653258442-a37c15086a59?auto=format&fit=crop&fm=jpg&ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&q=85&w=2400") center 48%/cover no-repeat}
-.hero:before{z-index:-1;background:linear-gradient(180deg,rgba(14,32,53,.26) 0%,rgba(20,37,63,.34) 42%,rgba(23,31,58,.68) 100%),linear-gradient(90deg,rgba(16,33,53,.18),transparent 50%,rgba(16,33,53,.18))}
-.hero:after{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 30%,rgba(210,232,255,.13),transparent 46%),linear-gradient(0deg,rgba(32,49,87,.16),transparent 42%)}
-.hero .sun,.hero .horizon,
-.hero h1{filter:drop-shadow(0 3px 0 #31506c) drop-shadow(0 7px 0 #233d59) drop-shadow(0 13px 0 #182c48) drop-shadow(0 19px 15px rgba(5,16,32,.72))}
-.hero h1 .year{filter:drop-shadow(0 3px 0 #31506c) drop-shadow(0 7px 0 #233d59) drop-shadow(0 13px 0 #182c48) drop-shadow(0 19px 15px rgba(5,16,32,.72))}
-.hero .eyebrow{color:#eff7ff}.hero .version-tag{color:#466b91}
-.hero .hero-sub{background:rgba(20,42,68,.66);border-color:rgba(255,255,255,.88)}
-.hero-photo-credit{display:none!important}
-.gratitude-art{min-height:390px;position:relative;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 50% 38%,rgba(190,184,255,.48),transparent 42%),linear-gradient(145deg,#7184d8 0%,#7770c8 45%,#a18bdc 100%)}
-.gratitude-art:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#fff 1px,transparent 1.8px),radial-gradient(#d9e8ff 1px,transparent 1.8px);background-size:38px 38px,57px 57px;background-position:0 0,18px 20px;opacity:.48}
-.gratitude-art:after{content:"";position:absolute;bottom:32px;color:#fff;font-size:12px;letter-spacing:.24em;text-shadow:0 2px 8px #34356f}
-.cinnamoroll-frame{position:relative;z-index:1;width:min(76%,360px);padding:12px;border:3px solid rgba(255,255,255,.88);border-radius:32px;background:rgba(255,255,255,.94);box-shadow:0 12px 0 rgba(51,53,117,.18),0 22px 42px rgba(31,31,83,.25);transform:rotate(-2deg)}
-.cinnamoroll-frame img{display:block;width:100%;height:auto;border-radius:22px}
-.cinnamoroll-credit{position:absolute;z-index:2;right:13px;bottom:10px;color:rgba(255,255,255,.8);font-size:9px;letter-spacing:.03em}
-@media(max-width:760px){.hero{background-position:53% center}.hero:before{background:linear-gradient(180deg,rgba(14,32,53,.32),rgba(20,37,63,.42) 48%,rgba(23,31,58,.72))}.hero-photo-credit{display:none!important}.gratitude-art{min-height:270px}.cinnamoroll-frame{width:min(72%,280px)}}
-
-
-/* V2.8 次視覺：藍紫漸層與多枚大耳狗圖示 */
-.gratitude-art{background:radial-gradient(ellipse at 50% 45%,#b9c9ff 0%,transparent 43%),linear-gradient(135deg,#5368c7 0%,#7562c5 48%,#a47bd5 100%)}
-.gratitude-art:before{background-image:radial-gradient(#fff 1.2px,transparent 2px),radial-gradient(#dce5ff 1.2px,transparent 2px),radial-gradient(circle,rgba(255,255,255,.22) 1px,transparent 2px);background-size:34px 34px,51px 51px,76px 76px;background-position:0 0,17px 19px,32px 40px;opacity:.65}
-.cinnamoroll-pattern{position:absolute;inset:0;z-index:1;overflow:hidden}
-.cinnamoroll-tile{position:absolute;width:clamp(48px,10vw,100px);height:auto;object-fit:contain;filter:drop-shadow(0 5px 5px rgba(39,42,105,.22));opacity:.96;animation:cinnamoroll-float 5s ease-in-out infinite}
-.cinnamoroll-tile:nth-of-type(1){left:4%;top:8%;width:clamp(45px,8vw,78px);transform:rotate(-17deg);animation-delay:-.8s}
-.cinnamoroll-tile:nth-of-type(2){left:22%;top:4%;width:clamp(42px,7vw,70px);transform:rotate(12deg);animation-delay:-2s}
-.cinnamoroll-tile:nth-of-type(3){left:44%;top:7%;width:clamp(48px,8vw,82px);transform:rotate(-8deg);animation-delay:-1.2s}
-.cinnamoroll-tile:nth-of-type(4){right:5%;top:8%;width:clamp(48px,9vw,88px);transform:rotate(16deg);animation-delay:-2.8s}
-.cinnamoroll-tile:nth-of-type(5){left:10%;top:38%;width:clamp(55px,10vw,100px);transform:rotate(10deg);animation-delay:-1.7s}
-.cinnamoroll-tile:nth-of-type(6){right:9%;top:37%;width:clamp(55px,10vw,100px);transform:rotate(-12deg);animation-delay:-.4s}
-.cinnamoroll-tile:nth-of-type(7){left:2%;bottom:8%;width:clamp(48px,8vw,80px);transform:rotate(14deg);animation-delay:-2.4s}
-.cinnamoroll-tile:nth-of-type(8){left:24%;bottom:5%;width:clamp(42px,7vw,72px);transform:rotate(-10deg);animation-delay:-1s}
-.cinnamoroll-tile:nth-of-type(9){right:23%;bottom:5%;width:clamp(42px,7vw,72px);transform:rotate(13deg);animation-delay:-3s}
-.cinnamoroll-tile:nth-of-type(10){right:2%;bottom:9%;width:clamp(48px,8vw,80px);transform:rotate(-15deg);animation-delay:-1.4s}
-.cinnamoroll-tile:nth-of-type(11){left:35%;top:29%;width:clamp(46px,8vw,82px);transform:rotate(8deg);animation-delay:-2.2s}
-.cinnamoroll-tile:nth-of-type(12){right:34%;top:29%;width:clamp(46px,8vw,82px);transform:rotate(-9deg);animation-delay:-.6s}
-.cinnamoroll-tile:nth-of-type(13){left:47%;bottom:17%;width:clamp(42px,7vw,72px);transform:rotate(5deg);animation-delay:-1.9s}
-.cinnamoroll-title{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:9px 19px;border:2px solid rgba(255,255,255,.85);border-radius:999px;background:rgba(255,255,255,.78);color:#5869b3;font-size:clamp(12px,2vw,18px);font-weight:900;letter-spacing:.2em;box-shadow:0 5px 0 rgba(54,57,125,.18);white-space:nowrap}
-.cinnamoroll-credit{z-index:3}
-@keyframes cinnamoroll-float{0%,100%{translate:0 0}50%{translate:0 -8px}}
-@media(max-width:760px){.gratitude-art{min-height:270px}.cinnamoroll-tile{filter:drop-shadow(0 3px 3px rgba(39,42,105,.2))}.cinnamoroll-title{padding:7px 13px;font-size:11px}}
-@media(prefers-reduced-motion:reduce){.cinnamoroll-tile{animation:none}}
-
-
-/* V2.9 藍紫色大耳狗全站主題與立體Q版標題 */
-:root{--ink:#514d7b;--muted:#7774a5;--cream:#f8f6ff;--shadow:0 12px 0 rgba(119,111,190,.12),0 22px 45px rgba(71,64,139,.15)}
-body{color:#514d7b;background:linear-gradient(180deg,#e8e9ff 0%,#f0eaff 38%,#e7f2ff 72%,#f1eaff 100%)}
-.topbar{background:rgba(239,237,255,.91);border-bottom:2px solid #d6d2ff}
-.brand{color:#615a9c;text-shadow:1px 2px 0 #fff,2px 4px 0 #c9c5f5}
-.brand span{color:#9284d8}
-.nav-links{color:#66639a}.nav-links a:hover{color:#a184dc}
-.hero{background-color:#514b91}
-.hero:before{background:linear-gradient(180deg,rgba(48,48,112,.24),rgba(65,49,126,.45) 58%,rgba(57,44,112,.7)),radial-gradient(ellipse at 50% 32%,rgba(193,187,255,.2),transparent 48%)}
-.hero h1,.hero h1 .year{font-family:"Arial Rounded MT Bold","Noto Sans TC","Microsoft JhengHei",sans-serif;font-weight:1000;letter-spacing:.08em;-webkit-text-stroke:1.5px #fff;background:linear-gradient(180deg,#fff 0%,#f4edff 38%,#c8c0ff 70%,#a7a2f5 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none;filter:drop-shadow(0 3px 0 #8b80d5) drop-shadow(0 7px 0 #6659ad) drop-shadow(0 11px 0 #4d438d) drop-shadow(0 17px 10px rgba(31,27,86,.55))}
-.hero .hero-sub{color:#665e9d;background:rgba(248,247,255,.92);border-color:#fff;box-shadow:0 7px 0 #b9b2ee,0 12px 22px #3d347544}
-.hero .btn{color:#655d9f;background:linear-gradient(180deg,#fff,#e8e5ff);box-shadow:0 7px 0 #bcb6eb,0 12px 22px #39317430}
-.hero .btn.primary{color:#fff;background:linear-gradient(180deg,#a99cf0,#7668ca);box-shadow:0 7px 0 #50458f,0 13px 24px #30276b66}
-section{background-color:#eeedff}
-section .section-heading h2, .closing .big-wish{color:#6961a8;text-shadow:1px 2px 0 #fff,2px 4px 0 #c9c4f4,4px 7px 0 #a6a0df,0 10px 15px #62599b35}
-.intro{background-color:#f1efff;background-image:linear-gradient(135deg,rgba(245,243,255,.94),rgba(224,231,255,.86)),url("https://corporate.sanrio.co.jp/en/business-info/images/img_cinnamoroll.png");background-size:cover,118px;background-repeat:no-repeat,repeat;background-position:center,18px 12px}
-main>section:nth-of-type(2){background-image:linear-gradient(135deg,rgba(226,235,255,.94),rgba(241,231,255,.9)),url("https://corporate.sanrio.co.jp/en/business-info/images/img_cinnamoroll.png");background-size:cover,150px;background-repeat:no-repeat,repeat;background-position:center,65px 38px}
-.gratitude{background-color:#e6e4ff;background-image:linear-gradient(145deg,rgba(216,218,255,.88),rgba(237,225,255,.9)),url("https://corporate.sanrio.co.jp/en/business-info/images/img_cinnamoroll.png");background-size:cover,175px;background-repeat:no-repeat,repeat;background-position:center,30px 70px}
-.gratitude-art{background-color:#7770c9;background-image:linear-gradient(145deg,rgba(92,91,177,.48),rgba(158,139,218,.42)),url("https://corporate.sanrio.co.jp/en/business-info/images/img_cinnamoroll.png");background-size:cover,125px;background-repeat:no-repeat,repeat;background-position:center,center}
-.future{background-color:#e8f0ff;background-image:linear-gradient(145deg,rgba(227,239,255,.9),rgba(238,230,255,.9)),url("https://corporate.sanrio.co.jp/en/business-info/images/img_cinnamoroll.png");background-size:cover,135px;background-repeat:no-repeat,repeat;background-position:center,90px 20px}
-.fortune-section{background-color:#e8e5ff;background-image:linear-gradient(145deg,rgba(224,222,255,.91),rgba(238,230,255,.9)),url("https://corporate.sanrio.co.jp/en/business-info/images/img_cinnamoroll.png");background-size:cover,160px;background-repeat:no-repeat,repeat;background-position:center,40px 55px}
-.wish-section{background-color:#e5e9ff;background-image:linear-gradient(180deg,rgba(222,229,255,.9),rgba(237,229,255,.92)),url("https://corporate.sanrio.co.jp/en/business-info/images/img_cinnamoroll.png");background-size:cover,145px;background-repeat:no-repeat,repeat;background-position:center,110px 30px}
-.closing{background-color:#e9e4ff;background-image:linear-gradient(180deg,rgba(232,226,255,.9),rgba(221,230,255,.92)),url("https://corporate.sanrio.co.jp/en/business-info/images/img_cinnamoroll.png");background-size:cover,185px;background-repeat:no-repeat,repeat;background-position:center,25px 80px}
-.memory-card,.gratitude-panel,.wish-box,.future-item,.fortune-detail{border-color:#fff;box-shadow:0 6px 0 #d0ccf2,0 16px 35px rgba(71,64,139,.13)}
-.memory-card{background:linear-gradient(150deg,#fff,#f0efff)}
-.memory-card:nth-child(2){background:linear-gradient(150deg,#fff,#eaf4ff)}
-.memory-card:nth-child(3){background:linear-gradient(150deg,#fff,#f3efff)}
-.memory-card:nth-child(4){background:linear-gradient(150deg,#fff,#e9e7ff)}
-.memory-icon{background:#e7e5ff;color:#766bc5;box-shadow:inset 0 -4px 0 #c9c4f4}
-.gratitude-art:before{color:#fff;text-shadow:3px 4px 0 #8277c8,6px 8px 0 #5c529f,0 12px 20px #29245e66}
-.future-item{background:#fff9}.future-item:nth-child(2){background:#edf5ff}.future-item:nth-child(3){background:#f3efff}.future-item:nth-child(4){background:#e9e8ff}
-.future-item h3,.fortune-detail h3{color:#7168b2}
-.wish-box{background:rgba(255,255,255,.94)}
-.wish-form input{border:2px solid #d9d5f7}
-footer{background:linear-gradient(90deg,#d9d9ff,#e9ddff,#dceaff);color:#625d9b}
-.version-tag{color:#7065b3;background:rgba(255,255,255,.82);box-shadow:0 4px 0 #c6c0ef,0 9px 18px #62599b30}
-.fortune-tab{color:#746bb3;box-shadow:0 5px 0 #d0caf0}
-.fortune-tab.active{background:linear-gradient(180deg,#aaa1f2,#786bc9);box-shadow:0 5px 0 #51468e}
-.fortune-choice{color:#6962a2;box-shadow:0 5px 0 #d8d3f3}
-.fortune-choice:nth-child(3n+2){background:linear-gradient(150deg,#fff,#edf5ff)}
-.fortune-choice:nth-child(3n){background:linear-gradient(150deg,#fff,#f2edff)}
-.fortune-detail{background:#fff}
-@media(max-width:760px){.nav-links{background:rgba(239,237,255,.98)}}
-
-
-/* V3.0 全站標楷體、加大閱讀字級與丁未羊年犯太歲專區 */
-html,body,body *{font-family:"DFKai-SB","BiauKai","標楷體",serif!important}
-body{font-size:18px;line-height:2;color:#514d7b}
-.nav-links{font-size:16px;gap:clamp(10px,2vw,24px)}
-.brand{font-size:20px}
-.hero .eyebrow{font-size:18px}
-.hero .hero-sub{font-size:clamp(21px,2.8vw,29px)}
-.hero .btn{font-size:18px}
-.section-heading .eyebrow{font-size:15px}
-.section-heading p{font-size:17px;line-height:1.9}
-.intro-copy{font-size:clamp(20px,2.5vw,24px);line-height:2.15}
-.memory-card h3,.future-item h3{font-size:22px}
-.memory-card p,.future-item p{font-size:16px;line-height:2}
-.gratitude-text h3{font-size:28px}
-.gratitude-text p{font-size:17px;line-height:2.05}
-.wish-box p{font-size:17px;line-height:2}
-.wish-form input,.wish-form button{font-size:17px}
-.wish-result{font-size:20px}
-.countdown{font-size:16px}
-.countdown strong{font-size:clamp(27px,4.6vw,44px)}
-.fortune-tab{font-size:17px}
-.fortune-choice strong{font-size:17px}
-.fortune-choice small{font-size:13px;line-height:1.7}
-.fortune-detail h3{font-size:25px}
-.fortune-detail p{font-size:17px;line-height:2}
-.fortune-note{font-size:14px;line-height:1.9}
-.closing p{font-size:16px;line-height:2}
-footer{font-size:14px;line-height:1.9}
-.taisui-section{background:linear-gradient(145deg,#e5e3ff,#e8efff 52%,#f0e8ff);background-image:linear-gradient(145deg,rgba(229,227,255,.94),rgba(232,239,255,.94),rgba(240,232,255,.94)),url("https://corporate.sanrio.co.jp/en/business-info/images/img_cinnamoroll.png");background-size:cover,170px;background-repeat:no-repeat,repeat;background-position:center,55px 25px}
-.taisui-intro{max-width:850px;margin:0 auto 28px;padding:20px 25px;border:2px solid #fff;border-radius:22px;background:rgba(255,255,255,.85);box-shadow:0 5px 0 #d0caf0;color:#655f9c;font-size:19px;line-height:2}
-.taisui-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.taisui-card{padding:25px 27px;border:2px solid #fff;border-radius:25px;background:rgba(255,255,255,.92);box-shadow:0 6px 0 #d0caf0,0 15px 30px rgba(71,64,139,.12)}
-.taisui-symbol{font-size:42px;line-height:1.4}
-.taisui-type{display:inline-block;margin:8px 0;padding:4px 13px;border-radius:99px;background:#eeebff;color:#7167b3;font-size:15px;font-weight:bold}
-.taisui-card h3{margin:5px 0 10px;color:#625b9d;font-size:25px}
-.taisui-card p,.taisui-card li{font-size:17px;line-height:2;color:#6e6a99}
-.taisui-card ul{padding-left:1.4em;margin:10px 0 0}
-.taisui-practice{margin:25px auto 0;padding:25px 28px;max-width:900px;border:2px solid #fff;border-radius:24px;background:rgba(255,255,255,.87);box-shadow:0 5px 0 #d0caf0}
-.taisui-practice h3{margin:0 0 8px;color:#655d9f;font-size:23px}
-.taisui-practice p{font-size:17px;line-height:2;color:#6e6a99}
-.taisui-practice .taisui-note{padding-top:12px;border-top:1px solid #dcd8f5;font-size:15px;color:#827ca9}
-@media(max-width:760px){body{font-size:17px}.nav-links{font-size:17px}.taisui-grid{grid-template-columns:1fr}.taisui-card{padding:22px}.taisui-intro{font-size:17px;padding:17px}.taisui-card p,.taisui-card li,.taisui-practice p{font-size:16px}.section-heading p{font-size:16px}.memory-card p,.future-item p{font-size:15px}.gratitude-text p,.fortune-detail p{font-size:16px}}
-@media(max-width:430px){.hero .eyebrow{font-size:14px}.hero .hero-sub{font-size:18px}.taisui-symbol{font-size:36px}.taisui-card h3{font-size:23px}.taisui-practice{padding:20px}.taisui-practice .taisui-note{font-size:14px}}
-
-
-/* V3.1 犯太歲生肖出生年次與年齡對照 */
-.taisui-years{margin:12px 0 16px;padding:13px 15px;border:1px solid #e4def8;border-radius:16px;background:linear-gradient(135deg,#f7f6ff,#f0f7ff)}
-.taisui-years>strong{display:block;margin-bottom:7px;color:#655d9f;font-size:16px}
-.taisui-years ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px;margin:0;padding-left:1.25em}
-.taisui-years li{font-size:15px;line-height:1.8;color:#6e6a99}
-.taisui-card .taisui-years li{font-size:15px}
-.taisui-practice .taisui-note{line-height:1.9}
-/* 明亮、清楚的日月潭白天全景主視覺 */
-.hero{background-image:url("https://www.sunmoonlake.gov.tw/en/Guides/UserFiles/1/Tours/%E5%90%91%E5%B1%B1%E9%81%8A%E5%AE%A2%E4%B8%AD%E5%BF%83%20%281%29.jpg");background-position:center 48%;background-size:cover}
-.hero:before{background:linear-gradient(180deg,rgba(17,35,62,.12) 0%,rgba(20,39,67,.20) 48%,rgba(20,35,59,.42) 100%)}
-.hero:after{background:linear-gradient(90deg,rgba(14,32,55,.10),transparent 50%,rgba(14,32,55,.08))}
-.hero .sun,.hero .horizon{display:none}
-.hero-photo-credit{display:none!important}
-@media(max-width:760px){.taisui-years ul{grid-template-columns:1fr}.taisui-years li,.taisui-card .taisui-years li{font-size:15px}.hero{background-position:54% center}}
-
-
-/* V3.2 大耳狗多款獨立姿態插畫與漂浮動態 */
-.cinnamoroll-pattern{background:radial-gradient(circle at 50% 48%,rgba(255,255,255,.16),transparent 55%),linear-gradient(145deg,#6478d5,#7d70cf 55%,#a48cdd)}
-.cinnamoroll-figure{position:absolute;display:block;width:clamp(82px,12vw,132px);height:auto;filter:drop-shadow(0 9px 7px rgba(35,37,103,.28));animation:cinnamoroll-drift 5.2s ease-in-out infinite;transform-origin:50% 65%}
-.cinnamoroll-figure svg{display:block;width:100%;height:auto;overflow:visible}
-.cinnamoroll-figure .cinnamon-body>circle,.cinnamoroll-figure .cinnamon-body>ellipse,.cinnamoroll-figure .cinnamon-body>path:not(.ear):not(.eyes):not(.mouth):not(.accent){fill:#fff;stroke:#a7b5ec;stroke-width:2}
-.cinnamoroll-figure .ear{fill:#fff;stroke:#a7b5ec;stroke-width:2;stroke-linejoin:round}
-.cinnamoroll-figure .eyes{fill:none;stroke:#5369b5;stroke-width:3.2;stroke-linecap:round}
-.cinnamoroll-figure .mouth{fill:none;stroke:#e99cae;stroke-width:2.2;stroke-linecap:round}
-.cinnamoroll-figure .accent{fill:#ffd5e4;stroke:#e6a7c6;stroke-width:2;stroke-linejoin:round}
-.pose-1{left:3%;top:7%;width:clamp(95px,14vw,145px);animation-delay:-.7s;--tilt:-8deg}
-.pose-2{left:25%;top:5%;width:clamp(80px,11vw,116px);animation-delay:-2.1s;--tilt:7deg}
-.pose-3{right:24%;top:7%;width:clamp(84px,12vw,122px);animation-delay:-1.4s;--tilt:-5deg}
-.pose-4{right:3%;top:8%;width:clamp(100px,14vw,145px);animation-delay:-2.8s;--tilt:8deg}
-.pose-5{left:7%;bottom:7%;width:clamp(96px,13vw,136px);animation-delay:-1.8s;--tilt:6deg}
-.pose-6{left:34%;bottom:4%;width:clamp(76px,10vw,105px);animation-delay:-.4s;--tilt:-7deg}
-.pose-7{right:31%;bottom:5%;width:clamp(85px,11vw,116px);animation-delay:-2.5s;--tilt:5deg}
-.pose-8{right:5%;bottom:7%;width:clamp(96px,13vw,136px);animation-delay:-1.1s;--tilt:-8deg}
-@keyframes cinnamoroll-drift{0%,100%{transform:translate3d(0,0,0) rotate(var(--tilt,0deg))}50%{transform:translate3d(0,-17px,0) rotate(calc(var(--tilt,0deg) * -1))}}
-.cinnamoroll-title{z-index:2;padding:12px 24px;font-size:clamp(15px,2vw,20px);box-shadow:0 6px 0 rgba(54,57,125,.22),0 0 28px rgba(255,255,255,.65)}
-.cinnamoroll-credit{position:relative;z-index:3}
-@media(max-width:760px){.cinnamoroll-figure{width:clamp(70px,18vw,100px)}.pose-1{left:1%;top:5%}.pose-2{left:25%;top:4%}.pose-3{right:23%;top:4%}.pose-4{right:1%;top:6%}.pose-5{left:2%;bottom:5%}.pose-6{left:30%;bottom:3%}.pose-7{right:27%;bottom:4%}.pose-8{right:2%;bottom:5%}.cinnamoroll-title{font-size:12px;padding:8px 14px}}
-@media(prefers-reduced-motion:reduce){.cinnamoroll-figure{animation:none}}
-
-
-/* V3.7 飛翔姿態大耳狗主視覺 */
-.hero-flyer{top:20%;right:7%;width:clamp(190px,25vw,300px);animation:hero-dog-flight-v35 5.2s ease-in-out infinite;transform-origin:50% 55%}
-.hero-flyer .flying-dog{filter:drop-shadow(0 4px 0 rgba(174,188,231,.12))}
-@keyframes hero-dog-flight-v35{
-  0%,100%{transform:translate3d(0,2px,0) rotate(5deg) scale(1)}
-  35%{transform:translate3d(-10px,-13px,0) rotate(1deg) scale(1.025)}
-  70%{transform:translate3d(7px,-22px,0) rotate(-4deg) scale(1.015)}
-}
-.hero-flyer .flight-trails{animation:flight-trail-glide 2.8s ease-in-out infinite}
-@keyframes flight-trail-glide{0%,100%{opacity:.48;transform:translateX(4px)}50%{opacity:.95;transform:translateX(-5px)}}
-.hero-version{top:20px;right:24px;z-index:8}
-@media(max-width:760px){.hero-flyer{top:21%;right:3%;width:clamp(150px,34vw,205px)}}
-@media(max-width:430px){.hero-flyer{top:22%;right:1%;width:132px}}
-@media(prefers-reduced-motion:reduce){.hero-flyer,.hero-flyer .flight-trails{animation:none}}
-
-
-/* V3.7 藍紫夢幻大耳狗視覺更新 */
-:root{--ink:#454879;--muted:#6f73a8;--cream:#f5f4ff;--shadow:0 12px 0 rgba(119,111,190,.12),0 22px 45px rgba(71,64,139,.15)}
-html,body,body *{font-family:"標楷體","DFKai-SB","BiauKai",serif!important}
-body{color:#454879;background:linear-gradient(180deg,#dfe5ff 0%,#e9e3ff 35%,#dcecff 70%,#ece4ff 100%);font-size:19px;line-height:2.05}
-.topbar{background:rgba(231,233,255,.94);border-bottom:2px solid #c9d0fb}
-.brand{color:#50558f;text-shadow:1px 2px 0 #fff,2px 4px 0 #c5cafa}
-.brand span{color:#8278ce}
-.nav-links{color:#555b98;font-size:17px}
-.nav-links a:hover{color:#8876d4}
-.hero{background-color:#384b8d;background-image:url("https://www.sunmoonlake.gov.tw/en/Guides/UserFiles/1/Tours/%E5%90%91%E5%B1%B1%E9%81%8A%E5%AE%A2%E4%B8%AD%E5%BF%83%20%281%29.jpg");background-position:center 48%;background-size:cover}
-.hero:before{z-index:-1;background:linear-gradient(180deg,rgba(19,38,76,.16) 0%,rgba(29,43,86,.24) 45%,rgba(30,35,83,.56) 100%)}
-.hero:after{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(19,33,72,.14),transparent 52%,rgba(19,33,72,.12))}
-.hero h1,.hero h1 .year{font-family:"標楷體","DFKai-SB","BiauKai",serif!important;font-weight:1000;letter-spacing:.08em;-webkit-text-stroke:1.5px rgba(255,255,255,.96);background:linear-gradient(180deg,#fff 0%,#f2efff 42%,#c5c6ff 72%,#a5a8f4 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none;filter:drop-shadow(0 3px 0 #8b80d5) drop-shadow(0 7px 0 #6659ad) drop-shadow(0 11px 0 #4d438d) drop-shadow(0 17px 10px rgba(31,27,86,.55))}
-.hero .eyebrow{color:#fff;text-shadow:0 2px 8px #1b2457}
-.hero .hero-sub{color:#514d91;background:rgba(250,250,255,.93);border-color:#fff;box-shadow:0 7px 0 #b9b2ee,0 12px 22px #3d347544}
-.hero .btn{color:#55519a;background:linear-gradient(180deg,#fff,#e8e5ff);box-shadow:0 7px 0 #bcb6eb,0 12px 22px #39317430}
-.hero .btn.primary{color:#fff;background:linear-gradient(180deg,#a99cf0,#7668ca);box-shadow:0 7px 0 #50458f,0 13px 24px #30276b66}
-.hero-version{position:absolute;top:18px;right:20px;z-index:12;padding:10px 17px;border:1px solid #fff;border-radius:999px;background:rgba(248,248,255,.92);color:#514d91;font-size:15px;font-weight:900;letter-spacing:.04em;box-shadow:0 5px 0 rgba(88,84,163,.25),0 10px 22px rgba(31,35,89,.22);backdrop-filter:blur(10px)}
-section{position:relative;isolation:isolate;overflow:hidden}
-section .section-inner{position:relative;z-index:1}
-.intro{background:linear-gradient(135deg,#e8ebff,#e4f0ff)}
-.gratitude{background:linear-gradient(145deg,#dcdfff,#e9e0ff 55%,#dcecff)}
-.future{background:linear-gradient(145deg,#dcecff,#e9e4ff 55%,#e1e7ff)}
-.fortune-section{background:linear-gradient(145deg,#dfe1ff,#e8e1ff 52%,#dcedff)}
-.taisui-section{background:linear-gradient(145deg,#dfe2ff,#e2edff 52%,#ece2ff)}
-.wish-section{background:linear-gradient(180deg,#dce8ff,#e9e1ff)}
-.closing{background:linear-gradient(180deg,#e4e0ff,#dceaff)}
-section .section-heading h2,.closing .big-wish{color:#5e5ba5;text-shadow:1px 2px 0 #fff,2px 4px 0 #c9c4f4,4px 7px 0 #a6a0df,0 10px 15px #62599b35}
-.section-heading p,.intro-copy,.memory-card p,.future-item p,.gratitude-text p,.fortune-detail p,.taisui-card p,.taisui-card li,.taisui-practice p,.wish-box p,.closing p{font-size:18px;line-height:2.05}
-.intro-copy{font-size:clamp(21px,2.5vw,25px)}
-.memory-card,.gratitude-panel,.wish-box,.future-item,.fortune-detail,.taisui-card,.taisui-practice{border:2px solid #fff;box-shadow:0 6px 0 #d0ccf2,0 16px 35px rgba(71,64,139,.13)}
-.memory-card,.wish-box,.fortune-detail,.taisui-card,.taisui-practice{background:rgba(255,255,255,.94)}
-.memory-card h3,.future-item h3,.taisui-card h3{font-size:23px;color:#625b9d}
-.memory-card p,.future-item p{font-size:17px}
-.gratitude-text h3{font-size:29px}
-.gratitude-text p{font-size:18px}
-.future-item{background:rgba(255,255,255,.85)}
-.future-item:nth-child(2){background:#edf5ff}.future-item:nth-child(3){background:#f3efff}.future-item:nth-child(4){background:#e9e8ff}
-.fortune-tab{font-size:18px;color:#746bb3;box-shadow:0 5px 0 #d0caf0}
-.fortune-tab.active{background:linear-gradient(180deg,#aaa1f2,#786bc9);box-shadow:0 5px 0 #51468e}
-.fortune-choice{color:#5f5c9e;background:linear-gradient(150deg,#fff,#eeefff);box-shadow:0 5px 0 #d8d3f3}
-.fortune-choice strong{font-size:18px}.fortune-choice small{font-size:14px;line-height:1.8}
-.fortune-detail h3{font-size:26px;color:#625b9d}.fortune-detail p{font-size:18px}
-.taisui-intro{font-size:20px;line-height:2.1}
-.taisui-card h3{font-size:27px}
-.taisui-card p,.taisui-card li,.taisui-practice p{font-size:18px;line-height:2.05}
-.taisui-years{background:linear-gradient(135deg,#f7f6ff,#edf5ff);border-color:#d8d9fb}
-.taisui-years>strong{font-size:18px}
-.taisui-years li,.taisui-card .taisui-years li{font-size:16px;line-height:1.9}
-.taisui-practice h3{font-size:25px}
-.taisui-practice .taisui-note{font-size:16px}
-.wish-form input,.wish-form button{font-size:18px}
-.wish-result{font-size:21px}
-.countdown{font-size:17px}.countdown strong{font-size:clamp(28px,4.6vw,46px)}
-footer{background:linear-gradient(90deg,#d2d8ff,#e2d8ff,#d4e7ff);color:#575995;font-size:15px}
-.dog-scene{position:absolute;z-index:0;width:clamp(92px,13vw,150px);pointer-events:none;opacity:.94;filter:drop-shadow(0 9px 8px rgba(48,48,120,.2));animation:section-dog-float 5.6s ease-in-out infinite}
-.dog-scene svg{width:100%;height:auto;display:block}
-.dog-memory{right:3%;bottom:2%;--dog-tilt:8deg}
-.dog-memorycards{right:2%;top:5%;width:clamp(90px,12vw,138px);--dog-tilt:-11deg;animation-delay:-1.9s}
-.dog-thanks{left:2%;bottom:3%;width:clamp(100px,15vw,170px);--dog-tilt:-9deg;animation-delay:-1.2s}
-.dog-future{right:3%;top:9%;--dog-tilt:-6deg;animation-delay:-2.2s}
-.dog-fortune{left:2%;bottom:2%;--dog-tilt:7deg;animation-delay:-.7s}
-.dog-taisui{right:2%;bottom:1%;width:clamp(95px,12vw,135px);--dog-tilt:-7deg;animation-delay:-2.7s}
-.dog-wish{left:3%;top:8%;width:clamp(92px,12vw,135px);--dog-tilt:10deg;animation-delay:-1.7s}
-.dog-closing{left:50%;bottom:0;width:clamp(115px,16vw,180px);transform:translateX(-50%);--dog-tilt:0deg;animation-delay:-.5s}
-@keyframes section-dog-float{0%,100%{translate:0 0;rotate:var(--dog-tilt,0deg)}50%{translate:0 -13px;rotate:calc(var(--dog-tilt,0deg) * -1)}}
-.hero-flyer{top:19%;right:6%;width:clamp(190px,25vw,300px)}
-@media(max-width:760px){
- .hero{background-position:54% center}
- .hero-version{top:10px;right:10px;font-size:12px;padding:7px 10px}
- .hero-flyer{top:21%;right:2%;width:clamp(135px,34vw,190px)}
- .dog-scene{width:82px;opacity:.72}
- .dog-thanks{width:94px}.dog-memorycards{width:76px}.dog-taisui{width:78px}.dog-closing{width:110px}
- .section-heading p,.intro-copy,.memory-card p,.future-item p,.gratitude-text p,.fortune-detail p,.taisui-card p,.taisui-card li,.taisui-practice p,.wish-box p{font-size:16px}
- .taisui-years ul{grid-template-columns:1fr}
- .taisui-years li,.taisui-card .taisui-years li{font-size:15px}
-}
-@media(max-width:430px){
- .hero-version{font-size:10px;padding:6px 8px;right:8px;top:8px}
- .hero h1{font-size:clamp(43px,11.5vw,58px)}
- .hero-flyer{top:22%;right:0;width:125px}
- .dog-scene{width:66px}
- .dog-thanks{width:76px}.dog-memorycards{width:64px}.dog-taisui{width:66px}.dog-closing{width:90px}
- .taisui-card h3{font-size:23px}
- .taisui-card p,.taisui-card li,.taisui-practice p{font-size:15px}
-}
-@media(prefers-reduced-motion:reduce){.dog-scene{animation:none}}
-
-
-/* V3.8 主視覺日月潭明亮實景、移除吉祥物、標楷體與藍紫次視覺 */
-:root{--ink:#45466f;--muted:#686b9b}
-html,body,body *{font-family:"標楷體","DFKai-SB","BiauKai",KaiTi,serif!important}
-body{font-size:18px;line-height:1.95;background:linear-gradient(180deg,#f2f2ff 0%,#eeefff 48%,#f6f1ff 100%);color:#41446f}
-.topbar{background:rgba(244,244,255,.94);border-bottom-color:#d5d6f6}
-.brand{font-size:19px}
-.nav-links{font-size:16px;color:#555b91}
-.hero{background:#315f79 url("https://www.sunmoonlake.gov.tw/fapi/Image?h=0&id=233&l=2&refid=54&type=Attraction&w=0") center 48%/cover no-repeat}
-.hero:before{z-index:-1;background:linear-gradient(180deg,rgba(18,36,62,.20) 0%,rgba(25,42,70,.24) 43%,rgba(26,35,67,.58) 100%),linear-gradient(90deg,rgba(16,33,53,.10),transparent 52%,rgba(16,33,53,.12))}
-.hero:after{background:linear-gradient(0deg,rgba(23,31,65,.18),transparent 48%)}
-.hero-version{position:absolute;z-index:8;top:18px;right:20px;left:auto;padding:9px 15px;border:1px solid rgba(255,255,255,.9);border-radius:999px;background:rgba(34,38,88,.78);backdrop-filter:blur(8px);color:#fff;font-size:14px;font-weight:800;letter-spacing:.04em;box-shadow:0 4px 18px rgba(16,18,58,.24)}
-.hero h1{font-family:"標楷體","DFKai-SB",serif!important;font-weight:900;letter-spacing:.08em;text-shadow:0 3px 0 #8c70bc,0 7px 0 #63529a,0 12px 0 #42366f,0 18px 18px rgba(20,18,58,.55)}
-.hero h1 .year{font-weight:900}
-.hero .hero-sub{font-size:clamp(22px,2.8vw,29px);line-height:1.7}
-.hero .eyebrow{font-size:17px}
-.hero .btn{font-size:18px}
-.hero-flyer,.hero .mascot{display:none!important}
-section{color:#41446f}
-section p,section li{font-size:18px;line-height:2}
-.section-heading p{font-size:17px}
-.section-heading h2{font-size:clamp(32px,4.3vw,46px)}
-.memory-card h3,.future-item h3,.gratitude-text h3{font-size:23px}
-.memory-card p,.future-item p,.gratitude-text p{font-size:17px;line-height:2}
-.intro,.future,.closing{background:linear-gradient(135deg,#eef0ff,#e7e7ff 52%,#f1eaff)}
-.gratitude,.fortune-section,.taisui-section,.wish-section{background:linear-gradient(135deg,#dfe5ff 0%,#dcd9ff 48%,#eee2ff 100%)}
-.gratitude-art{background:radial-gradient(ellipse at 50% 42%,#cbd8ff 0%,transparent 46%),linear-gradient(135deg,#4359b4 0%,#6255b6 48%,#8e70c9 100%)}
-.gratitude-art:before{opacity:.58}
-.gratitude-text{background:rgba(250,250,255,.82)}
-.fortune-choice strong{font-size:17px}
-.fortune-choice small{font-size:13px;line-height:1.7}
-.fortune-detail h3{font-size:26px}
-.fortune-detail p{font-size:18px;line-height:2}
-.fortune-note{font-size:15px;line-height:2}
-.taisui-intro{font-size:20px;line-height:2}
-.taisui-card h3{font-size:25px}
-.taisui-card p,.taisui-card li,.taisui-practice p{font-size:17px;line-height:2}
-.taisui-years>strong{font-size:18px}
-.taisui-years li,.taisui-card .taisui-years li{font-size:16px;line-height:1.9}
-.wish-box p,.wish-form input,.wish-form button,.wish-result{font-size:18px}
-.closing .big-wish{font-size:clamp(27px,4.2vw,42px)}
-.closing p,footer{font-size:16px;line-height:2}
-footer{background:linear-gradient(90deg,#d8ddff,#e2d8ff,#d6e7ff);color:#4f548c}
-@media(max-width:760px){
- .hero-version{top:12px;right:12px;font-size:12px;padding:7px 11px}
- .hero{background-position:54% center}
- section p,section li{font-size:17px}
- .memory-card p,.future-item p,.gratitude-text p{font-size:16px}
- .taisui-card p,.taisui-card li,.taisui-practice p{font-size:16px}
- .taisui-years ul{grid-template-columns:1fr}
-}
-@media(max-width:430px){
- .hero-version{top:9px;right:9px;font-size:10px;padding:6px 9px}
- .hero h1{font-size:clamp(42px,11.5vw,60px)}
- .hero .hero-sub{font-size:19px}
-}
-
-
-/* V4.0：清晰日月潭主視覺、藍紫次視覺、即時時鐘與 144 組搭配 */
-.hero{background-image:url("https://www.sunmoonlake.gov.tw/en/Guides/UserFiles/1/Tours/%E5%90%91%E5%B1%B1%E9%81%8A%E5%AE%A2%E4%B8%AD%E5%BF%83%20%281%29.jpg")!important;background-position:center 48%!important;background-size:cover!important;background-repeat:no-repeat!important}
-.hero:before{background:linear-gradient(180deg,rgba(13,31,58,.10) 0%,rgba(18,38,68,.18) 42%,rgba(20,31,60,.58) 100%)!important}
-.hero:after{background:linear-gradient(90deg,rgba(12,29,55,.08),transparent 48%,rgba(12,29,55,.08))!important}
-.gratitude{background:linear-gradient(145deg,#dce5ff 0%,#d9d5fb 48%,#e8dcff 100%)!important}
-.gratitude-art{background:radial-gradient(circle at 50% 38%,rgba(255,255,255,.42),transparent 42%),linear-gradient(145deg,#667ed4 0%,#7669c6 48%,#a38cdb 100%)!important}
-.gratitude-art:before{color:rgba(255,255,255,.94)!important;text-shadow:3px 4px 0 #5b62a8,6px 8px 0 #765a9d,0 12px 20px rgba(38,35,91,.32)!important}
-.countdown-panel{margin-top:30px;padding:24px 18px 20px;border:2px solid #fff;border-radius:24px;background:linear-gradient(145deg,#f0edff,#e5efff);box-shadow:0 7px 0 #c8c6ef,0 16px 30px rgba(78,74,145,.15)}
-.countdown{margin:0;font-size:19px;font-weight:700;color:#6862a6}
-.countdown strong{display:block;width:100%;margin:15px auto 18px;padding:22px 12px;border:2px solid #fff;border-radius:20px;background:linear-gradient(135deg,#fff,#e9e6ff 55%,#dceaff);color:#4f559b;font-size:clamp(30px,5.4vw,58px);font-weight:900;line-height:1.35;letter-spacing:.04em;box-shadow:0 7px 0 #c4c5ed,0 12px 22px rgba(81,82,151,.15);text-shadow:1px 2px 0 #fff}
-.current-time-label{margin-top:8px;color:#7771ad;font-size:17px;font-weight:800}
-.current-time{margin-top:4px;color:#3f4d91;font-size:clamp(22px,3.2vw,32px);font-weight:900;letter-spacing:.04em;font-variant-numeric:tabular-nums}
-.combo-panel{margin:35px auto 0;padding:clamp(22px,4vw,36px);border:2px solid #fff;border-radius:26px;background:linear-gradient(145deg,#f4f1ff,#edf4ff 60%,#f7efff);box-shadow:0 7px 0 #d2cdef,0 16px 32px rgba(83,76,143,.12)}
-.combo-heading{text-align:center}.combo-heading>span{color:#8278c0;font-size:15px;font-weight:800}.combo-heading h3{margin:8px 0;color:#57569b;font-size:clamp(23px,3vw,30px)}.combo-heading p{max-width:760px;margin:0 auto;color:#6f6d9c;font-size:17px;line-height:1.9}
-.combo-selects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:700px;margin:24px auto}.combo-selects label{display:grid;gap:8px;color:#625f9b;font-size:17px;font-weight:800}.combo-selects select{width:100%;min-height:50px;padding:10px 14px;border:2px solid #d9d6f4;border-radius:14px;background:#fff;color:#514f88;font:inherit;font-size:17px}
-.combo-result{padding:22px;border:1px solid #e0def8;border-radius:20px;background:rgba(255,255,255,.88);color:#5d5d91}.combo-result h4{margin:0 0 8px;color:#58579c;font-size:24px}.combo-result p{margin:7px 0;font-size:16px;line-height:1.9}.combo-result .combo-intro{color:#8273ad;font-weight:800}.combo-aspects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}.combo-aspect{padding:16px;border:1px solid #e4e2f7;border-radius:15px;background:linear-gradient(145deg,#fff,#f7f7ff)}.combo-aspect strong{color:#625da5;font-size:18px}.combo-aspect p{margin:7px 0 0;color:#6d6b93;font-size:15px}
-@media(max-width:600px){.countdown-panel{padding:18px 12px}.countdown strong{font-size:clamp(25px,7vw,38px);padding:17px 8px}.combo-selects,.combo-aspects{grid-template-columns:1fr}.combo-heading p{font-size:16px}}
-
-/* V4.1：日月潭實景主視覺、首頁即時倒數、藍紫主題 */
-:root{--ink:#454b82;--muted:#6f75a8}
-html,body,body *{font-family:"DFKai-SB","BiauKai","標楷體",serif!important}
-body{font-size:19px;line-height:2;background:linear-gradient(180deg,#f5f5ff 0%,#e9edff 48%,#f4efff 100%);color:#454b82}
-.hero{
- min-height:960px;height:auto;max-height:none;padding:42px 0 68px;
- background-image:url("https://www.sunmoonlake.gov.tw/fapi/Image?h=0&id=3191&l=1&refid=54&type=Attraction&w=0")!important;
- background-size:cover!important;background-position:center 52%!important;
-}
-.hero:before{z-index:0!important;background:linear-gradient(180deg,rgba(19,34,75,.10) 0%,rgba(25,37,83,.17) 42%,rgba(23,30,75,.48) 100%)!important}
-.hero:after{content:"";position:absolute;z-index:0;inset:0;background:linear-gradient(90deg,rgba(17,30,75,.16),transparent 48%,rgba(17,30,75,.12));pointer-events:none}
-.hero-content{position:relative;z-index:2;width:min(1120px,calc(100% - 34px));padding:30px 0 18px}
-.hero .eyebrow{color:#fff;font-size:19px;text-shadow:0 2px 8px rgba(12,22,58,.7)}
-.hero h1{color:#fff!important;background:none!important;-webkit-text-fill-color:#fff!important;-webkit-text-stroke:1px rgba(255,255,255,.7);filter:drop-shadow(0 4px 0 rgba(44,48,110,.55)) drop-shadow(0 8px 18px rgba(14,22,65,.55))}
-.hero h1 .year{color:#f5efff!important;background:none!important;-webkit-text-fill-color:#f5efff!important}
-.hero .hero-sub{color:#fff;background:rgba(48,55,123,.68);border-color:rgba(255,255,255,.9);text-shadow:0 2px 6px #24285f;box-shadow:0 6px 0 rgba(46,49,113,.55)}
-.hero .btn{font-size:18px}
-.hero-version{position:absolute!important;z-index:8!important;top:16px!important;right:18px!important;background:rgba(255,255,255,.92)!important;color:#4e4c98!important;border:1px solid #fff!important;box-shadow:0 4px 14px rgba(27,31,87,.22)!important;font-size:14px!important}
-.hero-countdown{position:relative;z-index:2;width:min(900px,100%);margin:24px auto 0!important;padding:24px 28px!important;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(250px,.7fr);align-items:center;gap:12px 26px;background:rgba(246,247,255,.94)!important;border:2px solid #fff!important;box-shadow:0 8px 0 rgba(81,84,163,.42),0 18px 40px rgba(20,25,75,.28)!important}
-.hero-countdown .countdown{font-size:21px!important;color:#51549a!important}
-.hero-countdown .countdown strong{font-size:clamp(34px,5.2vw,64px)!important;padding:24px 12px!important;color:#454b96!important;background:linear-gradient(135deg,#fff,#e5e7ff 55%,#d8e9ff)!important;box-shadow:0 7px 0 #bfc5ef,0 12px 22px rgba(81,82,151,.2)!important}
-.hero-countdown .current-time-label{font-size:19px!important;color:#6866a8!important}
-.hero-countdown .current-time{font-size:clamp(24px,3vw,36px)!important;color:#394783!important;line-height:1.5}
-.hero .scroll-note{z-index:3;color:#fff;text-shadow:0 2px 7px #151b50}
-.intro,.future,.closing{background:linear-gradient(150deg,#f9f9ff,#edf0ff 55%,#f5edff)!important}
-.gratitude,.fortune-section,.taisui-section,.wish-section{background:linear-gradient(145deg,#dfe7ff 0%,#d9d7fb 48%,#e9ddff 100%)!important}
-.memory-card,.future-item,.gratitude-panel,.wish-box,.fortune-detail,.taisui-card,.taisui-practice,.combo-panel{border-color:#fff!important}
-section{color:#4c5089}
-.section-heading h2,.closing .big-wish{color:#5e5a9e;text-shadow:1px 2px 0 #fff,2px 4px 0 #d4d4f5,0 9px 16px rgba(69,68,143,.18)}
-.section-heading p,.memory-card p,.future-item p,.gratitude-text p,.fortune-detail p,.taisui-card p,.taisui-card li,.taisui-practice p,.wish-box p{font-size:18px!important;line-height:2.05!important}
-.memory-card h3,.future-item h3,.gratitude-text h3{font-size:23px!important}
-.fortune-choice small{font-size:15px!important}
-.taisui-years li,.taisui-card .taisui-years li{font-size:16px!important;line-height:1.9!important}
-.taisui-years>strong{font-size:18px!important}
-.taisui-type{font-size:17px!important}
-.taisui-card h3{font-size:27px!important}
-.taisui-intro{font-size:20px!important}
-.taisui-practice .taisui-note{font-size:16px!important}
-footer{background:linear-gradient(90deg,#d8ddff,#e5dcff,#d8e8ff)!important;color:#4d518f!important}
-@media(max-width:760px){
- .hero{min-height:0;padding:88px 0 64px;background-position:54% center!important}
- .hero-content{padding:20px 0 12px}
- .hero-countdown{grid-template-columns:1fr;gap:8px;padding:18px 14px!important;margin-top:22px!important}
- .hero-countdown .countdown strong{font-size:clamp(32px,8vw,48px)!important}
- .hero-version{top:10px!important;right:10px!important;font-size:11px!important}
- .hero .eyebrow{font-size:14px}
- .section-heading p,.memory-card p,.future-item p,.gratitude-text p,.fortune-detail p,.taisui-card p,.taisui-card li,.taisui-practice p,.wish-box p{font-size:17px!important}
- .taisui-years ul{grid-template-columns:1fr}
-}
-@media(prefers-reduced-motion:reduce){.hero-countdown{transition:none}}
-
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b32">
+  <meta name="description" content="感謝2026每一段相遇，帶著溫柔與勇氣，迎向充滿希望的2027。">
+  <title>感謝 2026・你好 2027｜把感恩留給昨天，把希望帶進明天</title>
+  <style>
+    :root {
+      --night: #101b32;
+      --night-2: #172641;
+      --gold: #d9bd83;
+      --gold-light: #f2dfb4;
+      --cream: #fbf7ee;
+      --ink: #263249;
+      --muted: #7b8290;
+      --line: rgba(217,189,131,.35);
+      --serif: "Noto Serif TC", "Songti TC", "PMingLiU", serif;
+      --sans: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--ink); background: var(--cream); font-family: var(--sans); line-height: 1.8; }
+    a { color: inherit; }
+    .hero {
+      min-height: 94vh; position: relative; overflow: hidden; display: grid; place-items: center;
+      padding: 88px 24px 100px; color: var(--cream); text-align: center;
+      background: radial-gradient(ellipse at 50% 38%, #263b5b 0%, #172641 43%, #0d172b 100%);
+    }
+    .hero::before, .hero::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
+    .hero::before {
+      opacity: .65;
+      background-image: radial-gradient(1px 1px at 8% 18%, #fff 98%, transparent), radial-gradient(2px 2px at 22% 65%, #e9d8ad 98%, transparent), radial-gradient(1px 1px at 36% 24%, #fff 98%, transparent), radial-gradient(1px 1px at 71% 16%, #fff 98%, transparent), radial-gradient(2px 2px at 83% 58%, #e9d8ad 98%, transparent), radial-gradient(1px 1px at 92% 30%, #fff 98%, transparent), radial-gradient(1px 1px at 58% 78%, #fff 98%, transparent);
+      background-size: 420px 320px;
+    }
+    .hero::after { background: linear-gradient(180deg, transparent 75%, rgba(8,15,29,.42)); }
+    .hero-inner { position: relative; z-index: 1; max-width: 880px; animation: rise 1.1s ease both; }
+    .eyebrow { color: var(--gold-light); letter-spacing: .34em; font-size: .78rem; }
+    .hero h1 { margin: 26px 0 18px; font-family: var(--serif); font-weight: 500; line-height: 1.3; letter-spacing: .08em; font-size: clamp(2.7rem, 8vw, 6.3rem); }
+    .hero h1 span { display: block; color: var(--gold-light); font-size: .52em; letter-spacing: .18em; margin-top: 14px; }
+    .hero p { color: rgba(251,247,238,.82); font-size: clamp(.98rem, 2vw, 1.14rem); letter-spacing: .12em; margin: 26px auto 38px; }
+    .year-mark { display: inline-flex; align-items: center; gap: 14px; color: var(--gold); font-family: var(--serif); letter-spacing: .22em; font-size: .92rem; }
+    .year-mark::before, .year-mark::after { content: ""; width: 42px; height: 1px; background: var(--gold); opacity: .7; }
+    .cta { display: inline-block; padding: 12px 28px; border: 1px solid rgba(242,223,180,.75); border-radius: 99px; color: var(--gold-light); text-decoration: none; letter-spacing: .12em; transition: .25s; }
+    .cta:hover { background: var(--gold-light); color: var(--night); transform: translateY(-2px); }
+    .scroll-note { position: absolute; z-index: 1; bottom: 24px; color: rgba(251,247,238,.55); font-size: .72rem; letter-spacing: .25em; }
+    nav { position: sticky; top: 0; z-index: 5; display: flex; justify-content: center; gap: clamp(18px, 5vw, 54px); padding: 13px 16px; background: rgba(251,247,238,.94); border-bottom: 1px solid #e9e0d0; backdrop-filter: blur(12px); }
+    nav a { color: #596174; text-decoration: none; font-size: .82rem; letter-spacing: .08em; }
+    nav a:hover { color: #9b7840; }
+    section { padding: 94px 24px; }
+    .wrap { width: min(1040px, 100%); margin: 0 auto; }
+    .section-head { text-align: center; margin-bottom: 48px; }
+    .kicker { color: #a18450; font-size: .75rem; letter-spacing: .28em; }
+    h2 { margin: 10px 0 12px; color: var(--night); font-family: var(--serif); font-weight: 500; font-size: clamp(2rem, 4vw, 3rem); letter-spacing: .1em; }
+    .section-head p { margin: 0; color: var(--muted); font-size: .94rem; }
+    .gratitude { background: var(--cream); }
+    .quote { max-width: 780px; margin: 0 auto; text-align: center; color: #4d5668; font-family: var(--serif); font-size: clamp(1.2rem, 2.7vw, 1.8rem); line-height: 2.1; letter-spacing: .07em; }
+    .quote strong { color: #a18450; font-weight: 500; }
+    .ornament { width: 54px; height: 1px; background: #c5a66d; margin: 34px auto; }
+    .memory { background: #f1ede4; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card { padding: 30px 26px; background: rgba(255,255,255,.72); border: 1px solid #e6dece; border-radius: 5px; }
+    .card .num { color: #b39763; font-family: var(--serif); font-size: 2rem; }
+    .card h3 { margin: 8px 0 10px; color: var(--night); font-family: var(--serif); font-size: 1.25rem; font-weight: 500; letter-spacing: .08em; }
+    .card p { margin: 0; color: #747b88; font-size: .9rem; }
+    .new-year { position: relative; overflow: hidden; color: var(--cream); background: var(--night); }
+    .new-year h2 { color: var(--cream); }
+    .new-year .section-head p { color: rgba(251,247,238,.65); }
+    .wish-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; max-width: 800px; margin: 0 auto; }
+    .wish { display: flex; align-items: flex-start; gap: 18px; padding: 22px 24px; border: 1px solid var(--line); background: rgba(255,255,255,.035); }
+    .wish-icon { color: var(--gold); font-size: 1.4rem; line-height: 1.5; }
+    .wish h3 { margin: 0 0 4px; color: var(--gold-light); font-family: var(--serif); font-weight: 500; letter-spacing: .08em; }
+    .wish p { margin: 0; color: rgba(251,247,238,.68); font-size: .88rem; }
+    .closing { padding: 100px 24px; text-align: center; background: #e9e1d2; }
+    .closing .big { margin: 0 0 18px; color: var(--night); font-family: var(--serif); font-size: clamp(2rem, 5vw, 3.7rem); letter-spacing: .12em; }
+    .closing p { max-width: 650px; margin: 0 auto; color: #687080; }
+    .closing .signature { margin-top: 30px; color: #a18450; letter-spacing: .18em; font-size: .85rem; }
+    footer { padding: 25px 20px; text-align: center; color: rgba(251,247,238,.62); background: #0b1425; font-size: .76rem; letter-spacing: .12em; }
+    .back-top { position: fixed; right: 20px; bottom: 20px; z-index: 4; width: 42px; height: 42px; display: grid; place-items: center; border-radius: 50%; background: #d9bd83; color: #172641; text-decoration: none; box-shadow: 0 5px 18px #101b3230; }
+    @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+    @media (max-width: 700px) {
+      .hero { min-height: 86vh; padding-inline: 20px; }
+      nav { gap: 17px; overflow-x: auto; justify-content: flex-start; }
+      nav a { white-space: nowrap; font-size: .76rem; }
+      section { padding: 70px 20px; }
+      .cards { grid-template-columns: 1fr; }
+      .card { padding: 24px; }
+      .wish-grid { grid-template-columns: 1fr; }
+      .closing { padding: 76px 22px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+  </style>
 </head>
 <body>
-<header class="topbar"><nav class="nav" aria-label="主要導覽"><a class="brand" href="#home">感恩 <span>2026</span>・希望 2027</a><button class="menu-toggle" id="menuToggle" aria-label="開啟選單" aria-expanded="false">☰</button><div class="nav-links" id="navLinks"><a href="#memory">回首 2026</a><a href="#thanks">感恩篇章</a><a href="#future">展望 2027</a><a href="#fortune">星座生肖</a><a href="#taisui">羊年犯太歲</a><a href="#wish">寫下願望</a></div></nav></header>
-<main>
-<section class="hero" id="home"><div class="hero-content"><div class="eyebrow">A YEAR OF GRATITUDE · A NEW BEGINNING</div><h1>感恩 2026<span class="year">希望 2027</span></h1><p class="hero-sub">心懷感恩，迎向美好未來</p><div class="hero-actions"><a class="btn primary" href="#memory">回顧這一年的美好</a><a class="btn" href="#wish">寫下新年願望</a></div><div class="countdown-panel hero-countdown"><div class="countdown">距離 2027 年，還有<strong id="countdownText">正在計算……</strong></div><div class="current-time-label">現在時間（台灣）</div><div class="current-time" id="currentTime" aria-live="off">正在讀取時間……</div></div></div>
-<div class="hero-version" aria-label="網站版本 V4.1，更新日期 2026年12月26日，更新時間16時10分（台灣時間）">V4.1　｜　2026.12.26　16:10（台灣時間）</div>
-<div class="scroll-note">SCROLL TO EXPLORE</div></section>
-<section class="intro" id="memory"><div class="dog-scene dog-memory" aria-hidden="true"><svg viewBox="0 0 190 145" role="img" aria-label="大耳狗飛翔插畫"><g transform="rotate(-9 95 72)"><path d="M73 57C43 7 10 8 12 32c1 22 31 42 64 47Z" fill="#fff" stroke="#aab8ee" stroke-width="3"/><path d="M116 56c30-50 63-49 61-25-1 22-31 42-64 48Z" fill="#fff" stroke="#aab8ee" stroke-width="3"/><ellipse cx="95" cy="91" rx="49" ry="38" fill="#fff" stroke="#aab8ee" stroke-width="3"/><path d="M59 84q7-10 14 0m36 0q7-10 14 0" fill="none" stroke="#586ab3" stroke-width="4" stroke-linecap="round"/><ellipse cx="57" cy="98" rx="7" ry="4" fill="#f3b6cc"/><ellipse cx="133" cy="98" rx="7" ry="4" fill="#f3b6cc"/><path d="M89 102q6 7 12 0" fill="none" stroke="#e99cad" stroke-width="3" stroke-linecap="round"/><path d="M54 118q-17 14-27 2m109-2q17 14 27 2" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/><path d="M72 121q23 17 46 0" fill="none" stroke="#aab8ee" stroke-width="2.5" stroke-linecap="round"/></g><g fill="#fff3a9"><path d="M28 20l4 9 9 4-9 4-4 9-4-9-9-4 9-4z"/></g></svg></div><div class="section-inner reveal"><div class="section-heading"><div class="eyebrow">LOOKING BACK · 2026</div><h2>回首 2026・感謝有你</h2><p>每一段走過的路，都成為生命中珍貴的風景。</p></div><p class="intro-copy">這一年，也許有歡笑，也曾有挑戰；有值得珍藏的相聚，也有讓我們成長的時刻。<br>謝謝每一次<strong>真誠的相遇</strong>、每一份<strong>溫暖的陪伴</strong>，<br>讓平凡的日子有了光，也讓前行的腳步更加堅定。</p></div></section>
-<section><div class="dog-scene dog-memorycards" aria-hidden="true"><svg viewBox="0 0 190 145" role="img" aria-label="大耳狗星星飛翔插畫"><g transform="rotate(-11 95 72)"><path d="M73 57C43 7 10 8 12 32c1 22 31 42 64 47Z" fill="#fff" stroke="#aab8ee" stroke-width="3"/><path d="M116 56c30-50 63-49 61-25-1 22-31 42-64 48Z" fill="#fff" stroke="#aab8ee" stroke-width="3"/><ellipse cx="95" cy="91" rx="49" ry="38" fill="#fff" stroke="#aab8ee" stroke-width="3"/><path d="M59 84q7-10 14 0m36 0q7-10 14 0" fill="none" stroke="#586ab3" stroke-width="4" stroke-linecap="round"/><ellipse cx="57" cy="98" rx="7" ry="4" fill="#f3b6cc"/><ellipse cx="133" cy="98" rx="7" ry="4" fill="#f3b6cc"/><path d="M89 102q6 7 12 0" fill="none" stroke="#e99cad" stroke-width="3" stroke-linecap="round"/></g><path d="M24 16l5 10 11 2-8 8 2 11-10-5-10 5 2-11-8-8 11-2z" fill="#fff1a9" stroke="#e8c96b" stroke-width="2"/></svg></div><div class="section-inner"><div class="section-heading reveal"><div class="eyebrow">LITTLE THINGS, BIG LOVE</div><h2>把日常的美好，放進心裡</h2><p>那些看似平凡的片刻，都是值得感謝的禮物。</p></div><div class="memory-grid"><article class="memory-card reveal"><div class="memory-icon">♡</div><h3>珍惜相遇</h3><p>感謝生命中的每一次相逢，讓旅程不再孤單。</p></article><article class="memory-card reveal"><div class="memory-icon">☀</div><h3>感謝陪伴</h3><p>謝謝家人與朋友，總在需要時給予溫暖。</p></article><article class="memory-card reveal"><div class="memory-icon">✿</div><h3>擁抱成長</h3><p>感謝每一次挑戰，讓自己變得更勇敢、更成熟。</p></article><article class="memory-card reveal"><div class="memory-icon">✧</div><h3>心存善意</h3><p>感謝一路相助的夥伴與貴人，讓善意持續流動。</p></article></div></div></section>
-<section class="gratitude" id="thanks"><div class="dog-scene dog-thanks" aria-hidden="true"><svg viewBox="0 0 190 145" role="img" aria-label="大耳狗飛翔插畫"><g transform="rotate(8 95 72)"><path d="M73 57C43 7 10 8 12 32c1 22 31 42 64 47Z" fill="#fff" stroke="#aab8ee" stroke-width="3"/><path d="M116 56c30-50 63-49 61-25-1 22-31 42-64 48Z" fill="#fff" stroke="#aab8ee" stroke-width="3"/><ellipse cx="95" cy="91" rx="49" ry="38" fill="#fff" stroke="#aab8ee" stroke-width="3"/><path d="M59 84q7-10 14 0m36 0q7-10 14 0" fill="none" stroke="#586ab3" stroke-width="4" stroke-linecap="round"/><ellipse cx="57" cy="98" rx="7" ry="4" fill="#f3b6cc"/><ellipse cx="133" cy="98" rx="7" ry="4" fill="#f3b6cc"/><path d="M89 102q6 7 12 0" fill="none" stroke="#e99cad" stroke-width="3" stroke-linecap="round"/><path d="M54 118q-17 14-27 2m109-2q17 14 27 2" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/><path d="M72 121q23 17 46 0" fill="none" stroke="#aab8ee" stroke-width="2.5" stroke-linecap="round"/></g><g fill="#ffe0ef"><path d="M153 19c-8-9-21 2 0 17 21-15 8-26 0-17z"/></g></svg></div><div class="section-inner reveal"><div class="section-heading"><div class="eyebrow">WITH A GRATEFUL HEART</div><h2>感恩篇章</h2><p>想把最真誠的謝意，送給生命中重要的每一個人。</p></div><div class="gratitude-panel"><div class="gratitude-art" aria-label="藍紫色大耳狗主題視覺"><div class="cinnamoroll-pattern" aria-hidden="true">
-<span class="cinnamoroll-figure pose-1" aria-label="大耳狗飛翔圖案"><svg viewBox="0 0 140 125" role="img" aria-hidden="true"><g class="cinnamon-body"><path class="ear ear-l" d="M48 48 C20 2 2 16 9 48 C14 70 34 77 53 62Z"/><path class="ear ear-r" d="M91 48 C119 2 138 17 130 49 C125 70 106 77 87 62Z"/><ellipse cx="70" cy="91" rx="29" ry="22"/><circle cx="70" cy="52" r="35"/><path d="M53 52 Q58 48 62 52 M78 52 Q83 48 87 52" class="eyes"/><path d="M66 62 Q70 67 74 62" class="mouth"/></g></svg></span>
-<span class="cinnamoroll-figure pose-2" aria-label="大耳狗坐姿圖案"><svg viewBox="0 0 140 125" role="img" aria-hidden="true"><g class="cinnamon-body"><path class="ear ear-l" d="M45 47 C12 17 3 37 17 65 C26 82 39 74 52 61Z"/><path class="ear ear-r" d="M94 46 C128 12 143 34 128 63 C119 80 104 74 88 60Z"/><ellipse cx="70" cy="91" rx="34" ry="23"/><circle cx="70" cy="52" r="34"/><path d="M53 53 Q57 49 62 53 M78 53 Q83 49 87 53" class="eyes"/><path d="M66 64 Q70 69 74 64" class="mouth"/><path d="M96 87 Q112 76 117 88 Q120 99 104 101" class="accent"/></g></svg></span>
-<span class="cinnamoroll-figure pose-3" aria-label="大耳狗眨眼圖案"><svg viewBox="0 0 140 125" role="img" aria-hidden="true"><g class="cinnamon-body"><path class="ear ear-l" d="M45 48 C14 7 0 25 13 55 C22 76 39 74 53 61Z"/><path class="ear ear-r" d="M95 48 C124 8 141 25 128 55 C119 77 102 74 87 61Z"/><ellipse cx="70" cy="91" rx="30" ry="21"/><circle cx="70" cy="53" r="35"/><path d="M53 54 Q58 50 62 54 M78 54 Q83 50 87 54" class="eyes"/><path d="M65 65 Q70 61 75 65" class="mouth"/><path d="M54 26 Q70 11 86 26" class="accent"/></g></svg></span>
-<span class="cinnamoroll-figure pose-4" aria-label="大耳狗揮手圖案"><svg viewBox="0 0 140 125" role="img" aria-hidden="true"><g class="cinnamon-body"><path class="ear ear-l" d="M46 48 C19 4 2 17 10 48 C15 68 34 77 53 62Z"/><path class="ear ear-r" d="M93 48 C121 4 139 18 130 49 C124 71 105 77 87 62Z"/><ellipse cx="70" cy="92" rx="29" ry="21"/><circle cx="70" cy="53" r="35"/><path d="M53 53 Q58 49 62 53 M78 53 Q83 49 87 53" class="eyes"/><path d="M66 64 Q70 68 74 64" class="mouth"/><path d="M99 83 Q112 72 117 83 L116 101 Q105 106 98 96Z" class="accent"/></g></svg></span>
-<span class="cinnamoroll-figure pose-5" aria-label="大耳狗雲朵漫遊圖案"><svg viewBox="0 0 140 125" role="img" aria-hidden="true"><g class="cinnamon-body"><path class="ear ear-l" d="M47 46 C17 15 0 27 12 57 C21 78 39 72 54 60Z"/><path class="ear ear-r" d="M93 45 C121 14 141 26 129 57 C120 78 102 73 87 60Z"/><ellipse cx="70" cy="91" rx="31" ry="22"/><circle cx="70" cy="52" r="35"/><path d="M53 53 Q58 49 62 53 M78 53 Q83 49 87 53" class="eyes"/><path d="M66 64 Q70 69 74 64" class="mouth"/><path d="M23 92 Q8 82 11 72 M117 92 Q132 82 129 72" class="accent"/></g></svg></span>
-<span class="cinnamoroll-figure pose-6" aria-label="大耳狗星星圖案"><svg viewBox="0 0 140 125" role="img" aria-hidden="true"><g class="cinnamon-body"><path class="ear ear-l" d="M46 47 C10 5 0 24 12 55 C20 75 38 75 53 61Z"/><path class="ear ear-r" d="M94 47 C130 5 140 24 128 55 C120 75 102 75 87 61Z"/><ellipse cx="70" cy="91" rx="31" ry="22"/><circle cx="70" cy="53" r="35"/><path d="M53 53 Q58 49 62 53 M78 53 Q83 49 87 53" class="eyes"/><path d="M66 64 Q70 68 74 64" class="mouth"/><path d="M70 11 L75 22 L87 24 L78 32 L80 44 L70 38 L60 44 L62 32 L53 24 L65 22Z" class="accent"/></g></svg></span>
-<span class="cinnamoroll-figure pose-7" aria-label="大耳狗微笑圖案"><svg viewBox="0 0 140 125" role="img" aria-hidden="true"><g class="cinnamon-body"><path class="ear ear-l" d="M47 48 C16 12 1 25 13 57 C21 77 39 73 54 61Z"/><path class="ear ear-r" d="M93 48 C124 12 139 25 127 57 C119 77 101 73 86 61Z"/><ellipse cx="70" cy="92" rx="31" ry="21"/><circle cx="70" cy="53" r="35"/><path d="M53 53 Q58 49 62 53 M78 53 Q83 49 87 53" class="eyes"/><path d="M66 64 Q70 69 74 64" class="mouth"/><path d="M50 24 Q70 7 90 24" class="accent"/></g></svg></span>
-<span class="cinnamoroll-figure pose-8" aria-label="大耳狗愛心圖案"><svg viewBox="0 0 140 125" role="img" aria-hidden="true"><g class="cinnamon-body"><path class="ear ear-l" d="M45 47 C12 3 0 24 13 56 C23 78 40 74 54 61Z"/><path class="ear ear-r" d="M95 47 C128 3 140 24 127 56 C117 78 100 74 86 61Z"/><ellipse cx="70" cy="92" rx="32" ry="22"/><circle cx="70" cy="53" r="35"/><path d="M53 53 Q58 49 62 53 M78 53 Q83 49 87 53" class="eyes"/><path d="M66 64 Q70 68 74 64" class="mouth"/><path d="M102 42 Q117 27 125 43 Q117 57 102 53Z" class="accent"/></g></svg></span>
-<div class="cinnamoroll-title">CINNAMOROLL</div>
-</div><span class="cinnamoroll-credit">Cinnamoroll © SANRIO CO., LTD.</span></div><div class="gratitude-text"><h3>因為有你，日子更加美好。</h3><p>謝謝家人，給我安心停靠的地方；謝謝朋友，分享生活中的喜悅與心情；謝謝工作上的夥伴，在每一段努力的路上互相扶持。</p><p>也謝謝那個沒有放棄、願意一步一步向前的自己。即使偶爾疲憊，仍記得欣賞沿途風景，並相信明天會有新的可能。</p><p class="signature">願我們帶著感謝，繼續溫柔而堅定地前行。</p></div></div></div></section>
-<section class="future" id="future"><div class="dog-scene dog-future" aria-hidden="true"><svg viewBox="0 0 190 145" role="img" aria-label="大耳狗飛翔插畫"><g transform="translate(0 -5) scale(.96)"><path d="M73 57C43 7 10 8 12 32c1 22 31 42 64 47Z" fill="#fff" stroke="#aab8ee" stroke-width="3"/><path d="M116 56c30-50 63-49 61-25-1 22-31 42-64 48Z" fill="#fff" stroke="#aab8ee" stroke-width="3"/><ellipse cx="95" cy="91" rx="49" ry="38" fill="#fff" stroke="#aab8ee" stroke-width="3"/><path d="M59 84q7-10 14 0m36 0q7-10 14 0" fill="none" stroke="#586ab3" stroke-width="4" stroke-linecap="round"/><ellipse cx="57" cy="98" rx="7" ry="4" fill="#f3b6cc"/><ellipse cx="133" cy="98" rx="7" ry="4" fill="#f3b6cc"/><path d="M89 102q6 7 12 0" fill="none" stroke="#e99cad" stroke-width="3" stroke-linecap="round"/><path d="M54 118q-17 14-27 2m109-2q17 14 27 2" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/><path d="M72 121q23 17 46 0" fill="none" stroke="#aab8ee" stroke-width="2.5" stroke-linecap="round"/></g><g fill="#fff3a9"><path d="M20 105l4 7 8 1-6 5 2 8-8-4-7 4 2-8-6-5 8-1z"/></g></svg></div><div class="section-inner"><div class="section-heading reveal"><div class="eyebrow">HELLO · 2027</div><h2>展望 2027・迎向新希望</h2><p>新的一年，願心中有光，腳下有路，身邊有愛。</p></div><div class="future-grid"><article class="future-item reveal"><div class="symbol">♡</div><h3>健康</h3><p>照顧身心，平安自在。</p></article><article class="future-item reveal"><div class="symbol">☼</div><h3>幸福</h3><p>珍惜當下，感受生活。</p></article><article class="future-item reveal"><div class="symbol">✧</div><h3>勇氣</h3><p>勇敢嘗試，持續成長。</p></article><article class="future-item reveal"><div class="symbol">❀</div><h3>希望</h3><p>心懷夢想，迎接可能。</p></article></div></div></section>
-<section class="fortune-section" id="fortune"><div class="dog-scene dog-fortune" aria-hidden="true"><svg viewBox="0 0 190 145" role="img" aria-label="大耳狗飛翔插畫"><g transform="rotate(-5 95 72)"><path d="M73 57C43 7 10 8 12 32c1 22 31 42 64 47Z" fill="#fff" stroke="#aab8ee" stroke-width="3"/><path d="M116 56c30-50 63-49 61-25-1 22-31 42-64 48Z" fill="#fff" stroke="#aab8ee" stroke-width="3"/><ellipse cx="95" cy="91" rx="49" ry="38" fill="#fff" stroke="#aab8ee" stroke-width="3"/><path d="M59 84q7-10 14 0m36 0q7-10 14 0" fill="none" stroke="#586ab3" stroke-width="4" stroke-linecap="round"/><ellipse cx="57" cy="98" rx="7" ry="4" fill="#f3b6cc"/><ellipse cx="133" cy="98" rx="7" ry="4" fill="#f3b6cc"/><path d="M89 102q6 7 12 0" fill="none" stroke="#e99cad" stroke-width="3" stroke-linecap="round"/><path d="M54 118q-17 14-27 2m109-2q17 14 27 2" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/><path d="M72 121q23 17 46 0" fill="none" stroke="#aab8ee" stroke-width="2.5" stroke-linecap="round"/></g><g fill="#ffe0ef"><path d="M153 12l4 8 9 2-7 6 1 9-7-5-8 5 2-9-7-6 9-2z"/></g></svg></div><div class="section-inner reveal"><div class="section-heading"><div class="eyebrow">YOUR 2027 COSMIC GUIDE</div><h2>2027 星座・生肖運勢</h2><p>選擇你的星座或生肖，看看新年度的生活提醒與小小祝福。</p></div><div class="fortune-tabs" role="tablist" aria-label="選擇運勢類別"><button class="fortune-tab active" type="button" data-kind="star" role="tab" aria-selected="true">✦ 西洋星座</button><button class="fortune-tab" type="button" data-kind="animal" role="tab" aria-selected="false">♡ 十二生肖</button></div><div class="fortune-grid" id="fortuneGrid"></div><article class="fortune-detail" id="fortuneDetail" aria-live="polite"><div class="fortune-detail-icon">✨</div><div><h3>選一個星座或生肖</h3><p>點選上方圖示，即可開啟你的 2027 年度小指南。</p></div></article><p class="fortune-note">※ 本專區為民俗文化與趣味性年度參考，內容僅供娛樂與自我提醒，並非專業預測或人生決策依據。</p><section class="combo-panel" aria-labelledby="comboTitle"><div class="combo-heading"><span>✦ 144 種組合探索</span><h3 id="comboTitle">星座 × 生肖搭配指南</h3><p>選擇一個西洋星座與一個生肖，查看兩種性格特質的搭配提醒。以下內容以自我認識與生活規劃為主，僅供趣味參考。</p></div><div class="combo-selects"><label>選擇星座<select id="comboStar"></select></label><label>選擇生肖<select id="comboAnimal"></select></label></div><article id="comboResult" class="combo-result" aria-live="polite"><h4>你的星座 × 生肖組合</h4><p>選擇後即可查看搭配提醒。</p></article></section></div></section><section class="taisui-section" id="taisui"><div class="dog-scene dog-taisui" aria-hidden="true"><svg viewBox="0 0 190 145" role="img" aria-label="大耳狗飛翔插畫"><g transform="translate(3 2) rotate(7 95 72)"><path d="M73 57C43 7 10 8 12 32c1 22 31 42 64 47Z" fill="#fff" stroke="#aab8ee" stroke-width="3"/><path d="M116 56c30-50 63-49 61-25-1 22-31 42-64 48Z" fill="#fff" stroke="#aab8ee" stroke-width="3"/><ellipse cx="95" cy="91" rx="49" ry="38" fill="#fff" stroke="#aab8ee" stroke-width="3"/><path d="M59 84q7-10 14 0m36 0q7-10 14 0" fill="none" stroke="#586ab3" stroke-width="4" stroke-linecap="round"/><ellipse cx="57" cy="98" rx="7" ry="4" fill="#f3b6cc"/><ellipse cx="133" cy="98" rx="7" ry="4" fill="#f3b6cc"/><path d="M89 102q6 7 12 0" fill="none" stroke="#e99cad" stroke-width="3" stroke-linecap="round"/><path d="M54 118q-17 14-27 2m109-2q17 14 27 2" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/><path d="M72 121q23 17 46 0" fill="none" stroke="#aab8ee" stroke-width="2.5" stroke-linecap="round"/></g><g fill="#fff3a9"><path d="M26 29c-7-8-18 1 0 14 18-13 7-22 0-14z"/></g></svg></div><div class="section-inner reveal"><div class="section-heading"><div class="eyebrow">2027 · 丁未羊年民俗提醒</div><h2>羊年犯太歲・安心生活指南</h2><p>傳統生肖提醒僅供文化參考，保持平常心，做好生活規劃最重要。</p></div><div class="taisui-intro">2027 年為丁未羊年。依常見民俗地支說法，屬羊、牛、狗、鼠被列為犯太歲生肖；不同宮廟與命理流派的分類可能略有差異。</div><div class="taisui-grid"><article class="taisui-card"><div class="taisui-symbol">🐑</div><div class="taisui-type">值太歲・本命年</div><h3>生肖屬羊</h3><div class="taisui-years"><strong>出生年次與2027年年齡</strong><ul><li>2027年次｜實歲0歲、虛歲1歲（農曆新年後出生）</li><li>2015年次｜實歲約11–12歲、虛歲13歲</li><li>2003年次｜實歲約23–24歲、虛歲25歲</li><li>1991年次｜實歲約35–36歲、虛歲37歲</li><li>1979年次｜實歲約47–48歲、虛歲49歲</li><li>1967年次｜實歲約59–60歲、虛歲61歲</li><li>1955年次｜實歲約71–72歲、虛歲73歲</li><li>1943年次｜實歲約83–84歲、虛歲85歲</li><li>1931年次｜實歲約95–96歲、虛歲97歲</li></ul></div><p>生活與工作安排宜循序漸進，遇到變動先整理優先順序，不必因本命年過度擔心。</p><ul><li>重大決定多比較、多思考。</li><li>留意作息與情緒，適度休息。</li><li>量力而為，避免勉強承擔。</li></ul></article><article class="taisui-card"><div class="taisui-symbol">🐮</div><div class="taisui-type">沖太歲・刑太歲</div><h3>生肖屬牛</h3><div class="taisui-years"><strong>出生年次與2027年年齡</strong><ul><li>2021年次｜實歲約5–6歲、虛歲7歲</li><li>2009年次｜實歲約17–18歲、虛歲19歲</li><li>1997年次｜實歲約29–30歲、虛歲31歲</li><li>1985年次｜實歲約41–42歲、虛歲43歲</li><li>1973年次｜實歲約53–54歲、虛歲55歲</li><li>1961年次｜實歲約65–66歲、虛歲67歲</li><li>1949年次｜實歲約77–78歲、虛歲79歲</li><li>1937年次｜實歲約89–90歲、虛歲91歲</li></ul></div><p>民俗上提醒變動與衝突，工作、居住或財務規劃宜多做準備。</p><ul><li>轉職、搬遷或大額支出先評估。</li><li>避免一時情緒做重大決定。</li><li>合作條件與責任分工先說清楚。</li></ul></article><article class="taisui-card"><div class="taisui-symbol">🐶</div><div class="taisui-type">刑太歲・破太歲</div><h3>生肖屬狗</h3><div class="taisui-years"><strong>出生年次與2027年年齡</strong><ul><li>2018年次｜實歲約8–9歲、虛歲10歲</li><li>2006年次｜實歲約20–21歲、虛歲22歲</li><li>1994年次｜實歲約32–33歲、虛歲34歲</li><li>1982年次｜實歲約44–45歲、虛歲46歲</li><li>1970年次｜實歲約56–57歲、虛歲58歲</li><li>1958年次｜實歲約68–69歲、虛歲70歲</li><li>1946年次｜實歲約80–81歲、虛歲82歲</li><li>1934年次｜實歲約92–93歲、虛歲94歲</li></ul></div><p>傳統說法提醒留意溝通、合作與計畫細節，凡事多確認、保留紀錄。</p><ul><li>重要約定盡量留下文字紀錄。</li><li>說話留餘地，避免口舌爭執。</li><li>計畫預留彈性與備案。</li></ul></article><article class="taisui-card"><div class="taisui-symbol">🐭</div><div class="taisui-type">害太歲</div><h3>生肖屬鼠</h3><div class="taisui-years"><strong>出生年次與2027年年齡</strong><ul><li>2020年次｜實歲約6–7歲、虛歲8歲</li><li>2008年次｜實歲約18–19歲、虛歲20歲</li><li>1996年次｜實歲約30–31歲、虛歲32歲</li><li>1984年次｜實歲約42–43歲、虛歲44歲</li><li>1972年次｜實歲約54–55歲、虛歲56歲</li><li>1960年次｜實歲約66–67歲、虛歲68歲</li><li>1948年次｜實歲約78–79歲、虛歲80歲</li><li>1936年次｜實歲約90–91歲、虛歲92歲</li></ul></div><p>民俗上提醒人際往來多一分確認，避免因資訊落差產生誤會。</p><ul><li>重要訊息確認清楚再回覆。</li><li>金錢往來與合約內容仔細核對。</li><li>遇到誤會先溝通，不急著下定論。</li></ul></article></div><div class="taisui-practice"><h3>日常安心小提醒</h3><p>重視交通與居家安全、定期健康檢查、量入為出、重要合約仔細閱讀，遇到困難適時尋求專業協助。若有安太歲、祈福或穿紅色等習俗，可依個人信仰與宮廟公告自由選擇，並非必須，也沒有保證改運的效果。</p><p class="taisui-note">年齡以2027年內將滿的實歲區間及虛歲估算；實歲會依生日是否已過而不同。生肖年分以傳統曆法交年為準；國曆 1 月至 2 月初出生者，可能因採用立春或農曆新年作為分界而有不同，建議向所參與的宮廟確認。犯太歲是民俗信仰，不代表必然發生災厄。</p></div></div></section><section class="wish-section" id="wish"><div class="dog-scene dog-wish" aria-hidden="true"><svg viewBox="0 0 190 145" role="img" aria-label="大耳狗飛翔插畫"><g transform="rotate(12 95 72)"><path d="M73 57C43 7 10 8 12 32c1 22 31 42 64 47Z" fill="#fff" stroke="#aab8ee" stroke-width="3"/><path d="M116 56c30-50 63-49 61-25-1 22-31 42-64 48Z" fill="#fff" stroke="#aab8ee" stroke-width="3"/><ellipse cx="95" cy="91" rx="49" ry="38" fill="#fff" stroke="#aab8ee" stroke-width="3"/><path d="M59 84q7-10 14 0m36 0q7-10 14 0" fill="none" stroke="#586ab3" stroke-width="4" stroke-linecap="round"/><ellipse cx="57" cy="98" rx="7" ry="4" fill="#f3b6cc"/><ellipse cx="133" cy="98" rx="7" ry="4" fill="#f3b6cc"/><path d="M89 102q6 7 12 0" fill="none" stroke="#e99cad" stroke-width="3" stroke-linecap="round"/><path d="M54 118q-17 14-27 2m109-2q17 14 27 2" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/><path d="M72 121q23 17 46 0" fill="none" stroke="#aab8ee" stroke-width="2.5" stroke-linecap="round"/></g><g fill="#ffe0ef"><path d="M160 101l4 8 9 2-7 6 1 9-7-5-8 5 2-9-7-6 9-2z"/></g></svg></div><div class="section-inner reveal"><div class="section-heading"><div class="eyebrow">A WISH FOR THE NEW YEAR</div><h2>寫下我的 2027 新年願望</h2><p>給未來的自己一份溫柔的約定。</p></div><div class="wish-box"><p>不必是遠大的目標，一個想完成的小心願，也值得被好好收藏。</p><form class="wish-form" id="wishForm"><input id="wishInput" type="text" maxlength="100" placeholder="例如：每天留一點時間，好好照顧自己……" aria-label="我的新年願望" required><button class="btn primary" type="submit">收藏願望</button></form><div class="wish-result" id="wishResult" role="status" aria-live="polite"></div><p style="font-size:11px;margin:15px 0 0;">願望只會暫存在目前這台裝置的瀏覽器，不會上傳至網站。</p></div></div></section>
-<section class="closing"><div class="dog-scene dog-closing" aria-hidden="true"><svg viewBox="0 0 190 145" role="img" aria-label="大耳狗飛翔插畫"><g transform="rotate(-12 95 72)"><path d="M73 57C43 7 10 8 12 32c1 22 31 42 64 47Z" fill="#fff" stroke="#aab8ee" stroke-width="3"/><path d="M116 56c30-50 63-49 61-25-1 22-31 42-64 48Z" fill="#fff" stroke="#aab8ee" stroke-width="3"/><ellipse cx="95" cy="91" rx="49" ry="38" fill="#fff" stroke="#aab8ee" stroke-width="3"/><path d="M59 84q7-10 14 0m36 0q7-10 14 0" fill="none" stroke="#586ab3" stroke-width="4" stroke-linecap="round"/><ellipse cx="57" cy="98" rx="7" ry="4" fill="#f3b6cc"/><ellipse cx="133" cy="98" rx="7" ry="4" fill="#f3b6cc"/><path d="M89 102q6 7 12 0" fill="none" stroke="#e99cad" stroke-width="3" stroke-linecap="round"/><path d="M54 118q-17 14-27 2m109-2q17 14 27 2" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/><path d="M72 121q23 17 46 0" fill="none" stroke="#aab8ee" stroke-width="2.5" stroke-linecap="round"/></g><g fill="#fff3a9"><path d="M31 24l4 8 8 2-6 6 1 8-7-4-7 4 1-8-6-6 8-2z"/></g></svg></div><div class="eyebrow">A BRIGHTER YEAR AWAITS</div><div class="big-wish">感恩過去・珍惜現在<br>迎向充滿希望的 2027</div><p>願新的一年，所求皆如願，所行皆坦途；平安喜樂，日日有光。</p></section>
-</main><footer>© 2026–2027 感恩 2026・希望 2027　｜　心懷感恩，迎向美好未來</footer>
-<script>
-const fortuneData={"star":[{"name":"牡羊座","symbol":"♈","date":"3/21–4/19","desc":"機敏靈活","g":["主動提出想法、開啟新計畫，記得排好優先順序。","坦率表達感受，也留時間聆聽對方。","購物前多比較，避免一時衝動。","勇敢開始，也要穩穩走完。"]},{"name":"金牛座","symbol":"♉","date":"4/20–5/20","desc":"踏實穩健","g":["累積實力與穩定合作，耐心會帶來成果。","用日常陪伴表達在乎，增添共同體驗。","檢視預算與長期規劃。","把步伐放穩，讓努力慢慢發光。"]},{"name":"雙子座","symbol":"♊","date":"5/21–6/20","desc":"勇敢果斷","g":["交流、學習與跨領域合作值得把握。","多分享生活近況，清楚溝通。","留意零碎支出，投資前先了解風險。","保持好奇，也為自己留一點專注。"]},{"name":"巨蟹座","symbol":"♋","date":"6/21–7/22","desc":"溫和細膩","g":["團隊互助與穩定節奏有助推進工作。","關心別人之餘也要照顧自己。","家庭與生活開支宜預先安排。","溫柔待人，也要溫柔待己。"]},{"name":"獅子座","symbol":"♌","date":"7/23–8/22","desc":"自信進取","g":["適合展現長處與承擔新任務，重視合作。","真誠欣賞與互相支持更能累積感情。","大額消費先做功課。","自信發光，也讓身邊的人發光。"]},{"name":"處女座","symbol":"♍","date":"8/23–9/22","desc":"沉著敏銳","g":["整理流程、精進技能能提升效率。","放下過度猜測，直接溝通。","定期盤點收支與目標。","做好準備，也允許不必事事完美。"]},{"name":"天秤座","symbol":"♎","date":"9/23–10/22","desc":"熱情行動","g":["協調與合作是優勢，也要兼顧自身立場。","安排有品質的相處時間。","共同支出先談清楚。","追求平衡，也別忘記自己的選擇。"]},{"name":"天蠍座","symbol":"♏","date":"10/23–11/21","desc":"溫暖合作","g":["深入研究、累積專業，面對變化保留彈性。","信任需要時間，坦白與尊重很重要。","謹慎評估風險與合約細節。","相信洞察，也保持開放心態。"]},{"name":"射手座","symbol":"♐","date":"11/22–12/21","desc":"聰明變通","g":["進修與拓展視野帶來靈感，行動前確認細節。","一起探索新體驗，顧及彼此節奏。","旅行與學習預算宜提早規劃。","帶著熱情出發，照顧現實步調。"]},{"name":"摩羯座","symbol":"♑","date":"12/22–1/19","desc":"認真明快","g":["長期目標逐步落實，適時分工與休息。","多說感謝與肯定，別只默默承擔。","持續做好長期規劃。","努力值得肯定，休息也是計畫。"]},{"name":"水瓶座","symbol":"♒","date":"1/20–2/18","desc":"忠誠可靠","g":["創意與新方法值得嘗試，先小規模測試。","尊重彼此空間，也主動交流。","新點子先評估成本與可行性。","讓創意落地，理想就能向前一步。"]},{"name":"雙魚座","symbol":"♓","date":"2/19–3/20","desc":"樂觀厚道","g":["靈感與同理心有助合作，任務界線要清楚。","表達真實感受，不必期待對方猜心。","留意情緒性消費。","保有想像力，也安排實際步驟。"]}],"animal":[{"name":"鼠","symbol":"🐭","date":"機敏靈活","desc":"機敏靈活","g":["團隊互助與穩定節奏有助推進工作。","關心別人之餘也要照顧自己。","家庭與生活開支宜預先安排。","溫柔待人，也要溫柔待己。"]},{"name":"牛","symbol":"🐮","date":"踏實穩健","desc":"踏實穩健","g":["適合展現長處與承擔新任務，重視合作。","真誠欣賞與互相支持更能累積感情。","大額消費先做功課。","自信發光，也讓身邊的人發光。"]},{"name":"虎","symbol":"🐯","date":"勇敢果斷","desc":"勇敢果斷","g":["整理流程、精進技能能提升效率。","放下過度猜測，直接溝通。","定期盤點收支與目標。","做好準備，也允許不必事事完美。"]},{"name":"兔","symbol":"🐰","date":"溫和細膩","desc":"溫和細膩","g":["協調與合作是優勢，也要兼顧自身立場。","安排有品質的相處時間。","共同支出先談清楚。","追求平衡，也別忘記自己的選擇。"]},{"name":"龍","symbol":"🐲","date":"自信進取","desc":"自信進取","g":["深入研究、累積專業，面對變化保留彈性。","信任需要時間，坦白與尊重很重要。","謹慎評估風險與合約細節。","相信洞察，也保持開放心態。"]},{"name":"蛇","symbol":"🐍","date":"沉著敏銳","desc":"沉著敏銳","g":["進修與拓展視野帶來靈感，行動前確認細節。","一起探索新體驗，顧及彼此節奏。","旅行與學習預算宜提早規劃。","帶著熱情出發，照顧現實步調。"]},{"name":"馬","symbol":"🐴","date":"熱情行動","desc":"熱情行動","g":["長期目標逐步落實，適時分工與休息。","多說感謝與肯定，別只默默承擔。","持續做好長期規劃。","努力值得肯定，休息也是計畫。"]},{"name":"羊","symbol":"🐑","date":"溫暖合作","desc":"溫暖合作","g":["2027 丁未羊年可作為整理目標、穩定步伐的提醒。","珍惜支持自己的關係，遇到不同意見耐心溝通。","保守管理收支、預留備用金，避免高風險決策。","本命年不代表吉凶定論，平常心規劃每一步。"]},{"name":"猴","symbol":"🐵","date":"聰明變通","desc":"聰明變通","g":["靈感與同理心有助合作，任務界線要清楚。","表達真實感受，不必期待對方猜心。","留意情緒性消費。","保有想像力，也安排實際步驟。"]},{"name":"雞","symbol":"🐔","date":"認真明快","desc":"認真明快","g":["主動提出想法、開啟新計畫，記得排好優先順序。","坦率表達感受，也留時間聆聽對方。","購物前多比較，避免一時衝動。","勇敢開始，也要穩穩走完。"]},{"name":"狗","symbol":"🐶","date":"忠誠可靠","desc":"忠誠可靠","g":["累積實力與穩定合作，耐心會帶來成果。","用日常陪伴表達在乎，增添共同體驗。","檢視預算與長期規劃。","把步伐放穩，讓努力慢慢發光。"]},{"name":"豬","symbol":"🐷","date":"樂觀厚道","desc":"樂觀厚道","g":["交流、學習與跨領域合作值得把握。","多分享生活近況，清楚溝通。","留意零碎支出，投資前先了解風險。","保持好奇，也為自己留一點專注。"]}]};
-const fortuneGrid=document.getElementById('fortuneGrid'),fortuneDetail=document.getElementById('fortuneDetail');
-let fortuneKind='star';
-function drawFortunes(kind){fortuneKind=kind;fortuneGrid.innerHTML='';fortuneData[kind].forEach((item,i)=>{const b=document.createElement('button');b.type='button';b.className='fortune-choice';b.innerHTML='<span class="symbol"></span><strong></strong><small></small>';b.querySelector('.symbol').textContent=item.symbol;b.querySelector('strong').textContent=item.name;b.querySelector('small').textContent=(kind==='star'?'出生期間：':'生肖屬相：')+item.date;b.addEventListener('click',()=>showFortune(i,b));fortuneGrid.appendChild(b)});document.querySelectorAll('.fortune-tab').forEach(t=>{const on=t.dataset.kind===kind;t.classList.toggle('active',on);t.setAttribute('aria-selected',String(on))});fortuneDetail.innerHTML='<div class="fortune-detail-icon">✨</div><div><h3>選一個'+(kind==='star'?'星座':'生肖')+'</h3><p>點選上方圖示，即可開啟你的 2027 年度小指南。</p></div>'}
-function showFortune(i,b){const x=fortuneData[fortuneKind][i];fortuneGrid.querySelectorAll('.fortune-choice').forEach(el=>el.classList.toggle('selected',el===b));fortuneDetail.innerHTML='';const icon=document.createElement('div');icon.className='fortune-detail-icon';icon.textContent=x.symbol;const body=document.createElement('div');const h=document.createElement('h3');h.textContent='2027 '+x.name+(fortuneKind==='star'?'年度指南':'生肖年度指南')+'｜'+x.desc;body.appendChild(h);if(fortuneKind==='star'){const period=document.createElement('p'),label=document.createElement('strong');label.textContent='出生期間：';period.append(label,document.createTextNode(x.date));body.appendChild(period)}['事業','感情','財運','年度提醒'].forEach((label,j)=>{const p=document.createElement('p'),s=document.createElement('strong');s.textContent=label+'：';p.append(s,document.createTextNode(x.g[j]));body.appendChild(p)});fortuneDetail.append(icon,body)}
-document.querySelectorAll('.fortune-tab').forEach(t=>t.addEventListener('click',()=>drawFortunes(t.dataset.kind)));drawFortunes('star');
+  <header class="hero" id="top">
+    <div class="hero-inner">
+      <div class="eyebrow">A MOMENT TO REMEMBER · A YEAR TO EMBRACE</div>
+      <h1>感謝 2026<span>你好，2027</span></h1>
+      <div class="year-mark">把感恩留給昨天，把希望帶進明天</div>
+      <p>謝謝每一段相遇，珍惜每一次成長。<br>願新的一年，心中有光，腳下有方向。</p>
+      <a class="cta" href="#gratitude">展開新年篇章　↓</a>
+    </div>
+    <div class="scroll-note">SCROLL TO EXPLORE</div>
+  </header>
 
-// 星座與生肖 12 × 12，共 144 種搭配組合
-const comboStar=document.getElementById('comboStar'),comboAnimal=document.getElementById('comboAnimal'),comboResult=document.getElementById('comboResult');
-fortuneData.star.forEach((item,i)=>{const option=document.createElement('option');option.value=String(i);option.textContent=item.name+'（'+item.date+'）';comboStar.appendChild(option)});
-fortuneData.animal.forEach((item,i)=>{const option=document.createElement('option');option.value=String(i);option.textContent='生肖'+item.name;comboAnimal.appendChild(option)});
-function renderCombo(){
- const si=Number(comboStar.value),ai=Number(comboAnimal.value),star=fortuneData.star[si],animal=fortuneData.animal[ai];
- const comboTips=['先確認共同目標，再分配各自擅長的任務。','保持坦誠溝通，讓不同步調成為互補。','遇到選擇時先整理資訊，再決定優先順序。','把熱情化為可執行的小步驟，持續累積成果。','尊重彼此需要的空間，也別忘記適時表達支持。','金錢與時間安排先說清楚，合作會更安心。','遇到變化保留彈性，並為重要計畫準備備案。','多肯定彼此的長處，避免只看見不同之處。','先聆聽再回應，能減少誤會並提升默契。','把想法寫成具體計畫，定期檢視進度。','願意嘗試新方法，但重要決定仍要審慎評估。','照顧好休息與生活節奏，穩定比急於求成重要。'];
- const idx=(si*12+ai)%12;
- comboResult.replaceChildren();
- const h=document.createElement('h4');h.textContent=star.symbol+' '+star.name+' × '+animal.symbol+' 生肖'+animal.name;comboResult.appendChild(h);
- const intro=document.createElement('p');intro.className='combo-intro';intro.textContent='星座特質：'+star.desc+'　｜　生肖特質：'+animal.desc;comboResult.appendChild(intro);
- const tip=document.createElement('p');tip.textContent='組合提醒：'+comboTips[idx];comboResult.appendChild(tip);
- const grid=document.createElement('div');grid.className='combo-aspects';
- [['工作與學習',star.g[0],animal.g[0]],['感情與人際',star.g[1],animal.g[1]],['理財與生活',star.g[2],animal.g[2]],['年度提醒',star.g[3],animal.g[3]]].forEach(([label,a,b])=>{const card=document.createElement('div');card.className='combo-aspect';const title=document.createElement('strong');title.textContent=label;const p=document.createElement('p');p.textContent='星座：'+a;const q=document.createElement('p');q.textContent='生肖：'+b;card.append(title,p,q);grid.appendChild(card)});
- comboResult.appendChild(grid);
-}
-comboStar.addEventListener('change',renderCombo);comboAnimal.addEventListener('change',renderCombo);renderCombo();
+  <nav aria-label="主要導覽">
+    <a href="#gratitude">年末感恩</a>
+    <a href="#memory">回望 2026</a>
+    <a href="#hope">迎向 2027</a>
+    <a href="#blessing">新年祝福</a>
+  </nav>
 
+  <main>
+    <section class="gratitude" id="gratitude">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">THANK YOU, 2026</div>
+          <h2>把感謝，說給這一年聽</h2>
+          <p>每一份平凡的日常，都有值得珍藏的光。</p>
+        </div>
+        <div class="quote">
+          感謝曾經陪伴的人，讓旅程不再孤單；<br>
+          感謝遇見的挑戰，讓自己變得更加堅強；<br>
+          感謝那些微小卻真實的幸福，<br>
+          讓我們明白，<strong>平凡的日子也值得好好珍惜。</strong>
+        </div>
+        <div class="ornament"></div>
+        <p style="text-align:center;color:#858b96;font-size:.88rem;letter-spacing:.08em">謝謝 2026，讓我們帶著故事，走到了今天。</p>
+      </div>
+    </section>
 
-const menuToggle=document.getElementById('menuToggle'),navLinks=document.getElementById('navLinks');
-menuToggle.addEventListener('click',()=>{const opened=navLinks.classList.toggle('open');menuToggle.setAttribute('aria-expanded',String(opened));menuToggle.textContent=opened?'×':'☰'});
-navLinks.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{navLinks.classList.remove('open');menuToggle.setAttribute('aria-expanded','false');menuToggle.textContent='☰'}));
-const revealObserver=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');revealObserver.unobserve(entry.target)}})},{threshold:.12});
-document.querySelectorAll('.reveal').forEach(el=>revealObserver.observe(el));
-const countdownText=document.getElementById('countdownText');
-const currentTime=document.getElementById('currentTime');
-const taipeiClock=new Intl.DateTimeFormat('zh-TW',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit',weekday:'long',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
-function updateCountdown(){const now=new Date(),target=Date.UTC(2026,11,31,16,0,0),distance=target-now.getTime();if(currentTime)currentTime.textContent=taipeiClock.format(now);if(distance<=0){countdownText.textContent='2027 新年快樂！願美好如期而至。';return}const days=Math.floor(distance/86400000),hours=Math.floor(distance%86400000/3600000),minutes=Math.floor(distance%3600000/60000),seconds=Math.floor(distance%60000/1000);countdownText.textContent=days+' 天 '+hours+' 小時 '+minutes+' 分 '+seconds+' 秒'}
-updateCountdown();setInterval(updateCountdown,1000);
-const wishForm=document.getElementById('wishForm'),wishInput=document.getElementById('wishInput'),wishResult=document.getElementById('wishResult');
-try{const savedWish=localStorage.getItem('newYearWish2027');if(savedWish)wishResult.textContent='✧ 你的願望：「'+savedWish+'」願你一步步實現。'}catch(error){}
-wishForm.addEventListener('submit',event=>{event.preventDefault();const wish=wishInput.value.trim();if(!wish)return;wishResult.textContent='✧ 已為你珍藏：「'+wish+'」願你一步步實現。';try{localStorage.setItem('newYearWish2027',wish)}catch(error){}wishInput.value=''});
-</script></body></html>
+    <section class="memory" id="memory">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">LOOKING BACK</div>
+          <h2>回望 2026，收藏每一份成長</h2>
+          <p>不論快慢，每一步都算數；不論大小，每個努力都值得肯定。</p>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <div class="num">01</div>
+            <h3>那些溫暖的相遇</h3>
+            <p>有人分享喜悅，有人伸出援手。因為彼此的陪伴，生活多了溫度，也多了勇氣。</p>
+          </article>
+          <article class="card">
+            <div class="num">02</div>
+            <h3>那些勇敢的突破</h3>
+            <p>曾經以為做不到的事，終於一步步完成。每一次嘗試，都讓自己更靠近理想。</p>
+          </article>
+          <article class="card">
+            <div class="num">03</div>
+            <h3>那些平凡的幸福</h3>
+            <p>一頓好好吃的飯、一句關心、一個安心的夜晚。原來幸福，一直藏在日常之中。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="new-year" id="hope">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">HELLO, 2027</div>
+          <h2>把希望寫進新的一年</h2>
+          <p>願新的一年，不只設定目標，也記得好好生活。</p>
+        </div>
+        <div class="wish-grid">
+          <article class="wish"><div class="wish-icon">✧</div><div><h3>健康平安</h3><p>照顧好身體與心情，讓每一天都有自在前行的力量。</p></div></article>
+          <article class="wish"><div class="wish-icon">✧</div><div><h3>持續成長</h3><p>保持好奇、勇於學習，在喜歡的道路上累積小小進步。</p></div></article>
+          <article class="wish"><div class="wish-icon">✧</div><div><h3>珍惜關係</h3><p>多一點陪伴、多一點理解，讓重要的人感受到愛與支持。</p></div></article>
+          <article class="wish"><div class="wish-icon">✧</div><div><h3>勇敢追夢</h3><p>不害怕重新開始，帶著信念踏出下一步，讓願望慢慢成真。</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing" id="blessing">
+      <div class="wrap">
+        <div class="kicker">A BRIGHT NEW BEGINNING</div>
+        <p class="big">願 2027，所行皆坦途</p>
+        <p>願我們有能力珍惜當下，有勇氣迎接未知；<br>願每一份努力都不被辜負，每一個善意都能被溫柔接住。<br>新的一年，平安健康、心想事成，日日都有值得微笑的理由。</p>
+        <div class="ornament"></div>
+        <div class="signature">感恩相伴 · 希望同行 · 幸福常在</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>© 2027 · 感謝 2026，迎接更好的每一天</footer>
+  <a class="back-top" href="#top" aria-label="回到頁首">↑</a>
+</body>
+</html>
