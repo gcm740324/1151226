@@ -29,6 +29,21 @@ a{color:inherit}
 .time-unit{min-width:86px;padding:8px 12px;border-radius:12px;background:rgba(255,255,255,.13)}
 .time-unit strong{display:block;font-size:clamp(28px,4vw,38px);line-height:1.2;color:#fff}
 .time-unit span{font-size:14px;color:#f3e8d3}
+
+.weather-panel{max-width:900px;margin:18px auto 0;padding:17px 18px 15px;border:1px solid rgba(255,255,255,.48);border-radius:20px;background:rgba(13,25,48,.62);backdrop-filter:blur(10px);box-shadow:0 14px 38px rgba(0,0,0,.18)}
+.weather-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px;color:#fff4df}
+.weather-head strong{font-size:20px;font-weight:400}
+.weather-head span{font-size:13px;color:#e3e7f4}
+.weather-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.weather-city{padding:12px 9px;border-radius:13px;background:rgba(255,255,255,.13);text-align:center;min-width:0}
+.weather-city h3{font-size:17px;font-weight:400;color:#fff;margin:0 0 3px}
+.weather-icon{font-size:26px;line-height:1.3}
+.weather-temp{font-size:25px;color:#fff;font-weight:600;line-height:1.4}
+.weather-desc{font-size:14px;color:#fff0d1}
+.weather-meta{font-size:13px;color:#e6e9f4;line-height:1.6;margin-top:3px}
+.weather-status{font-size:13px;color:#e6e9f4;margin-top:9px}
+@media(max-width:800px){.weather-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.weather-panel{padding:14px 10px}.weather-city{padding:10px 6px}.weather-temp{font-size:23px}}
 .nav{position:sticky;top:0;z-index:10;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:11px 12px;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);box-shadow:0 5px 18px rgba(27,35,61,.06);backdrop-filter:blur(10px)}
 .nav a{text-decoration:none;padding:5px 13px;border-radius:20px;font-size:16px;color:#353b6b}
 .nav a:hover{background:#eeedfa}
@@ -100,7 +115,7 @@ footer{text-align:center;padding:18px;background:#171d36;color:#d5d5e7;font-size
 <body>
 <header class="hero" id="top">
   <img class="hero-photo" src="https://www.sunmoonlake.gov.tw/fapi/Image?h=0&id=233&l=2&refid=54&type=Attraction&w=0" alt="日月潭代表性空拍全景：碧藍湖面中央的綠色拉魯島，周圍環繞清晰可見的環形浮動平台，背景是日月潭群山與晴朗藍天" fetchpriority="high">
-  <div class="version">版本 v2.5<br>更新時間：2026-12-26（台灣時間）</div>
+  <div class="version">版本 v2.6<br>更新時間：2026-12-26（台灣時間）</div>
   <div class="hero-inner">
     <div class="eyebrow">SUN MOON LAKE · GRATITUDE · NEW BEGINNING</div>
     <h1>感恩每一段時光<span>期待每一個明天</span></h1>
@@ -116,6 +131,16 @@ footer{text-align:center;padding:18px;background:#171d36;color:#d5d5e7;font-size
         <div class="time-unit"><strong>--</strong><span>秒</span></div>
       </div>
     </div>
+    <section class="weather-panel" aria-label="台灣主要城市即時天氣">
+      <div class="weather-head"><strong>☀ 台灣各地天氣</strong><span>主要城市即時天氣・每 15 分鐘更新</span></div>
+      <div class="weather-grid" id="weatherGrid">
+        <article class="weather-city"><h3>北部・台北</h3><div class="weather-icon">⌛</div><div class="weather-desc">天氣載入中</div></article>
+        <article class="weather-city"><h3>中部・台中</h3><div class="weather-icon">⌛</div><div class="weather-desc">天氣載入中</div></article>
+        <article class="weather-city"><h3>南部・高雄</h3><div class="weather-icon">⌛</div><div class="weather-desc">天氣載入中</div></article>
+        <article class="weather-city"><h3>東部・花蓮</h3><div class="weather-icon">⌛</div><div class="weather-desc">天氣載入中</div></article>
+      </div>
+      <div class="weather-status" id="weatherStatus">正在取得最新天氣資料…</div>
+    </section>
   </div>
 </header>
 <nav class="nav" aria-label="主要導覽">
@@ -195,6 +220,52 @@ footer{text-align:center;padding:18px;background:#171d36;color:#d5d5e7;font-size
  const formatter=new Intl.DateTimeFormat('zh-TW',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit',weekday:'long',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
  function tick(){const now=Date.now();timeEl.textContent=formatter.format(new Date(now));let left=Math.max(0,target-now);const days=Math.floor(left/86400000);left%=86400000;const hours=Math.floor(left/3600000);left%=3600000;const mins=Math.floor(left/60000);const secs=Math.floor((left%60000)/1000);if(target-now<=0){countdownEl.innerHTML='<div class="time-unit" style="min-width:260px"><strong>2027</strong><span>新年快樂！</span></div>';return;}countdownEl.innerHTML=[[days,'天'],[hours,'時'],[mins,'分'],[secs,'秒']].map(x=>'<div class="time-unit"><strong>'+String(x[0]).padStart(2,'0')+'</strong><span>'+x[1]+'</span></div>').join('');}
  tick();setInterval(tick,1000);
+ const weatherPlaces=[
+  {name:'北部・台北',lat:25.033,lon:121.5654},
+  {name:'中部・台中',lat:24.1477,lon:120.6736},
+  {name:'南部・高雄',lat:22.6273,lon:120.3014},
+  {name:'東部・花蓮',lat:23.9872,lon:121.6015}
+ ];
+ const weatherGrid=document.getElementById('weatherGrid'),weatherStatus=document.getElementById('weatherStatus');
+ function weatherInfo(code,isDay){
+  if(code===0)return [isDay?'☀️':'🌙','晴朗'];
+  if(code===1)return [isDay?'🌤️':'☁️','大致晴朗'];
+  if(code===2)return ['⛅','局部多雲'];
+  if(code===3)return ['☁️','陰天'];
+  if([45,48].includes(code))return ['🌫️','有霧'];
+  if([51,53,55,56,57].includes(code))return ['🌦️','毛毛雨'];
+  if([61,63,65,66,67,80,81,82].includes(code))return ['🌧️','有雨'];
+  if([71,73,75,77,85,86].includes(code))return ['🌨️','降雪'];
+  if([95,96,99].includes(code))return ['⛈️','雷雨'];
+  return ['🌡️','天氣變化'];
+ }
+ async function loadWeather(){
+  weatherStatus.textContent='正在更新天氣資料…';
+  try{
+   const results=await Promise.all(weatherPlaces.map(async place=>{
+    const url='https://api.open-meteo.com/v1/forecast?latitude='+place.lat+'&longitude='+place.lon+'&current=temperature_2m,apparent_temperature,relative_humidity_2m,precipitation,weather_code,wind_speed_10m,is_day&daily=precipitation_probability_max&timezone=Asia%2FTaipei&forecast_days=1';
+    const response=await fetch(url,{cache:'no-store'});
+    if(!response.ok)throw new Error('weather request failed');
+    const data=await response.json();
+    return {place,data};
+   }));
+   weatherGrid.innerHTML=results.map(({place,data})=>{
+    const cur=data.current||{},rain=data.daily&&data.daily.precipitation_probability_max?data.daily.precipitation_probability_max[0]:null;
+    const info=weatherInfo(cur.weather_code,cur.is_day===1);
+    const temp=Number.isFinite(cur.temperature_2m)?Math.round(cur.temperature_2m):'--';
+    const feels=Number.isFinite(cur.apparent_temperature)?Math.round(cur.apparent_temperature):'--';
+    const humidity=Number.isFinite(cur.relative_humidity_2m)?Math.round(cur.relative_humidity_2m):'--';
+    const wind=Number.isFinite(cur.wind_speed_10m)?Math.round(cur.wind_speed_10m):'--';
+    return '<article class="weather-city"><h3>'+place.name+'</h3><div class="weather-icon">'+info[0]+'</div><div class="weather-temp">'+temp+'°C</div><div class="weather-desc">'+info[1]+'</div><div class="weather-meta">體感 '+feels+'° · 濕度 '+humidity+'%<br>今日降雨機率 '+(rain===null?'--':rain+'%')+' · 風速 '+wind+' km/h</div></article>';
+   }).join('');
+   const updated=new Intl.DateTimeFormat('zh-TW',{timeZone:'Asia/Taipei',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(new Date());
+   weatherStatus.textContent='資料更新時間 '+updated+'（台灣時間）｜資料來源：Open-Meteo 天氣服務';
+  }catch(error){
+   weatherStatus.textContent='目前無法取得即時天氣，請稍後重新整理。';
+   weatherGrid.innerHTML=weatherPlaces.map(p=>'<article class="weather-city"><h3>'+p.name+'</h3><div class="weather-icon">—</div><div class="weather-desc">暫時無資料</div></article>').join('');
+  }
+ }
+ loadWeather();setInterval(loadWeather,15*60*1000);
  const signs=[['牡羊座','3月21日－4月19日','熱情、直接、勇於行動'],['金牛座','4月20日－5月20日','穩定、務實、重視安全感'],['雙子座','5月21日－6月21日','靈活、好奇、擅長溝通'],['巨蟹座','6月22日－7月22日','細膩、重感情、重視家庭'],['獅子座','7月23日－8月22日','自信、慷慨、富有創造力'],['處女座','8月23日－9月22日','細心、理性、重視細節'],['天秤座','9月23日－10月23日','公平、和諧、擅長協調'],['天蠍座','10月24日－11月22日','專注、敏銳、情感深刻'],['射手座','11月23日－12月21日','樂觀、自由、喜歡探索'],['摩羯座','12月22日－1月19日','自律、踏實、目標明確'],['水瓶座','1月20日－2月18日','獨立、創新、重視理念'],['雙魚座','2月19日－3月20日','溫柔、想像力豐富、富同理心']];
  const animals=[['鼠','機敏靈活，善於觀察與掌握機會'],['牛','踏實可靠，重視承諾與長期累積'],['虎','勇敢果斷，具有行動力與領導感'],['兔','溫和細膩，重視關係與生活品質'],['龍','積極有抱負，喜歡挑戰與突破'],['蛇','沉著敏銳，擅長思考與規劃'],['馬','熱情獨立，喜歡自由與新體驗'],['羊','溫暖體貼，重視和諧與美感'],['猴','聰明靈活，反應快且富創意'],['雞','重視效率，做事認真且有原則'],['狗','忠誠正直，重視公平與責任'],['豬','樂觀真誠，待人親切且重情義']];
  document.getElementById('signGrid').innerHTML=signs.map((s,i)=>'<article class="sign-card"><h3>'+String(i+1).padStart(2,'0')+'　'+s[0]+'</h3><div class="period">'+s[1]+'</div><p>'+s[2]+'</p></article>').join('');
