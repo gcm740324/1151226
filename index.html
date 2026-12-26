@@ -400,44 +400,70 @@ footer{background:linear-gradient(90deg,#d2d8ff,#e2d8ff,#d4e7ff);color:#575995;f
 }
 @media(prefers-reduced-motion:reduce){.dog-scene{animation:none}}
 
+
+/* V3.8 主視覺日月潭明亮實景、移除吉祥物、標楷體與藍紫次視覺 */
+:root{--ink:#45466f;--muted:#686b9b}
+html,body,body *{font-family:"標楷體","DFKai-SB","BiauKai",KaiTi,serif!important}
+body{font-size:18px;line-height:1.95;background:linear-gradient(180deg,#f2f2ff 0%,#eeefff 48%,#f6f1ff 100%);color:#41446f}
+.topbar{background:rgba(244,244,255,.94);border-bottom-color:#d5d6f6}
+.brand{font-size:19px}
+.nav-links{font-size:16px;color:#555b91}
+.hero{background:#315f79 url("https://www.sunmoonlake.gov.tw/fapi/Image?h=0&id=233&l=2&refid=54&type=Attraction&w=0") center 48%/cover no-repeat}
+.hero:before{z-index:-1;background:linear-gradient(180deg,rgba(18,36,62,.20) 0%,rgba(25,42,70,.24) 43%,rgba(26,35,67,.58) 100%),linear-gradient(90deg,rgba(16,33,53,.10),transparent 52%,rgba(16,33,53,.12))}
+.hero:after{background:linear-gradient(0deg,rgba(23,31,65,.18),transparent 48%)}
+.hero-version{position:absolute;z-index:8;top:18px;right:20px;left:auto;padding:9px 15px;border:1px solid rgba(255,255,255,.9);border-radius:999px;background:rgba(34,38,88,.78);backdrop-filter:blur(8px);color:#fff;font-size:14px;font-weight:800;letter-spacing:.04em;box-shadow:0 4px 18px rgba(16,18,58,.24)}
+.hero h1{font-family:"標楷體","DFKai-SB",serif!important;font-weight:900;letter-spacing:.08em;text-shadow:0 3px 0 #8c70bc,0 7px 0 #63529a,0 12px 0 #42366f,0 18px 18px rgba(20,18,58,.55)}
+.hero h1 .year{font-weight:900}
+.hero .hero-sub{font-size:clamp(22px,2.8vw,29px);line-height:1.7}
+.hero .eyebrow{font-size:17px}
+.hero .btn{font-size:18px}
+.hero-flyer,.hero .mascot{display:none!important}
+section{color:#41446f}
+section p,section li{font-size:18px;line-height:2}
+.section-heading p{font-size:17px}
+.section-heading h2{font-size:clamp(32px,4.3vw,46px)}
+.memory-card h3,.future-item h3,.gratitude-text h3{font-size:23px}
+.memory-card p,.future-item p,.gratitude-text p{font-size:17px;line-height:2}
+.intro,.future,.closing{background:linear-gradient(135deg,#eef0ff,#e7e7ff 52%,#f1eaff)}
+.gratitude,.fortune-section,.taisui-section,.wish-section{background:linear-gradient(135deg,#dfe5ff 0%,#dcd9ff 48%,#eee2ff 100%)}
+.gratitude-art{background:radial-gradient(ellipse at 50% 42%,#cbd8ff 0%,transparent 46%),linear-gradient(135deg,#4359b4 0%,#6255b6 48%,#8e70c9 100%)}
+.gratitude-art:before{opacity:.58}
+.gratitude-text{background:rgba(250,250,255,.82)}
+.fortune-choice strong{font-size:17px}
+.fortune-choice small{font-size:13px;line-height:1.7}
+.fortune-detail h3{font-size:26px}
+.fortune-detail p{font-size:18px;line-height:2}
+.fortune-note{font-size:15px;line-height:2}
+.taisui-intro{font-size:20px;line-height:2}
+.taisui-card h3{font-size:25px}
+.taisui-card p,.taisui-card li,.taisui-practice p{font-size:17px;line-height:2}
+.taisui-years>strong{font-size:18px}
+.taisui-years li,.taisui-card .taisui-years li{font-size:16px;line-height:1.9}
+.wish-box p,.wish-form input,.wish-form button,.wish-result{font-size:18px}
+.closing .big-wish{font-size:clamp(27px,4.2vw,42px)}
+.closing p,footer{font-size:16px;line-height:2}
+footer{background:linear-gradient(90deg,#d8ddff,#e2d8ff,#d6e7ff);color:#4f548c}
+@media(max-width:760px){
+ .hero-version{top:12px;right:12px;font-size:12px;padding:7px 11px}
+ .hero{background-position:54% center}
+ section p,section li{font-size:17px}
+ .memory-card p,.future-item p,.gratitude-text p{font-size:16px}
+ .taisui-card p,.taisui-card li,.taisui-practice p{font-size:16px}
+ .taisui-years ul{grid-template-columns:1fr}
+}
+@media(max-width:430px){
+ .hero-version{top:9px;right:9px;font-size:10px;padding:6px 9px}
+ .hero h1{font-size:clamp(42px,11.5vw,60px)}
+ .hero .hero-sub{font-size:19px}
+}
+
 </style>
 </head>
 <body>
 <header class="topbar"><nav class="nav" aria-label="主要導覽"><a class="brand" href="#home">感恩 <span>2026</span>・希望 2027</a><button class="menu-toggle" id="menuToggle" aria-label="開啟選單" aria-expanded="false">☰</button><div class="nav-links" id="navLinks"><a href="#memory">回首 2026</a><a href="#thanks">感恩篇章</a><a href="#future">展望 2027</a><a href="#fortune">星座生肖</a><a href="#taisui">羊年犯太歲</a><a href="#wish">寫下願望</a></div></nav></header>
 <main>
 <section class="hero" id="home"><div class="hero-content"><div class="eyebrow">A YEAR OF GRATITUDE · A NEW BEGINNING</div><h1>感恩 2026<span class="year">希望 2027</span></h1><p class="hero-sub">心懷感恩，迎向美好未來</p><div class="hero-actions"><a class="btn primary" href="#memory">回顧這一年的美好</a><a class="btn" href="#wish">寫下新年願望</a></div></div>
-<div class="hero-version" aria-label="網站版本 V3.7，更新日期 2026年12月26日，更新時間15時55分（台灣時間）">V3.7　｜　2026.12.26　15:55（台灣時間）</div>
-<div class="hero-flyer" aria-label="飛翔姿態的大耳狗">
-<svg viewBox="0 0 300 210" role="img" aria-hidden="true">
-<g class="flight-trails" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" opacity=".8">
-<path d="M8 104 Q34 91 62 99"/><path d="M18 126 Q42 116 65 122"/><path d="M218 40 Q244 29 273 39"/>
-</g>
-<g fill="#fff8ed" opacity=".92">
-<path d="M20 174c-13 0-18-15-7-23 4-3 9-4 14-2 4-13 22-16 30-6 12-2 20 12 12 22-4 6-10 9-18 9z"/>
-<path d="M240 171c-10 0-14-12-6-18 3-3 8-3 11-2 4-10 18-12 24-5 10-2 15 9 9 16-3 5-8 7-14 7z"/>
-</g>
-<g class="flying-dog" stroke="#a8b8e8" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round">
-<!-- 長長的招牌耳朵向後展開，呈現飛行氣流 -->
-<path d="M111 72C70 12 35 8 25 29 13 55 51 82 103 94Q116 89 111 72Z" fill="#fff"/>
-<path d="M171 70C211 10 247 8 258 29 270 55 231 82 179 94Q166 88 171 70Z" fill="#fff"/>
-<!-- 身體前傾、雙手向前伸展 -->
-<path d="M122 126Q91 116 76 130Q68 138 79 145L119 148" fill="#fff"/>
-<path d="M169 126Q199 113 216 128Q225 137 214 145L174 149" fill="#fff"/>
-<ellipse cx="148" cy="139" rx="49" ry="31" fill="#fff"/>
-<path d="M111 131Q91 147 99 160Q107 169 124 157M174 132Q195 147 188 160Q180 169 163 157" fill="#fff"/>
-<!-- 大耳狗圓潤臉部與飛翔時飄起的耳朵 -->
-<path d="M111 83C88 38 67 35 60 51 54 67 77 88 110 103" fill="#fff"/>
-<path d="M185 83C208 38 229 35 236 51 242 67 219 88 186 103" fill="#fff"/>
-<circle cx="148" cy="94" r="43" fill="#fff"/>
-<path d="M131 96q5-8 11 0M155 96q5-8 11 0" fill="none" stroke="#5369b5" stroke-width="3.8"/>
-<ellipse cx="121" cy="108" rx="6" ry="3.5" fill="#f3b5c5" stroke="none"/>
-<ellipse cx="175" cy="108" rx="6" ry="3.5" fill="#f3b5c5" stroke="none"/>
-<path d="M144 106q4 5 8 0" fill="none" stroke="#e99cae" stroke-width="2.5"/>
-<path d="M137 116q11 8 22 0" fill="none" stroke="#e2a9c1" stroke-width="2.2"/>
-</g>
-<g fill="#fff1b8"><path d="m224 91 5 10 11 1-8 7 2 11-10-6-9 6 2-11-9-7 11-1z"/><circle cx="73" cy="52" r="3.5"/><circle cx="204" cy="156" r="3"/></g>
-</svg>
-</div>
+<div class="hero-version" aria-label="網站版本 V3.8，更新日期 2026年12月26日，更新時間15時58分（台灣時間）">V3.8　｜　2026.12.26　15:58（台灣時間）</div>
 <div class="scroll-note">SCROLL TO EXPLORE</div></section>
 <section class="intro" id="memory"><div class="dog-scene dog-memory" aria-hidden="true"><svg viewBox="0 0 190 145" role="img" aria-label="大耳狗飛翔插畫"><g transform="rotate(-9 95 72)"><path d="M73 57C43 7 10 8 12 32c1 22 31 42 64 47Z" fill="#fff" stroke="#aab8ee" stroke-width="3"/><path d="M116 56c30-50 63-49 61-25-1 22-31 42-64 48Z" fill="#fff" stroke="#aab8ee" stroke-width="3"/><ellipse cx="95" cy="91" rx="49" ry="38" fill="#fff" stroke="#aab8ee" stroke-width="3"/><path d="M59 84q7-10 14 0m36 0q7-10 14 0" fill="none" stroke="#586ab3" stroke-width="4" stroke-linecap="round"/><ellipse cx="57" cy="98" rx="7" ry="4" fill="#f3b6cc"/><ellipse cx="133" cy="98" rx="7" ry="4" fill="#f3b6cc"/><path d="M89 102q6 7 12 0" fill="none" stroke="#e99cad" stroke-width="3" stroke-linecap="round"/><path d="M54 118q-17 14-27 2m109-2q17 14 27 2" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/><path d="M72 121q23 17 46 0" fill="none" stroke="#aab8ee" stroke-width="2.5" stroke-linecap="round"/></g><g fill="#fff3a9"><path d="M28 20l4 9 9 4-9 4-4 9-4-9-9-4 9-4z"/></g></svg></div><div class="section-inner reveal"><div class="section-heading"><div class="eyebrow">LOOKING BACK · 2026</div><h2>回首 2026・感謝有你</h2><p>每一段走過的路，都成為生命中珍貴的風景。</p></div><p class="intro-copy">這一年，也許有歡笑，也曾有挑戰；有值得珍藏的相聚，也有讓我們成長的時刻。<br>謝謝每一次<strong>真誠的相遇</strong>、每一份<strong>溫暖的陪伴</strong>，<br>讓平凡的日子有了光，也讓前行的腳步更加堅定。</p></div></section>
 <section><div class="dog-scene dog-memorycards" aria-hidden="true"><svg viewBox="0 0 190 145" role="img" aria-label="大耳狗星星飛翔插畫"><g transform="rotate(-11 95 72)"><path d="M73 57C43 7 10 8 12 32c1 22 31 42 64 47Z" fill="#fff" stroke="#aab8ee" stroke-width="3"/><path d="M116 56c30-50 63-49 61-25-1 22-31 42-64 48Z" fill="#fff" stroke="#aab8ee" stroke-width="3"/><ellipse cx="95" cy="91" rx="49" ry="38" fill="#fff" stroke="#aab8ee" stroke-width="3"/><path d="M59 84q7-10 14 0m36 0q7-10 14 0" fill="none" stroke="#586ab3" stroke-width="4" stroke-linecap="round"/><ellipse cx="57" cy="98" rx="7" ry="4" fill="#f3b6cc"/><ellipse cx="133" cy="98" rx="7" ry="4" fill="#f3b6cc"/><path d="M89 102q6 7 12 0" fill="none" stroke="#e99cad" stroke-width="3" stroke-linecap="round"/></g><path d="M24 16l5 10 11 2-8 8 2 11-10-5-10 5 2-11-8-8 11-2z" fill="#fff1a9" stroke="#e8c96b" stroke-width="2"/></svg></div><div class="section-inner"><div class="section-heading reveal"><div class="eyebrow">LITTLE THINGS, BIG LOVE</div><h2>把日常的美好，放進心裡</h2><p>那些看似平凡的片刻，都是值得感謝的禮物。</p></div><div class="memory-grid"><article class="memory-card reveal"><div class="memory-icon">♡</div><h3>珍惜相遇</h3><p>感謝生命中的每一次相逢，讓旅程不再孤單。</p></article><article class="memory-card reveal"><div class="memory-icon">☀</div><h3>感謝陪伴</h3><p>謝謝家人與朋友，總在需要時給予溫暖。</p></article><article class="memory-card reveal"><div class="memory-icon">✿</div><h3>擁抱成長</h3><p>感謝每一次挑戰，讓自己變得更勇敢、更成熟。</p></article><article class="memory-card reveal"><div class="memory-icon">✧</div><h3>心存善意</h3><p>感謝一路相助的夥伴與貴人，讓善意持續流動。</p></article></div></div></section>
