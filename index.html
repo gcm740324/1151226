@@ -297,33 +297,58 @@ footer{font-size:14px;line-height:1.9}
 @media(max-width:760px){.cinnamoroll-figure{width:clamp(70px,18vw,100px)}.pose-1{left:1%;top:5%}.pose-2{left:25%;top:4%}.pose-3{right:23%;top:4%}.pose-4{right:1%;top:6%}.pose-5{left:2%;bottom:5%}.pose-6{left:30%;bottom:3%}.pose-7{right:27%;bottom:4%}.pose-8{right:2%;bottom:5%}.cinnamoroll-title{font-size:12px;padding:8px 14px}}
 @media(prefers-reduced-motion:reduce){.cinnamoroll-figure{animation:none}}
 
+
+/* V3.5 飛翔姿態大耳狗主視覺 */
+.hero-flyer{top:20%;right:7%;width:clamp(190px,25vw,300px);animation:hero-dog-flight-v35 5.2s ease-in-out infinite;transform-origin:50% 55%}
+.hero-flyer .flying-dog{filter:drop-shadow(0 4px 0 rgba(174,188,231,.12))}
+@keyframes hero-dog-flight-v35{
+  0%,100%{transform:translate3d(0,2px,0) rotate(5deg) scale(1)}
+  35%{transform:translate3d(-10px,-13px,0) rotate(1deg) scale(1.025)}
+  70%{transform:translate3d(7px,-22px,0) rotate(-4deg) scale(1.015)}
+}
+.hero-flyer .flight-trails{animation:flight-trail-glide 2.8s ease-in-out infinite}
+@keyframes flight-trail-glide{0%,100%{opacity:.48;transform:translateX(4px)}50%{opacity:.95;transform:translateX(-5px)}}
+.hero-version{top:20px;right:24px;z-index:8}
+@media(max-width:760px){.hero-flyer{top:21%;right:3%;width:clamp(150px,34vw,205px)}}
+@media(max-width:430px){.hero-flyer{top:22%;right:1%;width:132px}}
+@media(prefers-reduced-motion:reduce){.hero-flyer,.hero-flyer .flight-trails{animation:none}}
+
 </style>
 </head>
 <body>
 <header class="topbar"><nav class="nav" aria-label="主要導覽"><a class="brand" href="#home">感恩 <span>2026</span>・希望 2027</a><button class="menu-toggle" id="menuToggle" aria-label="開啟選單" aria-expanded="false">☰</button><div class="nav-links" id="navLinks"><a href="#memory">回首 2026</a><a href="#thanks">感恩篇章</a><a href="#future">展望 2027</a><a href="#fortune">星座生肖</a><a href="#taisui">羊年犯太歲</a><a href="#wish">寫下願望</a></div></nav></header>
 <main>
 <section class="hero" id="home"><div class="hero-content"><div class="eyebrow">A YEAR OF GRATITUDE · A NEW BEGINNING</div><h1>感恩 2026<span class="year">希望 2027</span></h1><p class="hero-sub">心懷感恩，迎向美好未來</p><div class="hero-actions"><a class="btn primary" href="#memory">回顧這一年的美好</a><a class="btn" href="#wish">寫下新年願望</a></div></div>
-<div class="hero-version" aria-label="網站版本 V3.4，更新日期 2026年12月26日，更新時間15時47分（台灣時間）">V3.4　｜　2026.12.26　15:47（台灣時間）</div>
+<div class="hero-version" aria-label="網站版本 V3.5，更新日期 2026年12月26日，更新時間15時49分（台灣時間）">V3.4　｜　2026.12.26　15:49（台灣時間）</div>
 <div class="hero-flyer" aria-label="飛翔姿態的大耳狗">
-<svg viewBox="0 0 260 190" role="img" aria-hidden="true">
-<g class="flight-trails" fill="none" stroke="#fffaf3" stroke-width="3" stroke-linecap="round" opacity=".72"><path d="M12 83 Q42 73 67 81"/><path d="M22 105 Q49 96 68 102"/><path d="M169 39 Q194 28 218 36"/></g>
-<g class="flight-clouds" fill="#fff8ec" opacity=".9"><path d="M26 147c-12 0-17-15-7-22 4-3 9-4 14-2 3-13 21-16 29-6 12-2 19 12 12 21-4 6-10 9-18 9z"/><path d="M187 145c-10 0-14-12-6-18 3-3 7-3 11-2 3-10 17-12 23-5 10-2 15 9 9 16-3 5-8 7-14 7z"/></g>
-<g class="flying-dog" stroke="#a8b8e8" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
-<path d="M101 88C70 27 41 21 31 39c-10 19 20 53 63 68" fill="#fff"/>
-<path d="M151 87c31-60 62-66 72-48 10 19-20 53-63 68" fill="#fff"/>
-<path d="M98 112c-20-10-30-5-39 9-6 10 2 20 15 17l25-8" fill="#fff"/>
-<path d="M158 112c20-10 30-5 39 9 6 10-2 20-15 17l-25-8" fill="#fff"/>
-<ellipse cx="129" cy="117" rx="42" ry="29" fill="#fff"/>
-<circle cx="129" cy="78" r="39" fill="#fff"/>
-<path d="M99 54C67 7 48 9 43 28c-5 20 19 43 53 51" fill="#fff"/>
-<path d="M159 54c32-47 51-45 56-26 5 20-19 43-53 51" fill="#fff"/>
-<path d="M113 80q5-7 10 0M137 80q5-7 10 0" fill="none" stroke="#5369b5" stroke-width="3.4"/>
-<path d="M125 91q4 5 8 0" fill="none" stroke="#e99cae" stroke-width="2.4"/>
-<path d="M112 107q17 10 34 0" fill="none" stroke="#e2a9c1" stroke-width="2.2"/>
-<path d="M91 128q-10 9-2 16M166 128q10 9 2 16" fill="none"/>
-<path d="M115 146q14 10 28 0" fill="none" stroke="#a8b8e8"/>
+<svg viewBox="0 0 300 210" role="img" aria-hidden="true">
+<g class="flight-trails" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" opacity=".8">
+<path d="M8 104 Q34 91 62 99"/><path d="M18 126 Q42 116 65 122"/><path d="M218 40 Q244 29 273 39"/>
 </g>
-<g fill="#fff1b8"><path d="m204 81 4 9 10 1-8 6 2 10-8-6-8 6 2-10-8-6 10-1z"/><circle cx="72" cy="45" r="3"/></g>
+<g fill="#fff8ed" opacity=".92">
+<path d="M20 174c-13 0-18-15-7-23 4-3 9-4 14-2 4-13 22-16 30-6 12-2 20 12 12 22-4 6-10 9-18 9z"/>
+<path d="M240 171c-10 0-14-12-6-18 3-3 8-3 11-2 4-10 18-12 24-5 10-2 15 9 9 16-3 5-8 7-14 7z"/>
+</g>
+<g class="flying-dog" stroke="#a8b8e8" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round">
+<!-- 長長的招牌耳朵向後展開，呈現飛行氣流 -->
+<path d="M111 72C70 12 35 8 25 29 13 55 51 82 103 94Q116 89 111 72Z" fill="#fff"/>
+<path d="M171 70C211 10 247 8 258 29 270 55 231 82 179 94Q166 88 171 70Z" fill="#fff"/>
+<!-- 身體前傾、雙手向前伸展 -->
+<path d="M122 126Q91 116 76 130Q68 138 79 145L119 148" fill="#fff"/>
+<path d="M169 126Q199 113 216 128Q225 137 214 145L174 149" fill="#fff"/>
+<ellipse cx="148" cy="139" rx="49" ry="31" fill="#fff"/>
+<path d="M111 131Q91 147 99 160Q107 169 124 157M174 132Q195 147 188 160Q180 169 163 157" fill="#fff"/>
+<!-- 大耳狗圓潤臉部與飛翔時飄起的耳朵 -->
+<path d="M111 83C88 38 67 35 60 51 54 67 77 88 110 103" fill="#fff"/>
+<path d="M185 83C208 38 229 35 236 51 242 67 219 88 186 103" fill="#fff"/>
+<circle cx="148" cy="94" r="43" fill="#fff"/>
+<path d="M131 96q5-8 11 0M155 96q5-8 11 0" fill="none" stroke="#5369b5" stroke-width="3.8"/>
+<ellipse cx="121" cy="108" rx="6" ry="3.5" fill="#f3b5c5" stroke="none"/>
+<ellipse cx="175" cy="108" rx="6" ry="3.5" fill="#f3b5c5" stroke="none"/>
+<path d="M144 106q4 5 8 0" fill="none" stroke="#e99cae" stroke-width="2.5"/>
+<path d="M137 116q11 8 22 0" fill="none" stroke="#e2a9c1" stroke-width="2.2"/>
+</g>
+<g fill="#fff1b8"><path d="m224 91 5 10 11 1-8 7 2 11-10-6-9 6 2-11-9-7 11-1z"/><circle cx="73" cy="52" r="3.5"/><circle cx="204" cy="156" r="3"/></g>
 </svg>
 </div>
 <div class="scroll-note">SCROLL TO EXPLORE</div><div class="hero-photo-credit">晴朗日間日月潭全景｜照片來源：5C5G旅遊誌</div></section>
