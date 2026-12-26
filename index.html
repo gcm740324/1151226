@@ -264,6 +264,7 @@ function loadInitialWeather(){
    const lat=pos.coords.latitude,lon=pos.coords.longitude;
    let nearest=cities[0],nearestIndex=0,nearestDistance=Infinity;
    cities.forEach((city,i)=>{const d=(city[1]-lat)**2+(city[2]-lon)**2;if(d<nearestDistance){nearestDistance=d;nearestIndex=i}});
+   nearest=cities[nearestIndex];
    $("citySelect").value=String(nearestIndex);
    loadWeather("目前定位地點（鄰近"+nearest[0]+"）",lat,lon);
   },()=>loadWeather("臺中市",24.1477,120.6736),{enableHighAccuracy:false,timeout:8000,maximumAge:300000});
