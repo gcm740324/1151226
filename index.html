@@ -14,8 +14,8 @@ body{margin:0;color:var(--ink);background:#fffdf9;font-family:"標楷體","DFKai
 body *{font-family:inherit}
 a{color:inherit}
 .hero{position:relative;min-height:790px;min-height:92vh;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:130px 24px 105px;text-align:center;color:#fff;background:#17233e}
-.hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 48%;filter:brightness(1.12) saturate(1.08)}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,20,42,.62),rgba(13,25,49,.30) 50%,rgba(9,20,42,.58)),linear-gradient(0deg,rgba(9,20,42,.56),rgba(9,20,42,.12) 65%)}
+.hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 48%;filter:brightness(1.18) saturate(1.12) contrast(1.04)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,20,42,.43),rgba(13,25,49,.18) 50%,rgba(9,20,42,.40)),linear-gradient(0deg,rgba(9,20,42,.42),rgba(9,20,42,.06) 65%)}
 .hero-inner{position:relative;z-index:2;width:min(900px,100%);text-shadow:0 2px 14px rgba(0,0,0,.35)}
 .version{position:absolute;z-index:3;right:22px;top:18px;padding:8px 14px;border:1px solid rgba(255,255,255,.65);border-radius:12px;background:rgba(14,24,48,.52);backdrop-filter:blur(8px);font-size:14px;line-height:1.6;letter-spacing:.04em;text-align:right}
 .eyebrow{color:#ffebc2;letter-spacing:.18em;font-size:clamp(15px,2vw,19px)}
@@ -99,8 +99,8 @@ footer{text-align:center;padding:18px;background:#171d36;color:#d5d5e7;font-size
 </head>
 <body>
 <header class="hero" id="top">
-  <img class="hero-photo" src="https://www.sunmoonlake.gov.tw/fapi/Image?h=0&id=233&l=2&refid=54&type=Attraction&w=0" alt="日月潭中央拉魯島與環形浮動平台，晴朗藍綠湖水及群山的空拍照片" fetchpriority="high">
-  <div class="version">版本 v2.1<br>更新時間：2026-12-26 16:31（台灣時間）</div>
+  <img class="hero-photo" src="https://www.sunmoonlake.gov.tw/fapi/Image?h=640&id=3310&l=1&refId=2&type=Tour&w=960" alt="晴朗藍天下的日月潭文武廟，橘紅色廟宇屋頂與紅柱前景，遠方清楚可見湖面與青綠山巒" fetchpriority="high">
+  <div class="version">版本 v2.2<br>更新時間：2026-12-26（台灣時間）</div>
   <div class="hero-inner">
     <div class="eyebrow">SUN MOON LAKE · GRATITUDE · NEW BEGINNING</div>
     <h1>感恩每一段時光<span>期待每一個明天</span></h1>
@@ -118,11 +118,9 @@ footer{text-align:center;padding:18px;background:#171d36;color:#d5d5e7;font-size
     </div>
   </div>
 </header>
-
 <nav class="nav" aria-label="主要導覽">
   <a href="#gratitude">年末感恩</a><a href="#hope">新年希望</a><a href="#astrology">十二星座</a><a href="#matching">星座生肖配對</a><a href="#taisui">羊年犯太歲</a>
 </nav>
-
 <main>
 <section class="section" id="gratitude">
  <div class="container">
@@ -135,7 +133,6 @@ footer{text-align:center;padding:18px;background:#171d36;color:#d5d5e7;font-size
   </div>
  </div>
 </section>
-
 <section class="section purple-section">
  <div class="container">
   <div class="heading"><div class="kicker">LOOK BACK WITH LOVE</div><h2>回顧，是為了更好地出發</h2><p>不必每一步都完美，只要每一步都真實。</p></div>
@@ -143,7 +140,6 @@ footer{text-align:center;padding:18px;background:#171d36;color:#d5d5e7;font-size
   <p class="intro">2026 的故事即將寫下句點，但所有經歷都不會白費。願我們記得曾經獲得的善意，也記得自己擁有重新開始的勇氣。</p>
  </div>
 </section>
-
 <section class="section hope" id="hope">
  <div class="container">
   <div class="heading"><div class="kicker">WELCOME, 2027</div><h2>把希望，寫進新的一年</h2><p>心中有方向，日子就有值得期待的風景。</p></div>
@@ -155,133 +151,63 @@ footer{text-align:center;padding:18px;background:#171d36;color:#d5d5e7;font-size
   </div>
  </div>
 </section>
-
 <section class="section zodiac-section" id="astrology">
  <div class="container">
   <div class="heading"><div class="kicker">WESTERN ASTROLOGY</div><h2>十二星座與出生日期</h2><p>請依照國曆生日對照星座期間。</p></div>
   <div class="sign-grid" id="signGrid"></div>
  </div>
 </section>
-
 <section class="section purple-section" id="matching">
  <div class="container">
   <div class="heading"><div class="kicker">144 COMBINATIONS</div><h2>十二星座 × 十二生肖配對</h2><p>選擇星座與生肖，查看兩種性格特質的互補提示。</p></div>
   <div class="combo-wrap">
    <h3>探索你的星座生肖組合</h3>
    <p class="combo-help">十二星座與十二生肖共有 144 種組合，可由下方選單或配對表選取。</p>
-   <div class="combo-controls">
-    <select id="signSelect" aria-label="選擇星座"></select>
-    <select id="animalSelect" aria-label="選擇生肖"></select>
-   </div>
+   <div class="combo-controls"><select id="signSelect" aria-label="選擇星座"></select><select id="animalSelect" aria-label="選擇生肖"></select></div>
    <div class="combo-result" id="comboResult" aria-live="polite"></div>
    <div class="matrix-wrap"><table class="matrix" id="comboMatrix" aria-label="十二星座與十二生肖配對矩陣"></table></div>
   </div>
   <p class="note">星座與生肖性格內容屬民俗及娛樂性參考，不能用來判斷個人能力、感情或人生決策。</p>
  </div>
 </section>
-
 <section class="section tai-sui" id="taisui">
  <div class="container">
   <div class="heading"><div class="kicker">2027 · 丁未羊年</div><h2>2027 羊年犯太歲生肖</h2><p>出生年次、民國年次與虛歲對照</p></div>
   <p class="tai-intro">2027 年為丁未羊年。民俗上常見的犯太歲生肖包括羊、牛、狗、鼠，依地支關係分別為值太歲、沖太歲、刑太歲、破太歲或害太歲。</p>
   <div class="tai-grid" id="taiGrid"></div>
-  <div class="caution">
-   <h3>2027 年生活提醒</h3>
-   <ul>
+  <div class="caution"><h3>2027 年生活提醒</h3><ul>
     <li><b>健康與安全：</b>維持規律作息，留意交通、運動及旅遊安全，身體不適應尋求專業醫療協助。</li>
     <li><b>工作與變動：</b>面對轉職、搬遷或重大計畫，先蒐集資訊、評估風險，不宜因一時情緒倉促決定。</li>
     <li><b>金錢與合約：</b>控制衝動消費，借貸、投資、合約及重要文件務必看清楚並保留紀錄。</li>
     <li><b>人際與溝通：</b>重要約定盡量留下文字紀錄，遇到誤會先確認再回應，避免口舌爭執。</li>
     <li><b>安太歲習俗：</b>若有信仰需求，可依個人意願向熟悉的廟宇詢問，不必因生肖而過度擔憂或花費。</li>
-   </ul>
-  </div>
-  <p class="note">年齡採 2027 年虛歲（出生即一歲、每逢農曆新年加一歲）。生肖通常以農曆新年為界；部分命理流派以立春為界，若出生於 1 月至 2 月上旬，請依完整生日確認生肖。犯太歲屬民俗信仰，並無科學證據，不代表一定會有不順，也不應取代理性判斷。</p>
+   </ul></div>
+  <p class="note">年齡採 2027 年虛歲（出生即一歲、每逢農曆新年加一歲）。生肖通常以農曆新年為界；部分命理流派以立春為界，若出生於 1 月至 2 月上旬，請依完整生日確認。犯太歲屬民俗信仰，並無科學證據，不代表一定會有不順，也不應取代理性判斷。</p>
  </div>
 </section>
-
-<section class="closing">
- <div class="small">A BRAND NEW CHAPTER</div>
- <h2>願 2027，平安喜樂・心想事成</h2>
- <p>願新的一年，日常有溫暖，努力有收穫，心中有盼望。願我們帶著感恩繼續前行，也有勇氣迎接每一個嶄新的可能。</p>
-</section>
+<section class="closing"><div class="small">A BRAND NEW CHAPTER</div><h2>願 2027，平安喜樂・心想事成</h2><p>願新的一年，日常有溫暖，努力有收穫，心中有盼望。願我們帶著感恩繼續前行，也有勇氣迎接每一個嶄新的可能。</p></section>
 </main>
 <footer>感恩 2026 的每一份美好　｜　祝福 2027 的每一個開始</footer>
-
 <script>
 (function(){
- const timeEl=document.getElementById('liveTime');
- const countdownEl=document.getElementById('countdown');
+ const timeEl=document.getElementById('liveTime'),countdownEl=document.getElementById('countdown');
  const target=new Date('2027-01-01T00:00:00+08:00').getTime();
  const formatter=new Intl.DateTimeFormat('zh-TW',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit',weekday:'long',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
- function tick(){
-  const now=Date.now();
-  timeEl.textContent=formatter.format(new Date(now));
-  let left=Math.max(0,target-now);
-  const days=Math.floor(left/86400000);left%=86400000;
-  const hours=Math.floor(left/3600000);left%=3600000;
-  const mins=Math.floor(left/60000);const secs=Math.floor((left%60000)/1000);
-  if(target-now<=0){countdownEl.innerHTML='<div class="time-unit" style="min-width:260px"><strong>2027</strong><span>新年快樂！</span></div>';return;}
-  countdownEl.innerHTML=[[days,'天'],[hours,'時'],[mins,'分'],[secs,'秒']].map(x=>'<div class="time-unit"><strong>'+String(x[0]).padStart(2,'0')+'</strong><span>'+x[1]+'</span></div>').join('');
- }
+ function tick(){const now=Date.now();timeEl.textContent=formatter.format(new Date(now));let left=Math.max(0,target-now);const days=Math.floor(left/86400000);left%=86400000;const hours=Math.floor(left/3600000);left%=3600000;const mins=Math.floor(left/60000);const secs=Math.floor((left%60000)/1000);if(target-now<=0){countdownEl.innerHTML='<div class="time-unit" style="min-width:260px"><strong>2027</strong><span>新年快樂！</span></div>';return;}countdownEl.innerHTML=[[days,'天'],[hours,'時'],[mins,'分'],[secs,'秒']].map(x=>'<div class="time-unit"><strong>'+String(x[0]).padStart(2,'0')+'</strong><span>'+x[1]+'</span></div>').join('');}
  tick();setInterval(tick,1000);
-
- const signs=[
-  ['牡羊座','3月21日－4月19日','熱情、直接、勇於行動'],
-  ['金牛座','4月20日－5月20日','穩定、務實、重視安全感'],
-  ['雙子座','5月21日－6月21日','靈活、好奇、擅長溝通'],
-  ['巨蟹座','6月22日－7月22日','細膩、重感情、重視家庭'],
-  ['獅子座','7月23日－8月22日','自信、慷慨、富有創造力'],
-  ['處女座','8月23日－9月22日','細心、理性、重視細節'],
-  ['天秤座','9月23日－10月23日','公平、和諧、擅長協調'],
-  ['天蠍座','10月24日－11月22日','專注、敏銳、情感深刻'],
-  ['射手座','11月23日－12月21日','樂觀、自由、喜歡探索'],
-  ['摩羯座','12月22日－1月19日','自律、踏實、目標明確'],
-  ['水瓶座','1月20日－2月18日','獨立、創新、重視理念'],
-  ['雙魚座','2月19日－3月20日','溫柔、想像力豐富、富同理心']
- ];
- const animals=[
-  ['鼠','機敏靈活，善於觀察與掌握機會'],
-  ['牛','踏實可靠，重視承諾與長期累積'],
-  ['虎','勇敢果斷，具有行動力與領導感'],
-  ['兔','溫和細膩，重視關係與生活品質'],
-  ['龍','積極有抱負，喜歡挑戰與突破'],
-  ['蛇','沉著敏銳，擅長思考與規劃'],
-  ['馬','熱情獨立，喜歡自由與新體驗'],
-  ['羊','溫暖體貼，重視和諧與美感'],
-  ['猴','聰明靈活，反應快且富創意'],
-  ['雞','重視效率，做事認真且有原則'],
-  ['狗','忠誠正直，重視公平與責任'],
-  ['豬','樂觀真誠，待人親切且重情義']
- ];
- const signGrid=document.getElementById('signGrid');
- signGrid.innerHTML=signs.map((s,i)=>'<article class="sign-card"><h3>'+String(i+1).padStart(2,'0')+'　'+s[0]+'</h3><div class="period">'+s[1]+'</div><p>'+s[2]+'</p></article>').join('');
+ const signs=[['牡羊座','3月21日－4月19日','熱情、直接、勇於行動'],['金牛座','4月20日－5月20日','穩定、務實、重視安全感'],['雙子座','5月21日－6月21日','靈活、好奇、擅長溝通'],['巨蟹座','6月22日－7月22日','細膩、重感情、重視家庭'],['獅子座','7月23日－8月22日','自信、慷慨、富有創造力'],['處女座','8月23日－9月22日','細心、理性、重視細節'],['天秤座','9月23日－10月23日','公平、和諧、擅長協調'],['天蠍座','10月24日－11月22日','專注、敏銳、情感深刻'],['射手座','11月23日－12月21日','樂觀、自由、喜歡探索'],['摩羯座','12月22日－1月19日','自律、踏實、目標明確'],['水瓶座','1月20日－2月18日','獨立、創新、重視理念'],['雙魚座','2月19日－3月20日','溫柔、想像力豐富、富同理心']];
+ const animals=[['鼠','機敏靈活，善於觀察與掌握機會'],['牛','踏實可靠，重視承諾與長期累積'],['虎','勇敢果斷，具有行動力與領導感'],['兔','溫和細膩，重視關係與生活品質'],['龍','積極有抱負，喜歡挑戰與突破'],['蛇','沉著敏銳，擅長思考與規劃'],['馬','熱情獨立，喜歡自由與新體驗'],['羊','溫暖體貼，重視和諧與美感'],['猴','聰明靈活，反應快且富創意'],['雞','重視效率，做事認真且有原則'],['狗','忠誠正直，重視公平與責任'],['豬','樂觀真誠，待人親切且重情義']];
+ document.getElementById('signGrid').innerHTML=signs.map((s,i)=>'<article class="sign-card"><h3>'+String(i+1).padStart(2,'0')+'　'+s[0]+'</h3><div class="period">'+s[1]+'</div><p>'+s[2]+'</p></article>').join('');
  const signSelect=document.getElementById('signSelect'),animalSelect=document.getElementById('animalSelect');
- signSelect.innerHTML=signs.map((s,i)=>'<option value="'+i+'">'+s[0]+'</option>').join('');
- animalSelect.innerHTML=animals.map((a,i)=>'<option value="'+i+'">生肖'+a[0]+'</option>').join('');
+ signSelect.innerHTML=signs.map((s,i)=>'<option value="'+i+'">'+s[0]+'</option>').join('');animalSelect.innerHTML=animals.map((a,i)=>'<option value="'+i+'">生肖'+a[0]+'</option>').join('');
  const result=document.getElementById('comboResult'),matrix=document.getElementById('comboMatrix');
- function renderCombo(){
-  const si=Number(signSelect.value),ai=Number(animalSelect.value),s=signs[si],a=animals[ai];
-  result.innerHTML='<h4>'+s[0]+' × 生肖'+a[0]+'</h4><p><b>'+s[2]+'</b>；'+a[1]+'。<br>這組搭配可發揮「想法與行動互相補位」的優勢：保留星座帶來的個人節奏，也運用生肖特質調整溝通與合作方式。遇到意見不同時，先說明期待、再確認分工，通常更容易找到平衡。</p>';
-  matrix.querySelectorAll('td').forEach(td=>td.classList.toggle('active',Number(td.dataset.s)===si&&Number(td.dataset.a)===ai));
- }
+ function renderCombo(){const si=Number(signSelect.value),ai=Number(animalSelect.value),s=signs[si],a=animals[ai];result.innerHTML='<h4>'+s[0]+' × 生肖'+a[0]+'</h4><p><b>'+s[2]+'</b>；'+a[1]+'。<br>這組搭配可發揮「想法與行動互相補位」的優勢：保留星座帶來的個人節奏，也運用生肖特質調整溝通與合作方式。遇到意見不同時，先說明期待、再確認分工，通常更容易找到平衡。</p>';matrix.querySelectorAll('td').forEach(td=>td.classList.toggle('active',Number(td.dataset.s)===si&&Number(td.dataset.a)===ai));}
  signSelect.addEventListener('change',renderCombo);animalSelect.addEventListener('change',renderCombo);
  let table='<thead><tr><th>星座／生肖</th>'+animals.map(a=>'<th>'+a[0]+'</th>').join('')+'</tr></thead><tbody>';
- signs.forEach((s,si)=>{table+='<tr><th>'+s[0]+'</th>';animals.forEach((a,ai)=>{table+='<td data-s="'+si+'" data-a="'+ai+'" title="'+s[0]+' × '+a[0]+'">'+s[0].slice(0,2)+'·'+a[0]+'</td>';});table+='</tr>';});
- table+='</tbody>';matrix.innerHTML=table;
- matrix.querySelectorAll('td').forEach(td=>td.addEventListener('click',()=>{signSelect.value=td.dataset.s;animalSelect.value=td.dataset.a;renderCombo();}));
- renderCombo();
-
- const taiData=[
-  {animal:'羊',type:'值太歲（本命年）',years:[2027,2015,2003,1991,1979,1967,1955,1943],advice:'本命年宜穩定步調，重大計畫先做好準備，照顧身心與生活節奏。'},
-  {animal:'牛',type:'沖太歲、刑太歲',years:[2021,2009,1997,1985,1973,1961,1949,1937],advice:'面對變動宜多做備案，留意交通安全、財務安排與合約細節。'},
-  {animal:'狗',type:'刑太歲、破太歲',years:[2018,2006,1994,1982,1970,1958,1946,1934],advice:'計畫與合作保留彈性，溝通說明清楚，避免因急躁造成誤會。'},
-  {animal:'鼠',type:'害太歲',years:[2020,2008,1996,1984,1972,1960,1948,1936],advice:'重要約定宜再次確認，重視資訊透明與人際界線，避免誤解。'}
- ];
- const taiGrid=document.getElementById('taiGrid');
- taiGrid.innerHTML=taiData.map(item=>{
-  const badges=item.years.map(y=>{const roc=y-1911,age=2027-y+1;return '<span>'+y+'年（民國'+roc+'年／虛歲'+age+'）</span>';}).join('');
-  return '<article class="tai-card"><h3>生肖'+item.animal+'｜'+item.type+'</h3><p>'+item.advice+'</p><div class="year-list"><b>出生年次與 2027 虛歲</b><br>'+badges+'</div></article>';
- }).join('');
+ signs.forEach((s,si)=>{table+='<tr><th>'+s[0]+'</th>';animals.forEach((a,ai)=>{table+='<td data-s="'+si+'" data-a="'+ai+'" title="'+s[0]+' × '+a[0]+'">'+s[0].slice(0,2)+'·'+a[0]+'</td>';});table+='</tr>';});table+='</tbody>';matrix.innerHTML=table;
+ matrix.querySelectorAll('td').forEach(td=>td.addEventListener('click',()=>{signSelect.value=td.dataset.s;animalSelect.value=td.dataset.a;renderCombo();}));renderCombo();
+ const taiData=[{animal:'羊',type:'值太歲（本命年）',years:[2027,2015,2003,1991,1979,1967,1955,1943],advice:'本命年宜穩定步調，重大計畫先做好準備，照顧身心與生活節奏。'},{animal:'牛',type:'沖太歲、刑太歲',years:[2021,2009,1997,1985,1973,1961,1949,1937],advice:'面對變動宜多做備案，留意交通安全、財務安排與合約細節。'},{animal:'狗',type:'刑太歲、破太歲',years:[2018,2006,1994,1982,1970,1958,1946,1934],advice:'計畫與合作保留彈性，溝通說明清楚，避免因急躁造成誤會。'},{animal:'鼠',type:'害太歲',years:[2020,2008,1996,1984,1972,1960,1948,1936],advice:'重要約定宜再次確認，重視資訊透明與人際界線，避免誤解。'}];
+ document.getElementById('taiGrid').innerHTML=taiData.map(item=>{const badges=item.years.map(y=>'<span>'+y+'年（民國'+(y-1911)+'年／虛歲'+(2027-y+1)+'）</span>').join('');return '<article class="tai-card"><h3>生肖'+item.animal+'｜'+item.type+'</h3><p>'+item.advice+'</p><div class="year-list"><b>出生年次與 2027 虛歲</b><br>'+badges+'</div></article>';}).join('');
 })();
 </script>
 </body>
