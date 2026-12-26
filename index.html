@@ -1,361 +1,288 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#101b2d">
-  <meta name="description" content="感謝2026年的每一份相遇與努力，帶著希望迎接嶄新的2027。">
-  <title>感恩 2026・希望 2027</title>
-  <style>
-    :root {
-      --navy: #101b2d;
-      --navy-soft: #1b2b43;
-      --gold: #e6c78a;
-      --gold-light: #f6e8c8;
-      --cream: #fbf8f1;
-      --ink: #273246;
-      --muted: #697386;
-      --white: #fff;
-      --serif: Georgia, "Noto Serif TC", "Songti TC", serif;
-      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      color: var(--ink);
-      background: var(--cream);
-      font-family: var(--sans);
-      line-height: 1.8;
-    }
-    a { color: inherit; }
-    .hero {
-      min-height: 92vh;
-      display: grid;
-      place-items: center;
-      position: relative;
-      overflow: hidden;
-      padding: 84px 24px 100px;
-      color: var(--white);
-      text-align: center;
-      background:
-        radial-gradient(ellipse at 50% 12%, rgba(230,199,138,.18), transparent 38%),
-        radial-gradient(ellipse at 12% 85%, rgba(84,122,153,.18), transparent 35%),
-        linear-gradient(145deg, #0b1422, var(--navy) 55%, #1c3048);
-    }
-    .hero::before, .hero::after {
-      content: "";
-      position: absolute;
-      width: 420px;
-      height: 420px;
-      border: 1px solid rgba(230,199,138,.2);
-      border-radius: 50%;
-      pointer-events: none;
-    }
-    .hero::before { top: -250px; right: -120px; }
-    .hero::after { bottom: -300px; left: -100px; width: 520px; height: 520px; }
-    .hero-inner { position: relative; z-index: 1; max-width: 850px; }
-    .eyebrow {
-      color: var(--gold);
-      letter-spacing: .32em;
-      font-size: .78rem;
-      font-weight: 600;
-    }
-    .hero h1 {
-      margin: 25px 0 14px;
-      font-family: var(--serif);
-      font-weight: 400;
-      letter-spacing: .06em;
-      line-height: 1.25;
-      font-size: clamp(2.5rem, 7vw, 5.4rem);
-    }
-    .hero h1 span { display: block; color: var(--gold-light); }
-    .hero p {
-      max-width: 620px;
-      margin: 24px auto 34px;
-      color: #d7deea;
-      font-size: clamp(1rem, 2vw, 1.18rem);
-      letter-spacing: .08em;
-    }
-    .year-line {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 18px;
-      margin: 36px auto 0;
-      color: var(--gold);
-      font-family: var(--serif);
-      letter-spacing: .12em;
-      font-size: 1.05rem;
-    }
-    .year-line::before, .year-line::after {
-      content: "";
-      width: 54px;
-      height: 1px;
-      background: rgba(230,199,138,.65);
-    }
-    .scroll-cue {
-      position: absolute;
-      bottom: 25px;
-      left: 50%;
-      transform: translateX(-50%);
-      color: #b8c2d0;
-      font-size: .72rem;
-      letter-spacing: .2em;
-    }
-    .scroll-cue::after {
-      content: "";
-      display: block;
-      width: 1px;
-      height: 28px;
-      margin: 8px auto 0;
-      background: var(--gold);
-    }
-    .section { padding: 88px 22px; }
-    .container { width: min(1080px, 100%); margin: 0 auto; }
-    .section-heading { text-align: center; margin-bottom: 46px; }
-    .section-heading .kicker {
-      color: #a27d43;
-      font-size: .76rem;
-      font-weight: 700;
-      letter-spacing: .24em;
-    }
-    .section-heading h2 {
-      margin: 8px 0 10px;
-      color: var(--navy);
-      font-family: var(--serif);
-      font-weight: 500;
-      font-size: clamp(2rem, 4vw, 3rem);
-      letter-spacing: .08em;
-    }
-    .section-heading p { margin: 0; color: var(--muted); }
-    .gratitude { background: var(--cream); }
-    .gratitude-intro {
-      max-width: 760px;
-      margin: 0 auto 42px;
-      text-align: center;
-      color: #4e596b;
-      font-size: 1.08rem;
-    }
-    .gratitude-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-    }
-    .gratitude-card {
-      min-height: 205px;
-      padding: 28px 25px;
-      background: rgba(255,255,255,.8);
-      border: 1px solid #eee5d5;
-      border-radius: 16px;
-      box-shadow: 0 12px 35px rgba(32,43,60,.045);
-    }
-    .gratitude-card .symbol {
-      color: #b28b50;
-      font-family: var(--serif);
-      font-size: 1.8rem;
-    }
-    .gratitude-card h3 { margin: 8px 0 7px; color: var(--navy); font-size: 1.08rem; }
-    .gratitude-card p { margin: 0; color: var(--muted); font-size: .94rem; }
-    .reflection {
-      color: #e9edf3;
-      background: linear-gradient(135deg, #17263b, #243c56);
-    }
-    .reflection .section-heading h2 { color: var(--white); }
-    .reflection .section-heading p { color: #c4cedb; }
-    .reflection .kicker { color: var(--gold); }
-    .reflection-quote {
-      max-width: 820px;
-      margin: 0 auto;
-      padding: 12px 26px;
-      border-left: 2px solid var(--gold);
-      color: #f3ead9;
-      font-family: var(--serif);
-      font-size: clamp(1.35rem, 3vw, 2rem);
-      line-height: 1.8;
-      text-align: center;
-    }
-    .reflection-note {
-      max-width: 690px;
-      margin: 25px auto 0;
-      color: #c5cfdb;
-      text-align: center;
-    }
-    .hope { background: #f3eee4; }
-    .hope-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
-    }
-    .hope-card {
-      padding: 27px 20px 30px;
-      text-align: center;
-      border-radius: 16px;
-      background: #fffdfa;
-      border: 1px solid #e9dfce;
-    }
-    .hope-card .number {
-      color: #b18b50;
-      font-family: var(--serif);
-      font-size: 2.2rem;
-      line-height: 1.2;
-    }
-    .hope-card h3 { margin: 13px 0 8px; color: var(--navy); }
-    .hope-card p { margin: 0; color: var(--muted); font-size: .92rem; }
-    .closing {
-      padding: 94px 22px 88px;
-      color: var(--white);
-      text-align: center;
-      background:
-        radial-gradient(ellipse at center top, rgba(230,199,138,.15), transparent 50%),
-        var(--navy);
-    }
-    .closing .small { color: var(--gold); letter-spacing: .3em; font-size: .76rem; }
-    .closing h2 {
-      margin: 15px 0;
-      color: var(--gold-light);
-      font-family: var(--serif);
-      font-weight: 400;
-      font-size: clamp(2.2rem, 5vw, 4rem);
-      letter-spacing: .08em;
-    }
-    .closing p { max-width: 650px; margin: 0 auto; color: #d0d8e3; }
-    .closing .wish {
-      margin-top: 28px;
-      color: var(--gold);
-      letter-spacing: .12em;
-      font-size: 1.05rem;
-    }
-    footer {
-      padding: 18px 20px;
-      color: #9ba8b9;
-      background: #0b1422;
-      text-align: center;
-      font-size: .78rem;
-      letter-spacing: .08em;
-    }
-    @media (max-width: 760px) {
-      .hero { min-height: 84vh; }
-      .section { padding: 68px 19px; }
-      .gratitude-grid { grid-template-columns: 1fr; }
-      .gratitude-card { min-height: auto; }
-      .hope-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media (max-width: 420px) {
-      .hope-grid { grid-template-columns: 1fr; }
-      .year-line { gap: 10px; font-size: .9rem; }
-      .year-line::before, .year-line::after { width: 28px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#18223f">
+<meta name="description" content="2026年末感恩、2027新年希望、即時倒數、星座生肖配對與羊年犯太歲資訊。">
+<title>感恩2026・迎向2027｜新年希望與生肖星座</title>
+<style>
+:root{--ink:#202844;--navy:#17213c;--purple:#34366e;--violet:#6556a8;--gold:#f1d9a5;--cream:#fffaf1;--muted:#667085;--line:#e9e3d8;--white:#fff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:82px}
+body{margin:0;color:var(--ink);background:#fffdf9;font-family:"標楷體","DFKai-SB","BiauKai",serif;font-size:18px;line-height:1.85}
+body *{font-family:inherit}
+a{color:inherit}
+.hero{position:relative;min-height:790px;min-height:92vh;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:130px 24px 105px;text-align:center;color:#fff;background:#17233e}
+.hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 48%;filter:brightness(1.12) saturate(1.08)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,20,42,.62),rgba(13,25,49,.30) 50%,rgba(9,20,42,.58)),linear-gradient(0deg,rgba(9,20,42,.56),rgba(9,20,42,.12) 65%)}
+.hero-inner{position:relative;z-index:2;width:min(900px,100%);text-shadow:0 2px 14px rgba(0,0,0,.35)}
+.version{position:absolute;z-index:3;right:22px;top:18px;padding:8px 14px;border:1px solid rgba(255,255,255,.65);border-radius:12px;background:rgba(14,24,48,.52);backdrop-filter:blur(8px);font-size:14px;line-height:1.6;letter-spacing:.04em;text-align:right}
+.eyebrow{color:#ffebc2;letter-spacing:.18em;font-size:clamp(15px,2vw,19px)}
+.hero h1{margin:18px 0;font-size:clamp(42px,7vw,78px);font-weight:400;line-height:1.3;letter-spacing:.06em}
+.hero h1 span{display:block;color:#ffe7b0}
+.hero-lead{font-size:clamp(19px,2.2vw,24px);margin:16px auto 24px;max-width:720px;color:#fff}
+.live-panel{max-width:690px;margin:34px auto 0;padding:20px 24px 22px;border:1px solid rgba(255,255,255,.55);border-radius:22px;background:rgba(13,25,48,.58);backdrop-filter:blur(10px);box-shadow:0 18px 55px rgba(0,0,0,.2)}
+.live-time{font-size:clamp(22px,3vw,30px);color:#fff5df;letter-spacing:.05em}
+.count-label{margin-top:10px;color:#f4dfb6;font-size:17px}
+.countdown{display:flex;justify-content:center;gap:12px;margin-top:8px;flex-wrap:wrap}
+.time-unit{min-width:86px;padding:8px 12px;border-radius:12px;background:rgba(255,255,255,.13)}
+.time-unit strong{display:block;font-size:clamp(28px,4vw,38px);line-height:1.2;color:#fff}
+.time-unit span{font-size:14px;color:#f3e8d3}
+.nav{position:sticky;top:0;z-index:10;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:11px 12px;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);box-shadow:0 5px 18px rgba(27,35,61,.06);backdrop-filter:blur(10px)}
+.nav a{text-decoration:none;padding:5px 13px;border-radius:20px;font-size:16px;color:#353b6b}
+.nav a:hover{background:#eeedfa}
+.section{padding:82px 22px}
+.container{width:min(1120px,100%);margin:0 auto}
+.heading{text-align:center;margin:0 auto 42px}
+.kicker{color:#8a6b39;font-size:16px;letter-spacing:.16em}
+.heading h2{margin:5px 0 8px;font-size:clamp(30px,4vw,44px);font-weight:400;color:#232c4d;line-height:1.35}
+.heading p{margin:0;color:var(--muted);font-size:19px}
+.intro{max-width:850px;margin:0 auto 38px;text-align:center;font-size:20px;color:#505a70}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{padding:25px 24px;border:1px solid #eee4d3;border-radius:18px;background:#fff;box-shadow:0 10px 28px rgba(33,42,65,.05)}
+.card .symbol{color:#a47d42;font-size:29px}
+.card h3{margin:4px 0 8px;font-size:23px;color:#293252}
+.card p{margin:0;font-size:19px;color:#596277}
+.purple-section{color:#f8f6ff;background:linear-gradient(135deg,#252d64 0%,#46418a 48%,#6654a5 100%)}
+.purple-section .heading h2{color:#fff}
+.purple-section .heading p,.purple-section .intro{color:#e2e2f6}
+.quote{max-width:850px;margin:0 auto;padding:18px 28px;border-left:3px solid #e9d49e;text-align:center;color:#fff3d6;font-size:clamp(24px,3vw,34px);line-height:1.8}
+.hope{background:#f6f2eb}
+.hope-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.hope-card{padding:24px 18px;text-align:center;background:#fff;border:1px solid #e9e1d5;border-radius:16px}
+.hope-card strong{font-size:36px;color:#7a68a9;font-weight:400}
+.hope-card h3{font-size:22px;margin:7px 0}
+.hope-card p{font-size:18px;color:#626b7d;margin:0}
+.zodiac-section{background:#fffdf9}
+.sign-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.sign-card{padding:18px 16px;border:1px solid #e8e3f0;border-radius:15px;background:#fbfaff}
+.sign-card h3{font-size:21px;margin:0 0 4px;color:#4d4385}
+.sign-card .period{font-size:17px;color:#8a6d42}
+.sign-card p{font-size:17px;color:#5c6475;margin:5px 0 0}
+.combo-wrap{margin-top:54px;padding:28px;border-radius:20px;background:#f4f2fb;border:1px solid #e5e0f1}
+.combo-wrap h3{text-align:center;font-size:28px;font-weight:400;margin:0 0 8px;color:#39376e}
+.combo-help{text-align:center;color:#62647d;margin:0 0 20px;font-size:17px}
+.combo-controls{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:18px 0}
+select{font-size:18px;padding:10px 14px;border:1px solid #cfc9df;border-radius:10px;background:#fff;color:#292e4a;min-width:180px}
+.combo-result{max-width:800px;margin:18px auto 0;padding:20px 22px;border-radius:15px;background:#fff;border:1px solid #e1dced;text-align:center}
+.combo-result h4{font-size:24px;color:#50458c;margin:0 0 7px}
+.combo-result p{font-size:19px;margin:0;color:#515b70}
+.matrix-wrap{overflow-x:auto;margin-top:25px}
+.matrix{border-collapse:separate;border-spacing:4px;width:100%;min-width:820px;text-align:center;font-size:14px}
+.matrix th{background:#ded9ef;color:#3c396e;padding:8px 5px;border-radius:7px;font-weight:400}
+.matrix td{padding:7px 3px;background:#fff;border:1px solid #e7e1f0;border-radius:7px;cursor:pointer;white-space:nowrap}
+.matrix td:hover,.matrix td.active{background:#6456a1;color:#fff}
+.tai-sui{background:linear-gradient(180deg,#f8f6ff,#f5f1fb)}
+.tai-sui .heading h2{color:#3e3675}
+.tai-intro{max-width:900px;margin:0 auto 30px;text-align:center;font-size:19px;color:#535d75}
+.tai-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:17px}
+.tai-card{background:#fff;border:1px solid #e2dced;border-radius:16px;padding:22px}
+.tai-card h3{margin:0 0 6px;color:#4d4385;font-size:24px}
+.tai-card p{margin:5px 0;color:#566078;font-size:18px}
+.year-list{padding-top:10px;border-top:1px solid #eee9f5;margin-top:12px}
+.year-list span{display:inline-block;margin:4px 5px 4px 0;padding:5px 9px;background:#f0edf8;border-radius:8px;color:#45416f;font-size:16px}
+.caution{margin-top:24px;padding:22px 25px;border-radius:15px;background:#fff;border-left:4px solid #9b86c5}
+.caution h3{margin:0 0 8px;color:#514487;font-size:23px}
+.caution ul{margin:0;padding-left:24px}
+.caution li{font-size:18px;margin:5px 0}
+.note{margin:20px auto 0;max-width:940px;font-size:16px;color:#6c7183;text-align:center}
+.closing{padding:80px 22px;text-align:center;color:#fff;background:linear-gradient(135deg,#1b2342,#37356d 60%,#51468c)}
+.closing .small{color:#f1d9a5;letter-spacing:.18em}
+.closing h2{font-size:clamp(32px,5vw,52px);font-weight:400;color:#fff0ca;margin:10px 0}
+.closing p{max-width:760px;margin:0 auto;color:#eceafa;font-size:20px}
+footer{text-align:center;padding:18px;background:#171d36;color:#d5d5e7;font-size:15px}
+@media(max-width:800px){.cards{grid-template-columns:1fr}.hope-grid{grid-template-columns:repeat(2,1fr)}.sign-grid{grid-template-columns:repeat(2,1fr)}.tai-grid{grid-template-columns:1fr}.section{padding:65px 17px}.hero{min-height:850px}.version{right:10px;top:10px;font-size:12px}}
+@media(max-width:480px){.hero{padding:120px 16px 85px;min-height:800px}.live-panel{padding:17px 12px}.time-unit{min-width:68px;padding:7px}.time-unit strong{font-size:27px}.nav{gap:2px}.nav a{font-size:14px;padding:5px 8px}.sign-grid,.hope-grid{grid-template-columns:1fr 1fr}.combo-wrap{padding:18px 12px}.tai-card{padding:18px 15px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
-  <header class="hero">
-    <div class="hero-inner">
-      <div class="eyebrow">A MOMENT OF GRATITUDE · A NEW BEGINNING</div>
-      <h1>感恩每一段時光<span>期待每一個明天</span></h1>
-      <p>謝謝 2026 年的相遇、陪伴與成長。<br>讓我們帶著感恩的心，迎向充滿可能的 2027。</p>
-      <div class="year-line">GOODBYE 2026 <span>✦</span> HELLO 2027</div>
+<header class="hero" id="top">
+  <img class="hero-photo" src="https://www.sunmoonlake.gov.tw/en/content/images/static/discovery/discovery-2-2-03.jpg" alt="台灣南投日月潭明亮湖景、群山與慈恩塔" fetchpriority="high">
+  <div class="version">版本 v2.0<br>更新時間：2026-12-26 16:22（台灣時間）</div>
+  <div class="hero-inner">
+    <div class="eyebrow">SUN MOON LAKE · GRATITUDE · NEW BEGINNING</div>
+    <h1>感恩每一段時光<span>期待每一個明天</span></h1>
+    <p class="hero-lead">謝謝 2026 年的相遇、陪伴與成長<br>帶著感恩的心，迎向充滿希望的 2027</p>
+    <div class="live-panel">
+      <div class="count-label">台灣現在時間</div>
+      <div class="live-time" id="liveTime">時間載入中…</div>
+      <div class="count-label">距離 2027 年 1 月 1 日 00:00 還有</div>
+      <div class="countdown" id="countdown">
+        <div class="time-unit"><strong>--</strong><span>天</span></div>
+        <div class="time-unit"><strong>--</strong><span>時</span></div>
+        <div class="time-unit"><strong>--</strong><span>分</span></div>
+        <div class="time-unit"><strong>--</strong><span>秒</span></div>
+      </div>
     </div>
-    <div class="scroll-cue">SCROLL TO EXPLORE</div>
-  </header>
+  </div>
+</header>
 
-  <main>
-    <section class="section gratitude" id="gratitude">
-      <div class="container">
-        <div class="section-heading">
-          <div class="kicker">THANK YOU, 2026</div>
-          <h2>把感謝，留給這一年</h2>
-          <p>每一份平凡，都值得被好好珍藏。</p>
-        </div>
-        <p class="gratitude-intro">
-          回望 2026，也許有忙碌、有挑戰，也有意想不到的驚喜。
-          謝謝一路上伸出援手的人，謝謝始終努力的自己，
-          更謝謝那些讓生活變得溫柔而有力量的點滴。
-        </p>
-        <div class="gratitude-grid">
-          <article class="gratitude-card">
-            <div class="symbol">01</div>
-            <h3>感謝每一次相遇</h3>
-            <p>因為有家人、朋友與夥伴的陪伴，平凡日子也有了值得記住的光。</p>
-          </article>
-          <article class="gratitude-card">
-            <div class="symbol">02</div>
-            <h3>感謝每一次成長</h3>
-            <p>順利時學會珍惜，困難時學會堅強。走過的路，都成為前進的力量。</p>
-          </article>
-          <article class="gratitude-card">
-            <div class="symbol">03</div>
-            <h3>感謝沒有放棄的自己</h3>
-            <p>即使步伐不快，也一直努力向前。每一份堅持，都值得給自己一個掌聲。</p>
-          </article>
-        </div>
-      </div>
-    </section>
+<nav class="nav" aria-label="主要導覽">
+  <a href="#gratitude">年末感恩</a><a href="#hope">新年希望</a><a href="#astrology">十二星座</a><a href="#matching">星座生肖配對</a><a href="#taisui">羊年犯太歲</a>
+</nav>
 
-    <section class="section reflection">
-      <div class="container">
-        <div class="section-heading">
-          <div class="kicker">LOOK BACK WITH LOVE</div>
-          <h2>回顧，是為了更好地出發</h2>
-          <p>不必每一步都完美，只要每一步都真實。</p>
-        </div>
-        <div class="reflection-quote">
-          「把遺憾化為學習，把感動收藏心底，<br>
-          把曾經的努力，變成明天的底氣。」
-        </div>
-        <p class="reflection-note">
-          2026 的故事即將寫下句點，但所有經歷都不會白費。
-          願我們記得曾經獲得的善意，也記得自己擁有重新開始的勇氣。
-        </p>
-      </div>
-    </section>
+<main>
+<section class="section" id="gratitude">
+ <div class="container">
+  <div class="heading"><div class="kicker">THANK YOU, 2026</div><h2>把感謝，留給這一年</h2><p>每一份平凡，都值得被好好珍藏。</p></div>
+  <p class="intro">回望 2026，也許有忙碌、有挑戰，也有意想不到的驚喜。謝謝一路上伸出援手的人，謝謝始終努力的自己，更謝謝那些讓生活變得溫柔而有力量的點滴。</p>
+  <div class="cards">
+   <article class="card"><div class="symbol">01</div><h3>感謝每一次相遇</h3><p>因為有家人、朋友與夥伴的陪伴，平凡日子也有了值得記住的光。</p></article>
+   <article class="card"><div class="symbol">02</div><h3>感謝每一次成長</h3><p>順利時學會珍惜，困難時學會堅強。走過的路，都成為前進的力量。</p></article>
+   <article class="card"><div class="symbol">03</div><h3>感謝沒有放棄的自己</h3><p>即使步伐不快，也一直努力向前。每一份堅持，都值得給自己一個掌聲。</p></article>
+  </div>
+ </div>
+</section>
 
-    <section class="section hope" id="hope">
-      <div class="container">
-        <div class="section-heading">
-          <div class="kicker">WELCOME, 2027</div>
-          <h2>把希望，寫進新的一年</h2>
-          <p>心中有方向，日子就有值得期待的風景。</p>
-        </div>
-        <div class="hope-grid">
-          <article class="hope-card">
-            <div class="number">01</div>
-            <h3>健康平安</h3>
-            <p>照顧好身體與心情，讓健康成為所有夢想的起點。</p>
-          </article>
-          <article class="hope-card">
-            <div class="number">02</div>
-            <h3>家庭幸福</h3>
-            <p>珍惜相聚的時光，讓關心與陪伴成為生活的日常。</p>
-          </article>
-          <article class="hope-card">
-            <div class="number">03</div>
-            <h3>工作順心</h3>
-            <p>持續學習、勇敢嘗試，在每一次挑戰中累積成就。</p>
-          </article>
-          <article class="hope-card">
-            <div class="number">04</div>
-            <h3>夢想前進</h3>
-            <p>為喜歡的事保留熱情，一步一步，走向想去的地方。</p>
-          </article>
-        </div>
-      </div>
-    </section>
+<section class="section purple-section">
+ <div class="container">
+  <div class="heading"><div class="kicker">LOOK BACK WITH LOVE</div><h2>回顧，是為了更好地出發</h2><p>不必每一步都完美，只要每一步都真實。</p></div>
+  <div class="quote">「把遺憾化為學習，把感動收藏心底，<br>把曾經的努力，變成明天的底氣。」</div>
+  <p class="intro">2026 的故事即將寫下句點，但所有經歷都不會白費。願我們記得曾經獲得的善意，也記得自己擁有重新開始的勇氣。</p>
+ </div>
+</section>
 
-    <section class="closing">
-      <div class="small">A BRAND NEW CHAPTER</div>
-      <h2>願 2027，平安喜樂・心想事成</h2>
-      <p>
-        願新的一年，日常有溫暖，努力有收穫，心中有盼望。
-        願我們帶著感恩繼續前行，也有勇氣迎接每一個嶄新的可能。
-      </p>
-      <div class="wish">新年快樂 · HAPPY NEW YEAR 2027</div>
-    </section>
-  </main>
+<section class="section hope" id="hope">
+ <div class="container">
+  <div class="heading"><div class="kicker">WELCOME, 2027</div><h2>把希望，寫進新的一年</h2><p>心中有方向，日子就有值得期待的風景。</p></div>
+  <div class="hope-grid">
+   <article class="hope-card"><strong>01</strong><h3>健康平安</h3><p>照顧好身體與心情，讓健康成為所有夢想的起點。</p></article>
+   <article class="hope-card"><strong>02</strong><h3>家庭幸福</h3><p>珍惜相聚的時光，讓關心與陪伴成為生活的日常。</p></article>
+   <article class="hope-card"><strong>03</strong><h3>工作順心</h3><p>持續學習、勇敢嘗試，在每一次挑戰中累積成就。</p></article>
+   <article class="hope-card"><strong>04</strong><h3>夢想前進</h3><p>為喜歡的事保留熱情，一步一步，走向想去的地方。</p></article>
+  </div>
+ </div>
+</section>
 
-  <footer>感恩 2026 的每一份美好　｜　祝福 2027 的每一個開始</footer>
+<section class="section zodiac-section" id="astrology">
+ <div class="container">
+  <div class="heading"><div class="kicker">WESTERN ASTROLOGY</div><h2>十二星座與出生日期</h2><p>請依照國曆生日對照星座期間。</p></div>
+  <div class="sign-grid" id="signGrid"></div>
+ </div>
+</section>
+
+<section class="section purple-section" id="matching">
+ <div class="container">
+  <div class="heading"><div class="kicker">144 COMBINATIONS</div><h2>十二星座 × 十二生肖配對</h2><p>選擇星座與生肖，查看兩種性格特質的互補提示。</p></div>
+  <div class="combo-wrap">
+   <h3>探索你的星座生肖組合</h3>
+   <p class="combo-help">十二星座與十二生肖共有 144 種組合，可由下方選單或配對表選取。</p>
+   <div class="combo-controls">
+    <select id="signSelect" aria-label="選擇星座"></select>
+    <select id="animalSelect" aria-label="選擇生肖"></select>
+   </div>
+   <div class="combo-result" id="comboResult" aria-live="polite"></div>
+   <div class="matrix-wrap"><table class="matrix" id="comboMatrix" aria-label="十二星座與十二生肖配對矩陣"></table></div>
+  </div>
+  <p class="note">星座與生肖性格內容屬民俗及娛樂性參考，不能用來判斷個人能力、感情或人生決策。</p>
+ </div>
+</section>
+
+<section class="section tai-sui" id="taisui">
+ <div class="container">
+  <div class="heading"><div class="kicker">2027 · 丁未羊年</div><h2>2027 羊年犯太歲生肖</h2><p>出生年次、民國年次與虛歲對照</p></div>
+  <p class="tai-intro">2027 年為丁未羊年。民俗上常見的犯太歲生肖包括羊、牛、狗、鼠，依地支關係分別為值太歲、沖太歲、刑太歲、破太歲或害太歲。</p>
+  <div class="tai-grid" id="taiGrid"></div>
+  <div class="caution">
+   <h3>2027 年生活提醒</h3>
+   <ul>
+    <li><b>健康與安全：</b>維持規律作息，留意交通、運動及旅遊安全，身體不適應尋求專業醫療協助。</li>
+    <li><b>工作與變動：</b>面對轉職、搬遷或重大計畫，先蒐集資訊、評估風險，不宜因一時情緒倉促決定。</li>
+    <li><b>金錢與合約：</b>控制衝動消費，借貸、投資、合約及重要文件務必看清楚並保留紀錄。</li>
+    <li><b>人際與溝通：</b>重要約定盡量留下文字紀錄，遇到誤會先確認再回應，避免口舌爭執。</li>
+    <li><b>安太歲習俗：</b>若有信仰需求，可依個人意願向熟悉的廟宇詢問，不必因生肖而過度擔憂或花費。</li>
+   </ul>
+  </div>
+  <p class="note">年齡採 2027 年虛歲（出生即一歲、每逢農曆新年加一歲）。生肖通常以農曆新年為界；部分命理流派以立春為界，若出生於 1 月至 2 月上旬，請依完整生日確認生肖。犯太歲屬民俗信仰，並無科學證據，不代表一定會有不順，也不應取代理性判斷。</p>
+ </div>
+</section>
+
+<section class="closing">
+ <div class="small">A BRAND NEW CHAPTER</div>
+ <h2>願 2027，平安喜樂・心想事成</h2>
+ <p>願新的一年，日常有溫暖，努力有收穫，心中有盼望。願我們帶著感恩繼續前行，也有勇氣迎接每一個嶄新的可能。</p>
+</section>
+</main>
+<footer>感恩 2026 的每一份美好　｜　祝福 2027 的每一個開始</footer>
+
+<script>
+(function(){
+ const timeEl=document.getElementById('liveTime');
+ const countdownEl=document.getElementById('countdown');
+ const target=new Date('2027-01-01T00:00:00+08:00').getTime();
+ const formatter=new Intl.DateTimeFormat('zh-TW',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit',weekday:'long',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
+ function tick(){
+  const now=Date.now();
+  timeEl.textContent=formatter.format(new Date(now));
+  let left=Math.max(0,target-now);
+  const days=Math.floor(left/86400000);left%=86400000;
+  const hours=Math.floor(left/3600000);left%=3600000;
+  const mins=Math.floor(left/60000);const secs=Math.floor((left%60000)/1000);
+  if(target-now<=0){countdownEl.innerHTML='<div class="time-unit" style="min-width:260px"><strong>2027</strong><span>新年快樂！</span></div>';return;}
+  countdownEl.innerHTML=[[days,'天'],[hours,'時'],[mins,'分'],[secs,'秒']].map(x=>'<div class="time-unit"><strong>'+String(x[0]).padStart(2,'0')+'</strong><span>'+x[1]+'</span></div>').join('');
+ }
+ tick();setInterval(tick,1000);
+
+ const signs=[
+  ['牡羊座','3月21日－4月19日','熱情、直接、勇於行動'],
+  ['金牛座','4月20日－5月20日','穩定、務實、重視安全感'],
+  ['雙子座','5月21日－6月21日','靈活、好奇、擅長溝通'],
+  ['巨蟹座','6月22日－7月22日','細膩、重感情、重視家庭'],
+  ['獅子座','7月23日－8月22日','自信、慷慨、富有創造力'],
+  ['處女座','8月23日－9月22日','細心、理性、重視細節'],
+  ['天秤座','9月23日－10月23日','公平、和諧、擅長協調'],
+  ['天蠍座','10月24日－11月22日','專注、敏銳、情感深刻'],
+  ['射手座','11月23日－12月21日','樂觀、自由、喜歡探索'],
+  ['摩羯座','12月22日－1月19日','自律、踏實、目標明確'],
+  ['水瓶座','1月20日－2月18日','獨立、創新、重視理念'],
+  ['雙魚座','2月19日－3月20日','溫柔、想像力豐富、富同理心']
+ ];
+ const animals=[
+  ['鼠','機敏靈活，善於觀察與掌握機會'],
+  ['牛','踏實可靠，重視承諾與長期累積'],
+  ['虎','勇敢果斷，具有行動力與領導感'],
+  ['兔','溫和細膩，重視關係與生活品質'],
+  ['龍','積極有抱負，喜歡挑戰與突破'],
+  ['蛇','沉著敏銳，擅長思考與規劃'],
+  ['馬','熱情獨立，喜歡自由與新體驗'],
+  ['羊','溫暖體貼，重視和諧與美感'],
+  ['猴','聰明靈活，反應快且富創意'],
+  ['雞','重視效率，做事認真且有原則'],
+  ['狗','忠誠正直，重視公平與責任'],
+  ['豬','樂觀真誠，待人親切且重情義']
+ ];
+ const signGrid=document.getElementById('signGrid');
+ signGrid.innerHTML=signs.map((s,i)=>'<article class="sign-card"><h3>'+String(i+1).padStart(2,'0')+'　'+s[0]+'</h3><div class="period">'+s[1]+'</div><p>'+s[2]+'</p></article>').join('');
+ const signSelect=document.getElementById('signSelect'),animalSelect=document.getElementById('animalSelect');
+ signSelect.innerHTML=signs.map((s,i)=>'<option value="'+i+'">'+s[0]+'</option>').join('');
+ animalSelect.innerHTML=animals.map((a,i)=>'<option value="'+i+'">生肖'+a[0]+'</option>').join('');
+ const result=document.getElementById('comboResult'),matrix=document.getElementById('comboMatrix');
+ function renderCombo(){
+  const si=Number(signSelect.value),ai=Number(animalSelect.value),s=signs[si],a=animals[ai];
+  result.innerHTML='<h4>'+s[0]+' × 生肖'+a[0]+'</h4><p><b>'+s[2]+'</b>；'+a[1]+'。<br>這組搭配可發揮「想法與行動互相補位」的優勢：保留星座帶來的個人節奏，也運用生肖特質調整溝通與合作方式。遇到意見不同時，先說明期待、再確認分工，通常更容易找到平衡。</p>';
+  matrix.querySelectorAll('td').forEach(td=>td.classList.toggle('active',Number(td.dataset.s)===si&&Number(td.dataset.a)===ai));
+ }
+ signSelect.addEventListener('change',renderCombo);animalSelect.addEventListener('change',renderCombo);
+ let table='<thead><tr><th>星座／生肖</th>'+animals.map(a=>'<th>'+a[0]+'</th>').join('')+'</tr></thead><tbody>';
+ signs.forEach((s,si)=>{table+='<tr><th>'+s[0]+'</th>';animals.forEach((a,ai)=>{table+='<td data-s="'+si+'" data-a="'+ai+'" title="'+s[0]+' × '+a[0]+'">'+s[0].slice(0,2)+'·'+a[0]+'</td>';});table+='</tr>';});
+ table+='</tbody>';matrix.innerHTML=table;
+ matrix.querySelectorAll('td').forEach(td=>td.addEventListener('click',()=>{signSelect.value=td.dataset.s;animalSelect.value=td.dataset.a;renderCombo();}));
+ renderCombo();
+
+ const taiData=[
+  {animal:'羊',type:'值太歲（本命年）',years:[2027,2015,2003,1991,1979,1967,1955,1943],advice:'本命年宜穩定步調，重大計畫先做好準備，照顧身心與生活節奏。'},
+  {animal:'牛',type:'沖太歲、刑太歲',years:[2021,2009,1997,1985,1973,1961,1949,1937],advice:'面對變動宜多做備案，留意交通安全、財務安排與合約細節。'},
+  {animal:'狗',type:'刑太歲、破太歲',years:[2018,2006,1994,1982,1970,1958,1946,1934],advice:'計畫與合作保留彈性，溝通說明清楚，避免因急躁造成誤會。'},
+  {animal:'鼠',type:'害太歲',years:[2020,2008,1996,1984,1972,1960,1948,1936],advice:'重要約定宜再次確認，重視資訊透明與人際界線，避免誤解。'}
+ ];
+ const taiGrid=document.getElementById('taiGrid');
+ taiGrid.innerHTML=taiData.map(item=>{
+  const badges=item.years.map(y=>{const roc=y-1911,age=2027-y+1;return '<span>'+y+'年（民國'+roc+'年／虛歲'+age+'）</span>';}).join('');
+  return '<article class="tai-card"><h3>生肖'+item.animal+'｜'+item.type+'</h3><p>'+item.advice+'</p><div class="year-list"><b>出生年次與 2027 虛歲</b><br>'+badges+'</div></article>';
+ }).join('');
+})();
+</script>
 </body>
 </html>
