@@ -30,20 +30,36 @@ a{color:inherit}
 .time-unit strong{display:block;font-size:clamp(28px,4vw,38px);line-height:1.2;color:#fff}
 .time-unit span{font-size:14px;color:#f3e8d3}
 
-.weather-panel{max-width:900px;margin:18px auto 0;padding:17px 18px 15px;border:1px solid rgba(255,255,255,.48);border-radius:20px;background:rgba(13,25,48,.62);backdrop-filter:blur(10px);box-shadow:0 14px 38px rgba(0,0,0,.18)}
-.weather-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px;color:#fff4df}
-.weather-head strong{font-size:20px;font-weight:400}
-.weather-head span{font-size:13px;color:#e3e7f4}
-.weather-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.weather-city{padding:12px 9px;border-radius:13px;background:rgba(255,255,255,.13);text-align:center;min-width:0}
-.weather-city h3{font-size:17px;font-weight:400;color:#fff;margin:0 0 3px}
-.weather-icon{font-size:26px;line-height:1.3}
-.weather-temp{font-size:25px;color:#fff;font-weight:600;line-height:1.4}
+.weather-panel{max-width:1100px;margin:18px auto 0;padding:18px;border:1px solid rgba(255,255,255,.48);border-radius:20px;background:rgba(13,25,48,.66);backdrop-filter:blur(10px);box-shadow:0 14px 38px rgba(0,0,0,.18)}
+.weather-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;color:#fff4df}
+.weather-head strong{font-size:21px;font-weight:400}
+.weather-head span{font-size:14px;color:#e3e7f4}
+.weather-location-box{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:13px 15px;border-radius:14px;background:rgba(255,255,255,.13)}
+.weather-location-box strong{display:block;color:#fff;font-size:19px;font-weight:400}
+.weather-location-box small{display:block;color:#e5e8f4;font-size:13px}
+.locate-weather-btn{border:1px solid rgba(255,255,255,.7);border-radius:10px;padding:9px 15px;background:#fff;color:#34366e;font:inherit;font-size:16px;cursor:pointer}
+.locate-weather-btn:hover{background:#f1eaff}
+.weather-location-result,.weather-detail{margin-top:10px;padding:13px 15px;border:1px solid rgba(255,255,255,.25);border-radius:14px;background:rgba(255,255,255,.09);color:#fff}
+.weather-detail-title{display:flex;align-items:center;gap:12px}
+.weather-detail-title>span{font-size:34px}
+.weather-detail-title strong{display:block;font-size:19px;font-weight:400}
+.weather-detail-title small{display:block;color:#e5e8f4;font-size:14px}
+.weather-detail-title>b{margin-left:auto;font-size:29px;color:#fff0cf}
+.weather-detail-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.weather-detail-stats span{padding:7px 9px;border-radius:9px;background:rgba(255,255,255,.1);font-size:14px;color:#e7e9f5}
+.weather-detail-stats b{color:#fff}
+.location-caption{display:block;margin-top:8px;color:#e3e7f4;font-size:12px}
+.weather-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:9px;margin-top:14px}
+.weather-city{position:relative;display:block;width:100%;padding:10px 7px;border:1px solid rgba(255,255,255,.12);border-radius:12px;background:rgba(255,255,255,.13);text-align:center;color:#fff;cursor:pointer;font-family:inherit}
+.weather-city:hover,.weather-city.selected{border-color:#ffe4a8;background:rgba(255,255,255,.25);box-shadow:inset 0 0 0 1px rgba(255,228,168,.3)}
+.weather-city h3{font-size:17px;font-weight:400;color:#fff;margin:0}
+.weather-region{display:block;color:#e6d9ff;font-size:12px}
+.weather-icon{font-size:25px;line-height:1.3}
+.weather-temp{font-size:23px;color:#fff;font-weight:600;line-height:1.4}
 .weather-desc{font-size:14px;color:#fff0d1}
-.weather-meta{font-size:13px;color:#e6e9f4;line-height:1.6;margin-top:3px}
-.weather-status{font-size:13px;color:#e6e9f4;margin-top:9px}
-@media(max-width:800px){.weather-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:480px){.weather-panel{padding:14px 10px}.weather-city{padding:10px 6px}.weather-temp{font-size:23px}}
+.weather-status{font-size:13px;color:#e6e9f4;margin-top:10px}
+@media(max-width:800px){.weather-grid{grid-template-columns:repeat(4,1fr)}.weather-detail-stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.weather-panel{padding:13px 10px}.weather-grid{grid-template-columns:repeat(3,1fr);gap:6px}.weather-city{padding:9px 4px}.weather-city h3{font-size:15px}.weather-temp{font-size:20px}.weather-detail-title>b{font-size:24px}}
 .nav{position:sticky;top:0;z-index:10;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:11px 12px;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);box-shadow:0 5px 18px rgba(27,35,61,.06);backdrop-filter:blur(10px)}
 .nav a{text-decoration:none;padding:5px 13px;border-radius:20px;font-size:16px;color:#353b6b}
 .nav a:hover{background:#eeedfa}
@@ -131,15 +147,16 @@ footer{text-align:center;padding:18px;background:#171d36;color:#d5d5e7;font-size
         <div class="time-unit"><strong>--</strong><span>秒</span></div>
       </div>
     </div>
-    <section class="weather-panel" aria-label="台灣主要城市即時天氣">
-      <div class="weather-head"><strong>☀ 台灣各地天氣</strong><span>主要城市即時天氣・每 15 分鐘更新</span></div>
-      <div class="weather-grid" id="weatherGrid">
-        <article class="weather-city"><h3>北部・台北</h3><div class="weather-icon">⌛</div><div class="weather-desc">天氣載入中</div></article>
-        <article class="weather-city"><h3>中部・台中</h3><div class="weather-icon">⌛</div><div class="weather-desc">天氣載入中</div></article>
-        <article class="weather-city"><h3>南部・高雄</h3><div class="weather-icon">⌛</div><div class="weather-desc">天氣載入中</div></article>
-        <article class="weather-city"><h3>東部・花蓮</h3><div class="weather-icon">⌛</div><div class="weather-desc">天氣載入中</div></article>
+    <section class="weather-panel" aria-label="台灣全縣市即時天氣">
+      <div class="weather-head"><strong>☀ 台灣 22 縣市即時天氣</strong><span>點選縣市查看詳細天氣・每 15 分鐘更新</span></div>
+      <div class="weather-location-box">
+        <div><strong>目前定位地點天氣</strong><small>需允許瀏覽器使用您的位置</small></div>
+        <button type="button" id="locateWeatherBtn" class="locate-weather-btn">⌖ 使用目前定位</button>
       </div>
-      <div class="weather-status" id="weatherStatus">正在取得最新天氣資料…</div>
+      <div class="weather-location-result" id="weatherLocation">點選「使用目前定位」，即可查看您所在位置的即時天氣。</div>
+      <div class="weather-detail" id="weatherDetail">選擇下方任一縣市，即可查看溫度、體感、濕度、降雨機率與風速。</div>
+      <div class="weather-grid" id="weatherGrid"><div class="weather-city">全台天氣資料載入中…</div></div>
+      <div class="weather-status" id="weatherStatus">正在取得全台天氣資料…</div>
     </section>
   </div>
 </header>
@@ -221,12 +238,32 @@ footer{text-align:center;padding:18px;background:#171d36;color:#d5d5e7;font-size
  function tick(){const now=Date.now();timeEl.textContent=formatter.format(new Date(now));let left=Math.max(0,target-now);const days=Math.floor(left/86400000);left%=86400000;const hours=Math.floor(left/3600000);left%=3600000;const mins=Math.floor(left/60000);const secs=Math.floor((left%60000)/1000);if(target-now<=0){countdownEl.innerHTML='<div class="time-unit" style="min-width:260px"><strong>2027</strong><span>新年快樂！</span></div>';return;}countdownEl.innerHTML=[[days,'天'],[hours,'時'],[mins,'分'],[secs,'秒']].map(x=>'<div class="time-unit"><strong>'+String(x[0]).padStart(2,'0')+'</strong><span>'+x[1]+'</span></div>').join('');}
  tick();setInterval(tick,1000);
  const weatherPlaces=[
-  {name:'北部・台北',lat:25.033,lon:121.5654},
-  {name:'中部・台中',lat:24.1477,lon:120.6736},
-  {name:'南部・高雄',lat:22.6273,lon:120.3014},
-  {name:'東部・花蓮',lat:23.9872,lon:121.6015}
+  {name:'臺北市',lat:25.033,lon:121.5654,area:'北部'},
+  {name:'新北市',lat:25.012,lon:121.4657,area:'北部'},
+  {name:'基隆市',lat:25.1276,lon:121.7392,area:'北部'},
+  {name:'桃園市',lat:24.9937,lon:121.301,area:'北部'},
+  {name:'新竹市',lat:24.8138,lon:120.9675,area:'北部'},
+  {name:'新竹縣',lat:24.8387,lon:121.0177,area:'北部'},
+  {name:'苗栗縣',lat:24.5602,lon:120.8214,area:'中部'},
+  {name:'臺中市',lat:24.1477,lon:120.6736,area:'中部'},
+  {name:'彰化縣',lat:24.0757,lon:120.5444,area:'中部'},
+  {name:'南投縣',lat:23.9157,lon:120.685,area:'中部'},
+  {name:'雲林縣',lat:23.7092,lon:120.4313,area:'中部'},
+  {name:'嘉義市',lat:23.4801,lon:120.4491,area:'南部'},
+  {name:'嘉義縣',lat:23.4518,lon:120.2555,area:'南部'},
+  {name:'臺南市',lat:22.9999,lon:120.2269,area:'南部'},
+  {name:'高雄市',lat:22.6273,lon:120.3014,area:'南部'},
+  {name:'屏東縣',lat:22.5519,lon:120.5487,area:'南部'},
+  {name:'宜蘭縣',lat:24.7021,lon:121.7378,area:'東部'},
+  {name:'花蓮縣',lat:23.9872,lon:121.6015,area:'東部'},
+  {name:'臺東縣',lat:22.7583,lon:121.1444,area:'東部'},
+  {name:'澎湖縣',lat:23.5711,lon:119.5793,area:'離島'},
+  {name:'金門縣',lat:24.4493,lon:118.3767,area:'離島'},
+  {name:'連江縣',lat:26.1605,lon:119.9517,area:'離島'}
  ];
  const weatherGrid=document.getElementById('weatherGrid'),weatherStatus=document.getElementById('weatherStatus');
+ const weatherDetail=document.getElementById('weatherDetail'),weatherLocation=document.getElementById('weatherLocation');
+ const locateWeatherBtn=document.getElementById('locateWeatherBtn');
  function weatherInfo(code,isDay){
   if(code===0)return [isDay?'☀️':'🌙','晴朗'];
   if(code===1)return [isDay?'🌤️':'☁️','大致晴朗'];
@@ -239,32 +276,55 @@ footer{text-align:center;padding:18px;background:#171d36;color:#d5d5e7;font-size
   if([95,96,99].includes(code))return ['⛈️','雷雨'];
   return ['🌡️','天氣變化'];
  }
- async function loadWeather(){
-  weatherStatus.textContent='正在更新天氣資料…';
-  try{
-   const results=await Promise.all(weatherPlaces.map(async place=>{
-    const url='https://api.open-meteo.com/v1/forecast?latitude='+place.lat+'&longitude='+place.lon+'&current=temperature_2m,apparent_temperature,relative_humidity_2m,precipitation,weather_code,wind_speed_10m,is_day&daily=precipitation_probability_max&timezone=Asia%2FTaipei&forecast_days=1';
-    const response=await fetch(url,{cache:'no-store'});
-    if(!response.ok)throw new Error('weather request failed');
-    const data=await response.json();
-    return {place,data};
-   }));
-   weatherGrid.innerHTML=results.map(({place,data})=>{
-    const cur=data.current||{},rain=data.daily&&data.daily.precipitation_probability_max?data.daily.precipitation_probability_max[0]:null;
-    const info=weatherInfo(cur.weather_code,cur.is_day===1);
-    const temp=Number.isFinite(cur.temperature_2m)?Math.round(cur.temperature_2m):'--';
-    const feels=Number.isFinite(cur.apparent_temperature)?Math.round(cur.apparent_temperature):'--';
-    const humidity=Number.isFinite(cur.relative_humidity_2m)?Math.round(cur.relative_humidity_2m):'--';
-    const wind=Number.isFinite(cur.wind_speed_10m)?Math.round(cur.wind_speed_10m):'--';
-    return '<article class="weather-city"><h3>'+place.name+'</h3><div class="weather-icon">'+info[0]+'</div><div class="weather-temp">'+temp+'°C</div><div class="weather-desc">'+info[1]+'</div><div class="weather-meta">體感 '+feels+'° · 濕度 '+humidity+'%<br>今日降雨機率 '+(rain===null?'--':rain+'%')+' · 風速 '+wind+' km/h</div></article>';
-   }).join('');
-   const updated=new Intl.DateTimeFormat('zh-TW',{timeZone:'Asia/Taipei',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(new Date());
-   weatherStatus.textContent='資料更新時間 '+updated+'（台灣時間）｜資料來源：Open-Meteo 天氣服務';
-  }catch(error){
-   weatherStatus.textContent='目前無法取得即時天氣，請稍後重新整理。';
-   weatherGrid.innerHTML=weatherPlaces.map(p=>'<article class="weather-city"><h3>'+p.name+'</h3><div class="weather-icon">—</div><div class="weather-desc">暫時無資料</div></article>').join('');
-  }
+ async function fetchWeather(lat,lon){
+  const url='https://api.open-meteo.com/v1/forecast?latitude='+lat+'&longitude='+lon+'&current=temperature_2m,apparent_temperature,relative_humidity_2m,precipitation,weather_code,wind_speed_10m,is_day&daily=precipitation_probability_max&timezone=Asia%2FTaipei&forecast_days=1';
+  const response=await fetch(url,{cache:'no-store'});
+  if(!response.ok)throw new Error('weather request failed');
+  return response.json();
  }
+ function weatherMarkup(name,data){
+  const cur=data.current||{},rain=data.daily&&data.daily.precipitation_probability_max?data.daily.precipitation_probability_max[0]:null;
+  const info=weatherInfo(cur.weather_code,cur.is_day===1);
+  const temp=Number.isFinite(cur.temperature_2m)?Math.round(cur.temperature_2m):'--';
+  const feels=Number.isFinite(cur.apparent_temperature)?Math.round(cur.apparent_temperature):'--';
+  const humidity=Number.isFinite(cur.relative_humidity_2m)?Math.round(cur.relative_humidity_2m):'--';
+  const wind=Number.isFinite(cur.wind_speed_10m)?Math.round(cur.wind_speed_10m):'--';
+  return '<div class="weather-detail-title"><span>'+info[0]+'</span><div><strong>'+name+'</strong><small>'+info[1]+'</small></div><b>'+temp+'°C</b></div><div class="weather-detail-stats"><span>體感溫度 <b>'+feels+'°C</b></span><span>相對濕度 <b>'+humidity+'%</b></span><span>今日降雨機率 <b>'+(rain===null?'--':rain+'%')+'</b></span><span>風速 <b>'+wind+' km/h</b></span></div>';
+ }
+ function nearestCounty(lat,lon){
+  let best=null,bestDistance=Infinity;
+  weatherPlaces.forEach(p=>{const d=Math.pow((p.lat-lat)*Math.cos(lat*Math.PI/180),2)+Math.pow(p.lon-lon,2);if(d<bestDistance){bestDistance=d;best=p;}});
+  return best;
+ }
+ function updatedTime(){return new Intl.DateTimeFormat('zh-TW',{timeZone:'Asia/Taipei',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(new Date());}
+ async function loadWeather(){
+  weatherStatus.textContent='正在更新全台 22 個縣市天氣資料…';
+  const results=await Promise.allSettled(weatherPlaces.map(async place=>({place,data:await fetchWeather(place.lat,place.lon)})));
+  const good=results.filter(r=>r.status==='fulfilled').map(r=>r.value);
+  weatherGrid.innerHTML=good.map(({place,data})=>{
+   const cur=data.current||{},info=weatherInfo(cur.weather_code,cur.is_day===1),temp=Number.isFinite(cur.temperature_2m)?Math.round(cur.temperature_2m):'--';
+   return '<button type="button" class="weather-city" data-weather-city="'+place.name+'"><span class="weather-region">'+place.area+'</span><h3>'+place.name+'</h3><div class="weather-icon">'+info[0]+'</div><div class="weather-temp">'+temp+'°C</div><div class="weather-desc">'+info[1]+'</div></button>';
+  }).join('')+(good.length?'':'<p>目前無法取得天氣資料，請稍後再試。</p>');
+  good.forEach(({place,data})=>{const button=weatherGrid.querySelector('[data-weather-city="'+place.name+'"]');if(button)button.addEventListener('click',()=>{weatherDetail.innerHTML=weatherMarkup(place.name,data);weatherGrid.querySelectorAll('.weather-city').forEach(b=>b.classList.toggle('selected',b===button));});});
+  if(good.length){const initial=good.find(x=>x.place.name==='臺中市')||good[0];weatherDetail.innerHTML=weatherMarkup(initial.place.name,initial.data);const initialButton=weatherGrid.querySelector('[data-weather-city="'+initial.place.name+'"]');if(initialButton)initialButton.classList.add('selected');}
+  weatherStatus.textContent='全台縣市資料更新時間 '+updatedTime()+'（台灣時間）｜資料來源：Open-Meteo';
+  if(good.length<weatherPlaces.length)weatherStatus.textContent+='｜部分縣市暫時無資料';
+ }
+ async function loadCurrentLocationWeather(){
+  weatherLocation.innerHTML='<span>正在取得定位與附近天氣…</span>';
+  if(!navigator.geolocation){weatherLocation.textContent='此瀏覽器不支援定位功能，請改用縣市天氣卡片。';return;}
+  navigator.geolocation.getCurrentPosition(async position=>{
+   try{
+    const lat=position.coords.latitude,lon=position.coords.longitude;
+    const data=await fetchWeather(lat,lon),near=nearestCounty(lat,lon);
+    weatherLocation.innerHTML=weatherMarkup('目前定位附近（鄰近'+near.name+'）',data)+'<small class="location-caption">依裝置授權定位取得附近天氣；縣市名稱為最近的縣市參考點。</small>';
+   }catch(error){weatherLocation.textContent='目前無法取得定位地點天氣，請稍後再試。';}
+  },error=>{
+   const message=error.code===1?'您尚未允許定位。請在瀏覽器網址列允許位置權限，再重新點選。':'定位暫時失敗，請確認裝置已開啟定位服務後重試。';
+   weatherLocation.textContent=message;
+  },{enableHighAccuracy:true,timeout:12000,maximumAge:300000});
+ }
+ locateWeatherBtn.addEventListener('click',loadCurrentLocationWeather);
  loadWeather();setInterval(loadWeather,15*60*1000);
  const signs=[['牡羊座','3月21日－4月19日','熱情、直接、勇於行動'],['金牛座','4月20日－5月20日','穩定、務實、重視安全感'],['雙子座','5月21日－6月21日','靈活、好奇、擅長溝通'],['巨蟹座','6月22日－7月22日','細膩、重感情、重視家庭'],['獅子座','7月23日－8月22日','自信、慷慨、富有創造力'],['處女座','8月23日－9月22日','細心、理性、重視細節'],['天秤座','9月23日－10月23日','公平、和諧、擅長協調'],['天蠍座','10月24日－11月22日','專注、敏銳、情感深刻'],['射手座','11月23日－12月21日','樂觀、自由、喜歡探索'],['摩羯座','12月22日－1月19日','自律、踏實、目標明確'],['水瓶座','1月20日－2月18日','獨立、創新、重視理念'],['雙魚座','2月19日－3月20日','溫柔、想像力豐富、富同理心']];
  const animals=[['鼠','機敏靈活，善於觀察與掌握機會'],['牛','踏實可靠，重視承諾與長期累積'],['虎','勇敢果斷，具有行動力與領導感'],['兔','溫和細膩，重視關係與生活品質'],['龍','積極有抱負，喜歡挑戰與突破'],['蛇','沉著敏銳，擅長思考與規劃'],['馬','熱情獨立，喜歡自由與新體驗'],['羊','溫暖體貼，重視和諧與美感'],['猴','聰明靈活，反應快且富創意'],['雞','重視效率，做事認真且有原則'],['狗','忠誠正直，重視公平與責任'],['豬','樂觀真誠，待人親切且重情義']];
