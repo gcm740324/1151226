@@ -131,7 +131,7 @@ footer{text-align:center;padding:18px;background:#171d36;color:#d5d5e7;font-size
 <body>
 <header class="hero" id="top">
   <img class="hero-photo" src="https://www.sunmoonlake.gov.tw/fapi/Image?h=0&id=233&l=2&refid=54&type=Attraction&w=0" alt="日月潭代表性空拍全景：碧藍湖面中央的綠色拉魯島，周圍環繞清晰可見的環形浮動平台，背景是日月潭群山與晴朗藍天" fetchpriority="high">
-  <div class="version">版本 v2.6<br>更新時間：2026-12-26（台灣時間）</div>
+  <div class="version">版本 v2.7<br>更新時間：2026-12-26（台灣時間）</div>
   <div class="hero-inner">
     <div class="eyebrow">SUN MOON LAKE · GRATITUDE · NEW BEGINNING</div>
     <h1>感恩每一段時光<span>期待每一個明天</span></h1>
@@ -147,21 +147,11 @@ footer{text-align:center;padding:18px;background:#171d36;color:#d5d5e7;font-size
         <div class="time-unit"><strong>--</strong><span>秒</span></div>
       </div>
     </div>
-    <section class="weather-panel" aria-label="台灣全縣市即時天氣">
-      <div class="weather-head"><strong>☀ 台灣 22 縣市即時天氣</strong><span>點選縣市查看詳細天氣・每 15 分鐘更新</span></div>
-      <div class="weather-location-box">
-        <div><strong>目前定位地點天氣</strong><small>需允許瀏覽器使用您的位置</small></div>
-        <button type="button" id="locateWeatherBtn" class="locate-weather-btn">⌖ 使用目前定位</button>
-      </div>
-      <div class="weather-location-result" id="weatherLocation">點選「使用目前定位」，即可查看您所在位置的即時天氣。</div>
-      <div class="weather-detail" id="weatherDetail">選擇下方任一縣市，即可查看溫度、體感、濕度、降雨機率與風速。</div>
-      <div class="weather-grid" id="weatherGrid"><div class="weather-city">全台天氣資料載入中…</div></div>
-      <div class="weather-status" id="weatherStatus">正在取得全台天氣資料…</div>
-    </section>
+
   </div>
 </header>
 <nav class="nav" aria-label="主要導覽">
-  <a href="#gratitude">年末感恩</a><a href="#hope">新年希望</a><a href="#astrology">十二星座</a><a href="#matching">星座生肖配對</a><a href="#taisui">羊年犯太歲</a>
+  <a href="#weatherPanel">全台天氣</a><a href="#gratitude">年末感恩</a><a href="#hope">新年希望</a><a href="#astrology">十二星座</a><a href="#matching">星座生肖配對</a><a href="#taisui">羊年犯太歲</a>
 </nav>
 <main>
 <section class="section" id="gratitude">
@@ -180,6 +170,17 @@ footer{text-align:center;padding:18px;background:#171d36;color:#d5d5e7;font-size
   <div class="heading"><div class="kicker">LOOK BACK WITH LOVE</div><h2>回顧，是為了更好地出發</h2><p>不必每一步都完美，只要每一步都真實。</p></div>
   <div class="quote">「把遺憾化為學習，把感動收藏心底，<br>把曾經的努力，變成明天的底氣。」</div>
   <p class="intro">2026 的故事即將寫下句點，但所有經歷都不會白費。願我們記得曾經獲得的善意，也記得自己擁有重新開始的勇氣。</p>
+  <section class="weather-panel" id="weatherPanel" aria-label="台灣全縣市即時天氣">
+    <div class="weather-head"><strong>☀ 台灣 22 縣市即時天氣</strong><span>點選縣市查看詳細天氣・每 15 分鐘更新</span></div>
+    <div class="weather-location-box">
+      <div><strong>目前定位地點天氣</strong><small>需允許瀏覽器使用您的位置</small></div>
+      <button type="button" id="locateWeatherBtn" class="locate-weather-btn">⌖ 使用目前定位</button>
+    </div>
+    <div class="weather-location-result" id="weatherLocation">點選「使用目前定位」，即可查看您所在位置的即時天氣。</div>
+    <div class="weather-detail" id="weatherDetail">選擇下方任一縣市，即可查看溫度、體感、濕度、降雨機率與風速。</div>
+    <div class="weather-grid" id="weatherGrid"><div class="weather-city">全台天氣資料載入中…</div></div>
+    <div class="weather-status" id="weatherStatus">正在取得全台天氣資料…</div>
+  </section>
  </div>
 </section>
 <section class="section hope" id="hope">
