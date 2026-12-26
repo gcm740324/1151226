@@ -1,1 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10172b">
+  <meta name="description" content="感恩2026，迎向2027。珍惜每一份相遇，帶著希望與勇氣迎接嶄新的一年。">
+  <title>感恩2026・迎向2027｜新年祝福</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --night: #10172b;
+      --deep: #18223d;
+      --gold: #f4d58b;
+      --cream: #fff7e8;
+      --muted: #c5cadd;
+      --line: rgba(255,255,255,.14);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--cream);
+      font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(73,91,143,.38), transparent 48%),
+        radial-gradient(ellipse at 90% 70%, rgba(130,87,105,.16), transparent 36%),
+        linear-gradient(145deg, var(--night), var(--deep) 58%, #11182c);
+      overflow-x: hidden;
+    }
+    #stars { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: .72; }
+    .wrap { position: relative; z-index: 1; width: min(1080px, calc(100% - 40px)); margin: auto; }
+    header { display: flex; justify-content: space-between; align-items: center; padding: 26px 0; }
+    .brand { color: var(--gold); letter-spacing: .18em; font-size: .78rem; font-weight: 700; }
+    nav a { color: var(--muted); text-decoration: none; margin-left: 22px; font-size: .9rem; }
+    nav a:hover, nav a:focus { color: var(--gold); }
+    .hero { min-height: 690px; display: grid; place-items: center; text-align: center; padding: 70px 0 100px; }
+    .eyebrow { color: var(--gold); letter-spacing: .32em; font-size: .82rem; }
+    h1 { margin: 22px 0 18px; font-size: clamp(2.6rem, 7vw, 5.8rem); line-height: 1.2; letter-spacing: .04em; font-weight: 800; }
+    h1 span { display: block; color: var(--gold); text-shadow: 0 0 35px rgba(244,213,139,.2); }
+    .lead { max-width: 650px; margin: 0 auto; color: var(--muted); font-size: clamp(1rem, 2vw, 1.2rem); line-height: 2; }
+    .ornament { color: var(--gold); margin: 32px 0 22px; letter-spacing: .6em; }
+    .countdown { display: flex; justify-content: center; gap: 12px; margin-top: 34px; }
+    .timebox { min-width: 76px; padding: 13px 10px; border: 1px solid var(--line); border-radius: 14px; background: rgba(255,255,255,.055); backdrop-filter: blur(8px); }
+    .timebox strong { display: block; color: var(--gold); font-size: 1.65rem; font-variant-numeric: tabular-nums; }
+    .timebox small { color: var(--muted); font-size: .75rem; }
+    .scroll-note { margin-top: 42px; color: #9da8c2; font-size: .8rem; letter-spacing: .18em; }
+    section { padding: 76px 0; }
+    .section-head { text-align: center; margin-bottom: 38px; }
+    .section-head .tag { color: var(--gold); letter-spacing: .22em; font-size: .75rem; }
+    h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin: 12px 0; }
+    .section-head p { color: var(--muted); line-height: 1.9; margin: 0 auto; max-width: 620px; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card { padding: 28px 25px; border: 1px solid var(--line); border-radius: 18px; background: linear-gradient(150deg, rgba(255,255,255,.075), rgba(255,255,255,.025)); }
+    .symbol { font-size: 1.8rem; }
+    .card h3 { color: var(--gold); margin: 15px 0 9px; font-size: 1.12rem; }
+    .card p { color: var(--muted); line-height: 1.9; margin: 0; }
+    .wish-panel { text-align: center; padding: 54px 26px; border: 1px solid rgba(244,213,139,.3); border-radius: 24px; background: radial-gradient(ellipse at top, rgba(244,213,139,.12), transparent 65%), rgba(255,255,255,.035); }
+    .wish-panel blockquote { max-width: 760px; margin: 18px auto 0; color: var(--cream); font-size: clamp(1.2rem, 3vw, 1.8rem); line-height: 2; }
+    .wish-panel p { color: var(--gold); letter-spacing: .12em; }
+    footer { text-align: center; padding: 34px 0 46px; color: #9da8c2; font-size: .82rem; border-top: 1px solid var(--line); }
+    .glow { display: inline-block; color: var(--gold); animation: glow 3s ease-in-out infinite alternate; }
+    @keyframes glow { from { text-shadow: 0 0 8px rgba(244,213,139,.15); } to { text-shadow: 0 0 24px rgba(244,213,139,.65); } }
+    @media (max-width: 720px) {
+      header { align-items: flex-start; gap: 16px; flex-direction: column; }
+      nav a { margin: 0 18px 0 0; }
+      .hero { min-height: 610px; padding: 58px 0 80px; }
+      .cards { grid-template-columns: 1fr; }
+      section { padding: 56px 0; }
+      .timebox { min-width: 62px; padding: 10px 6px; }
+      .timebox strong { font-size: 1.35rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <header>
+      <div class="brand">A MOMENT OF GRATITUDE</div>
+      <nav aria-label="主要導覽">
+        <a href="#thanks">感恩回顧</a>
+        <a href="#hope">新年希望</a>
+        <a href="#blessing">祝福寄語</a>
+      </nav>
+    </header>
 
+    <main>
+      <section class="hero" aria-labelledby="main-title">
+        <div>
+          <div class="eyebrow">GOODBYE 2026 · HELLO 2027</div>
+          <h1 id="main-title">感恩每一刻<span>迎向 2027</span></h1>
+          <p class="lead">謝謝 2026 年的相遇、陪伴與努力。無論這一年留下的是歡笑、挑戰，或值得珍藏的回憶，都成為我們繼續前行的力量。</p>
+          <div class="ornament" aria-hidden="true">✦　✧　✦</div>
+          <div class="glow">距離嶄新的一年</div>
+          <div class="countdown" aria-label="距離2027年元旦倒數">
+            <div class="timebox"><strong id="days">--</strong><small>天</small></div>
+            <div class="timebox"><strong id="hours">--</strong><small>時</small></div>
+            <div class="timebox"><strong id="minutes">--</strong><small>分</small></div>
+            <div class="timebox"><strong id="seconds">--</strong><small>秒</small></div>
+          </div>
+          <div class="scroll-note">向下探索 · KEEP THE LIGHT</div>
+        </div>
+      </section>
+
+      <section id="thanks">
+        <div class="section-head">
+          <div class="tag">LOOK BACK WITH GRATITUDE</div>
+          <h2>把感謝，留給走過的 2026</h2>
+          <p>每一段旅程都有意義，每一份善意都值得記得。謝謝一路上相互扶持的每個人。</p>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <div class="symbol" aria-hidden="true">☀</div>
+            <h3>感謝每一次相遇</h3>
+            <p>因為有你，平凡的日子有了溫度；每一次真誠交流，都是生命裡珍貴的禮物。</p>
+          </article>
+          <article class="card">
+            <div class="symbol" aria-hidden="true">✧</div>
+            <h3>感謝每一份成長</h3>
+            <p>順利時學會珍惜，困難時學會堅持。走過的高低起伏，都讓我們成為更好的自己。</p>
+          </article>
+          <article class="card">
+            <div class="symbol" aria-hidden="true">♡</div>
+            <h3>感謝始終的陪伴</h3>
+            <p>謝謝家人、朋友與夥伴的支持。一句鼓勵、一個微笑，都讓前方的路更加明亮。</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="hope">
+        <div class="section-head">
+          <div class="tag">A NEW YEAR, A NEW BEGINNING</div>
+          <h2>把希望，寫進嶄新的 2027</h2>
+          <p>新的一年，不必一次做到完美；只要帶著信念，一步一步走向想成為的模樣。</p>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <div class="symbol" aria-hidden="true">🌿</div>
+            <h3>健康平安</h3>
+            <p>願每一天都身心安好，照顧自己，也珍惜身邊重要的人。</p>
+          </article>
+          <article class="card">
+            <div class="symbol" aria-hidden="true">🌟</div>
+            <h3>勇敢追夢</h3>
+            <p>願我們保有好奇與熱情，勇敢嘗試，讓心中的目標慢慢成真。</p>
+          </article>
+          <article class="card">
+            <div class="symbol" aria-hidden="true">🌈</div>
+            <h3>幸福相伴</h3>
+            <p>願生活有愛、有笑聲，也有彼此理解的溫柔與支持。</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="blessing">
+        <div class="wish-panel">
+          <div class="tag">A WISH FOR YOU</div>
+          <h2>新年快樂・心想事成</h2>
+          <blockquote>願 2027 年的每個清晨，都有重新出發的勇氣；每個夜晚，都有值得感謝的收穫。願我們心中有光，腳下有路，身旁有愛。</blockquote>
+          <p>感恩有你，幸福同行。</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div>再見 2026 · 你好 2027</div>
+      <div style="margin-top:8px">願新的一年，平安喜樂，萬事順心。</div>
+    </footer>
+  </div>
+
+  <script>
+    // 以瀏覽者裝置的本地時間計算 2027 年元旦倒數
+    const target = new Date(2027, 0, 1, 0, 0, 0).getTime();
+    const pad = value => String(value).padStart(2, "0");
+    function updateCountdown() {
+      let diff = Math.max(0, target - Date.now());
+      const days = Math.floor(diff / 86400000); diff %= 86400000;
+      const hours = Math.floor(diff / 3600000); diff %= 3600000;
+      const minutes = Math.floor(diff / 60000); diff %= 60000;
+      const seconds = Math.floor(diff / 1000);
+      document.getElementById("days").textContent = days;
+      document.getElementById("hours").textContent = pad(hours);
+      document.getElementById("minutes").textContent = pad(minutes);
+      document.getElementById("seconds").textContent = pad(seconds);
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // 輕量星點背景；尊重使用者的減少動態效果設定
+    const canvas = document.getElementById("stars");
+    const ctx = canvas.getContext("2d");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let stars = [];
+    function resizeStars() {
+      const ratio = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.floor(window.innerWidth * ratio);
+      canvas.height = Math.floor(window.innerHeight * ratio);
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      stars = Array.from({ length: Math.min(110, Math.floor(window.innerWidth / 9)) }, () => ({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        r: Math.random() * 1.4 + .3,
+        a: Math.random() * .55 + .2,
+        s: Math.random() * .008 + .002
+      }));
+      drawStars();
+    }
+    function drawStars() {
+      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      for (const star of stars) {
+        if (!reducedMotion) star.a += Math.sin(Date.now() * star.s) * .0015;
+        ctx.beginPath();
+        ctx.arc(star.x, star.y, star.r, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(255, 239, 198," + Math.max(.12, Math.min(.85, star.a)) + ")";
+        ctx.fill();
+      }
+      if (!reducedMotion) requestAnimationFrame(drawStars);
+    }
+    window.addEventListener("resize", resizeStars);
+    resizeStars();
+  </script>
+</body>
+</html>
